@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // .next is a symlink to .next.nosync so iCloud doesn't sync build output
+    ".next.nosync/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

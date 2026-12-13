@@ -1,0 +1,7 @@
+# Local build output / caches — Vercel builds from source.
+.next
+.next.nosync
+node_modules
+.env*
+!.env.example
+.DS_Store

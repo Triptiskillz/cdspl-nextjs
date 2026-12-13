@@ -1,26 +1,597 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-logo: var(--font-logo-face);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Brand colours — primary #a80708 (600 = base), secondary black.
+   Use as bg-primary-600, text-primary-700, bg-secondary, etc. */
+@theme {
+  --color-primary-50: #fdf2f2;
+  --color-primary-100: #fbe3e3;
+  --color-primary-200: #f5c1c1;
+  --color-primary-300: #ec8f8f;
+  --color-primary-400: #dc4f50;
+  --color-primary-500: #c11c1d;
+  --color-primary-600: #a80708;
+  --color-primary-700: #8a0607;
+  --color-primary-800: #6e0506;
+  --color-primary-900: #520405;
+  --color-primary-950: #2e0203;
+  --color-secondary: #000000;
+}
+
+html {
+  scroll-behavior: smooth;
+  interpolate-size: allow-keywords;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@layer components {
+  .chat-field {
+    @apply w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm outline-none transition focus:border-primary-600 focus:bg-white focus:ring-2 focus:ring-primary-600/20;
+  }
+  .btn-primary {
+    @apply btn-shine inline-flex items-center justify-center rounded-lg bg-primary-600 px-5 py-2.5 font-semibold text-white shadow-sm shadow-primary-600/30 transition duration-300 hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-lg hover:shadow-primary-600/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply btn-shine inline-flex items-center justify-center rounded-lg bg-secondary px-5 py-2.5 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-neutral-800 hover:shadow-lg active:translate-y-0;
+  }
+  .card {
+    @apply relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-xl hover:shadow-primary-900/10;
+  }
+  /* Gradient border that fades in on hover */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--color-primary-400), transparent 45%, transparent 60%, var(--color-primary-600));
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+  /* Cursor-following glow (positions set by <Spotlight />) */
+  .card,
+  .spotlight {
+    background-image: radial-gradient(
+      450px circle at var(--mx, 50%) var(--my, -200%),
+      rgb(168 7 8 / 0.07),
+      transparent 45%
+    );
+  }
+  .section {
+    @apply py-16 sm:py-20;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold tracking-wide text-primary-600 uppercase;
+  }
+  .heading {
+    @apply text-3xl font-bold tracking-tight text-secondary sm:text-4xl;
+  }
+}
+
+/* ── Motion ─────────────────────────────────────────────── */
+
+/* Light sweep across buttons on hover */
+@utility btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+/* Entrance keyframes only define the start state, so once finished, hover transforms still apply. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -40px) scale(1.08);
+  }
+  66% {
+    transform: translate(-25px, 20px) scale(0.95);
+  }
+}
+@keyframes gradient-pan {
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes header-raise {
+  to {
+    box-shadow: 0 8px 30px -12px rgb(15 23 42 / 0.25);
+    background-color: rgb(255 255 255 / 0.75);
+  }
+}
+
+/* Rotating headline word: <span class="word-rotate"><span>a</span><span>b</span><span>c</span></span> */
+.word-rotate {
+  display: inline-grid;
+}
+.word-rotate > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: word-cycle 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.word-rotate > :nth-child(2) {
+  animation-delay: 3s;
+}
+.word-rotate > :nth-child(3) {
+  animation-delay: 6s;
+}
+@keyframes word-cycle {
+  0% {
+    opacity: 0;
+    transform: translateY(40%);
+    filter: blur(6px);
+  }
+  6%,
+  30% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  36%,
+  100% {
+    opacity: 0;
+    transform: translateY(-40%);
+    filter: blur(6px);
+  }
+}
+
+/* Page-load entrance; stagger with style={{ "--d": "120ms" }} */
+.animate-in {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0ms) + var(--intro, 0ms)) both;
+}
+/* On a full page load, hold entrance animations until the intro loader's curtain lifts. */
+html:not([data-loaded]) {
+  --intro: 1.15s;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-primary-600), var(--color-primary-400), #f97316, var(--color-primary-600));
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 4s linear infinite;
+}
+
+.bg-animated {
+  background: linear-gradient(120deg, var(--color-primary-700), var(--color-primary-500), var(--color-primary-800), var(--color-primary-600));
+  background-size: 300% 300%;
+  animation: gradient-pan 10s ease-in-out infinite alternate;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+  animation: float 18s ease-in-out infinite;
+}
+
+.grid-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.15) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+}
+
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Reading progress bar + header shadow, driven by scroll (no JS) */
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Smooth FAQ open/close */
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+details[open]::details-content {
+  height: auto;
+}
+
+/* Page transitions (React <ViewTransition default="page"> in the root layout).
+   Old page lifts away and blurs; new page rises in. The header (view-transition-name: site-header)
+   stays put so only the content moves. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page) {
+  animation: 200ms cubic-bezier(0.4, 0, 1, 1) both page-out;
+}
+::view-transition-new(.page) {
+  animation: 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both page-in;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.99);
+    filter: blur(6px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(8px);
+  }
+}
+
+/* ── Intro loader (<PageLoader />) ──────────────────────── */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: var(--color-primary-600);
+  animation: curtain-up 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.2s both;
+}
+.page-loader__panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  animation: curtain-up 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.05s both;
+}
+.page-loader__char {
+  display: inline-block;
+  animation: char-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+.page-loader__bar {
+  overflow: hidden;
+}
+.page-loader__bar > span {
+  transform-origin: left;
+  animation: grow-x 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+}
+.page-loader__tag {
+  animation: fade-up 0.6s ease 0.45s both;
+}
+@keyframes curtain-up {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+@keyframes char-rise {
+  from {
+    opacity: 0;
+    transform: translateY(70%) rotate(8deg);
+    filter: blur(6px);
+  }
+}
+
+/* ── Navigation progress bar (<NavProgress />) ──────────── */
+.nav-progress {
+  transform-origin: left;
+  animation: nav-progress-in 8s cubic-bezier(0.1, 0.8, 0.2, 1) both;
+}
+.nav-progress--done {
+  animation: nav-progress-out 0.45s ease both;
+}
+@keyframes nav-progress-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+@keyframes nav-progress-out {
+  0% {
+    transform: scaleX(0.9);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* ── Home page effects ───────────────────────────────────── */
+
+/* Headline words blur up into place; stagger with style={{ "--d": "…ms" }} */
+.word-in {
+  display: inline-block;
+  animation: word-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0ms) + var(--intro, 0ms)) both;
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(60%) rotate(3deg);
+    filter: blur(10px);
+  }
+}
+
+/* Slowly spinning dashed ring behind the hero image */
+.orbit {
+  border: 2px dashed rgb(168 7 8 / 0.25);
+  border-radius: 9999px;
+  animation: spin 40s linear infinite;
+}
+.orbit > span {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-primary-600);
+  box-shadow: 0 0 0 6px rgb(168 7 8 / 0.15);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Scroll cue: mouse with a falling dot */
+.scroll-cue > span {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+@keyframes scroll-dot {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Outlined text for the scrolling motto band */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-primary-300);
+}
+
+.marquee-reverse {
+  animation-direction: reverse;
+}
+
+/* Vertical marquee columns (recruiters panel) */
+.marquee-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+.marquee-y-track {
+  animation: marquee-y 24s linear infinite;
+}
+.marquee-y-track.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-y:hover .marquee-y-track {
+  animation-play-state: paused;
+}
+@keyframes marquee-y {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* Scroll-reveal for cards and section headings, where supported */
+@supports (animation-timeline: view()) {
+  .card,
+  .reveal,
+  .section .heading,
+  .section .eyebrow {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+  .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+  .header-raise {
+    animation: header-raise linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120px;
+  }
+
+  /* Staggered reveal: children rise in one after another. Set style={{ "--i": index }} on each child. */
+  .stagger > * {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 12%) entry calc(70% + var(--i, 0) * 12%);
+  }
+  /* Image wipes open from the bottom as it scrolls into view */
+  .reveal-clip {
+    animation: clip-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+  /* Element drifts slower than the page while the hero scrolls away */
+  .parallax {
+    animation: parallax linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  /* Line draws itself in when it scrolls into view */
+  .draw-line {
+    transform-origin: left;
+    animation: grow-x linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 45%;
+  }
+  /* Motto band slides sideways as you scroll past */
+  .scroll-x {
+    animation: scroll-x linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  .scroll-x-reverse {
+    animation: scroll-x linear both reverse;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+    filter: blur(4px);
+  }
+}
+@keyframes clip-reveal {
+  from {
+    clip-path: inset(35% 0 0 0 round 1.5rem);
+    transform: scale(1.06);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.5rem);
+    transform: none;
+  }
+}
+@keyframes parallax {
+  to {
+    transform: translateY(var(--parallax, 80px));
+  }
+}
+@keyframes scroll-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .word-rotate > :first-child {
+    opacity: 1;
+  }
+  /* The intro loader is animation-driven; without motion it would never leave. */
+  .page-loader {
+    display: none;
+  }
+  html {
+    --intro: 0ms;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

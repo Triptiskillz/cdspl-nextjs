@@ -1,0 +1,108 @@
+// Server-side email sending over SMTP (works with Gmail, Zoho, Outlook, Hostinger, etc.).
+// Configure with the SMTP_* and ENQUIRY_* variables in .env.local — see .env.example.
+import nodemailer from "nodemailer";
+import { siteConfig } from "./site";
+
+export type Enquiry = {
+  type: string;
+  name: string;
+  email: string;
+  phone: string;
+  company: string;
+  programme: string;
+  message: string;
+};
+
+const sourceLabel: Record<string, string> = {
+  general: "Contact form",
+  employer: "Employer enquiry",
+  wilp: "WILP program enquiry",
+  other: "Other enquiry",
+  chat: "Website chat",
+};
+
+const esc = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+export function isMailConfigured() {
+  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+}
+
+function transporter() {
+  const port = Number(process.env.SMTP_PORT ?? 465);
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port,
+    secure: port === 465,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+  });
+}
+
+function layout(title: string, body: string) {
+  return `<!doctype html><html><body style="margin:0;background:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:#18181b">
+  <div style="max-width:560px;margin:24px auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e4e4e7">
+    <div style="background:#09090b;padding:20px 24px;color:#fff;font-size:20px;font-weight:800">
+      My<span style="color:#e11d1f">skills</span>versity
+    </div>
+    <div style="height:4px;background:#a80708"></div>
+    <div style="padding:24px">
+      <h1 style="margin:0 0 16px;font-size:18px">${title}</h1>
+      ${body}
+    </div>
+    <div style="padding:16px 24px;background:#fafafa;color:#71717a;font-size:12px">
+      ${esc(siteConfig.legalName)} · ${esc(siteConfig.phone)} · ${esc(siteConfig.email)}
+    </div>
+  </div></body></html>`;
+}
+
+/** Sends the enquiry to the admin inbox, plus a confirmation to the visitor. */
+export async function sendEnquiryEmails(e: Enquiry) {
+  const from = process.env.SMTP_FROM || `${siteConfig.name} <${process.env.SMTP_USER}>`;
+  const adminTo = process.env.ENQUIRY_TO || siteConfig.email;
+  const source = sourceLabel[e.type] ?? e.type;
+
+  const rows: [string, string][] = [
+    ["Source", source],
+    ["Name", e.name],
+    ["Email", e.email],
+    ["Phone", e.phone],
+    ["Company", e.company],
+    ["Enquiring about", e.programme],
+  ];
+  const table = rows
+    .filter(([, v]) => v)
+    .map(
+      ([k, v]) =>
+        `<tr><td style="padding:6px 12px 6px 0;color:#71717a;white-space:nowrap">${k}</td><td style="padding:6px 0;font-weight:600">${esc(v)}</td></tr>`,
+    )
+    .join("");
+  const msg = e.message
+    ? `<div style="margin-top:16px;padding:16px;background:#f4f4f5;border-radius:8px;white-space:pre-wrap">${esc(e.message)}</div>`
+    : "";
+
+  const t = transporter();
+  await Promise.all([
+    // 1. Admin notification — "Reply" goes straight to the visitor.
+    t.sendMail({
+      from,
+      to: adminTo,
+      replyTo: { name: e.name, address: e.email },
+      subject: `New ${source.toLowerCase()}: ${e.name}${e.programme ? ` — ${e.programme}` : ""}`,
+      text: rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n") + (e.message ? `\n\nMessage:\n${e.message}` : ""),
+      html: layout(`New enquiry — ${esc(source)}`, `<table style="font-size:14px">${table}</table>${msg}`),
+    }),
+    // 2. Confirmation to the visitor.
+    t.sendMail({
+      from,
+      to: e.email,
+      replyTo: adminTo,
+      subject: `We've received your enquiry — ${siteConfig.name}`,
+      text: `Hi ${e.name},\n\nThank you for contacting ${siteConfig.name}. Our team will get back to you shortly.\nFor urgent queries call us on ${siteConfig.phone}.${e.message ? `\n\nYour message:\n${e.message}` : ""}\n\n— Team ${siteConfig.name}`,
+      html: layout(
+        `Thank you, ${esc(e.name)}!`,
+        `<p style="font-size:14px;line-height:1.6">We've received your enquiry and our team will get back to you shortly. For urgent queries call us on <b>${esc(siteConfig.phone)}</b>.</p>
+         ${msg ? `<p style="font-size:13px;color:#71717a;margin:20px 0 0">Your message</p>${msg}` : ""}`,
+      ),
+    }),
+  ]);
+}
