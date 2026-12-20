@@ -25,14 +25,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // Tailwind is compiled through PostCSS (postcss.config.mjs). The Turbopack loader was removed
+  // because GoDaddy Node.js Hosting blocks the helper process Turbopack spawns for it.
 };
 
 export default nextConfig;
