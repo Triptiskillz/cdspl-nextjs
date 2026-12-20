@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
-import { Geist, Geist_Mono, Nunito_Sans } from "next/font/google";
+import { Geist, Geist_Mono, Nunito_Sans, Playfair_Display } from "next/font/google";
 import { Header } from "@/components/Header";
+import { TopBanner } from "@/components/TopBanner";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { Spotlight } from "@/components/Spotlight";
 import { ChatWidget } from "@/components/ChatWidget";
+import { NoticeModal } from "@/components/NoticeModal";
 import { NavProgress } from "@/components/NavProgress";
 import { PageLoader } from "@/components/PageLoader";
 import { siteConfig } from "@/lib/site";
@@ -14,6 +16,14 @@ import "./globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 const logoFont = Nunito_Sans({ variable: "--font-logo-face", subsets: ["latin"], weight: ["800"], display: "swap" });
+// Bold italic serif for the home hero headline.
+const displayFont = Playfair_Display({
+  variable: "--font-display-face",
+  subsets: ["latin"],
+  weight: ["800"],
+  style: ["italic"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -58,7 +68,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${logoFont.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${logoFont.variable} ${displayFont.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <PageLoader />
         <NavProgress />
@@ -68,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <TopBanner />
         <Header />
         <main id="main" className="flex-1">
           <ViewTransition default="page">{children}</ViewTransition>
@@ -75,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <Spotlight />
         <ChatWidget />
+        <NoticeModal />
         <JsonLd
           data={{
             "@context": "https://schema.org",

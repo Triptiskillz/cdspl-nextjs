@@ -22,7 +22,7 @@ export default function ContactPage() {
     { icon: icons.phone, title: "Call us", value: siteConfig.phone, href: `tel:${siteConfig.phoneHref}` },
     {
       icon: icons.pin,
-      title: siteConfig.address.label,
+      title: "Address",
       value: fullAddress(),
       href: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
       external: true,
@@ -65,7 +65,7 @@ export default function ContactPage() {
             <div aria-hidden="true" className="absolute -top-24 -right-24 -z-10 size-64 rounded-full bg-primary-600/40 blur-3xl" />
             <div aria-hidden="true" className="absolute -bottom-24 -left-24 -z-10 size-64 rounded-full bg-orange-500/20 blur-3xl" />
             <h2 className="text-2xl font-bold">Get in touch</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-300">Reach us directly by email or phone, or visit our corporate office.</p>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Reach us directly by email or phone, or visit our office.</p>
             <ul className="mt-8 space-y-3">
               {contacts.map((c) => (
                 <li key={c.title}>
@@ -107,7 +107,7 @@ export default function ContactPage() {
           </h2>
           <div className="reveal relative mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-2xl shadow-slate-900/5">
             <iframe
-              title={`Map showing the ${siteConfig.name} ${siteConfig.address.label}`}
+              title={`Map showing the ${siteConfig.name} office`}
               src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -115,11 +115,10 @@ export default function ContactPage() {
               className="block h-[24rem] w-full border-0 sm:h-[30rem]"
             />
             <div className="border-t border-slate-200 bg-white p-5 sm:absolute sm:bottom-6 sm:left-6 sm:max-w-sm sm:rounded-2xl sm:border sm:shadow-xl">
-              <p className="flex items-center gap-2 font-semibold text-secondary">
-                <Icon path={icons.pin} className="size-5 text-primary-600" />
-                {siteConfig.address.label}
+              <p className="flex gap-2 text-sm leading-6 text-slate-600">
+                <Icon path={icons.pin} className="mt-0.5 size-5 shrink-0 text-primary-600" />
+                {fullAddress()}
               </p>
-              <p className="mt-1 text-sm leading-6 text-slate-600">{fullAddress()}</p>
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`}
                 target="_blank"

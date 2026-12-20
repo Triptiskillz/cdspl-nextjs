@@ -261,10 +261,83 @@ html:not([data-loaded]) {
   animation-play-state: paused;
 }
 
-/* Reading progress bar + header shadow, driven by scroll (no JS) */
-.scroll-progress {
-  transform-origin: left;
-  transform: scaleX(0);
+/* Page dim behind the desktop mega menu — shown while the "WILP Program" item is hovered or focused. */
+.mega-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 30; /* under the sticky header (z-40), over the page */
+  background: rgb(15 23 42 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease 0.15s;
+}
+@media (min-width: 64rem) {
+  body:has(.mega-item:not([data-closed]):is(:hover, :focus-within)) .mega-dim {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+
+/* Header hides while scrolling down and slides back on scroll up (see HeaderShell). */
+header[data-autohide] {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+header[data-autohide][data-hidden] {
+  transform: translateY(-110%);
+}
+/* WILP programme browser (ProgramBrowser): these replay each time a category panel is shown,
+   because un-hiding an element restarts its animations. Stagger with style={{ "--d": "120ms" }}. */
+.pb-zoom {
+  animation: pb-zoom 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pb-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+.pb-card {
+  animation: pb-card 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+.pb-hero {
+  animation: pb-hero 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* A soft light sweep across the category header as it appears */
+.pb-shine {
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.18) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: pb-shine 1.6s ease-out 0.2s both;
+}
+@keyframes pb-zoom {
+  from {
+    transform: scale(1.15);
+  }
+}
+@keyframes pb-hero {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+@keyframes pb-card {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+    filter: blur(4px);
+  }
+}
+@keyframes pb-shine {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Sticky bars that sit under the header move up to fill its place while it is hidden. */
+.sticky-under-header {
+  transition: top 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body:has(header[data-autohide][data-hidden]) .sticky-under-header {
+  top: 0;
 }
 
 /* Smooth FAQ open/close */
@@ -490,10 +563,6 @@ details[open]::details-content {
     animation-timeline: view();
     animation-range: entry 0% entry 60%;
   }
-  .scroll-progress {
-    animation: grow-x linear both;
-    animation-timeline: scroll(root);
-  }
   .header-raise {
     animation: header-raise linear both;
     animation-timeline: scroll(root);
@@ -566,6 +635,58 @@ details[open]::details-content {
   }
   to {
     transform: translateX(-25%);
+  }
+}
+
+/* Top banner: a soft light sweep that crosses the strip every few seconds. */
+.banner-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.18) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: banner-shine 6s ease-in-out 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes banner-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  35%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Lighter gradient text for dark backgrounds (e.g. over the home hero video). */
+.text-gradient-light {
+  background-image: linear-gradient(90deg, var(--color-primary-300), #fb923c, var(--color-primary-400), var(--color-primary-300));
+}
+
+/* Home hero: campus-tour label fades in when the video moves to the next stop. */
+@keyframes caption-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.caption-fade {
+  animation: caption-fade 0.5s ease-out both;
+}
+
+/* Statutory notice pop-up (NoticeModal) */
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

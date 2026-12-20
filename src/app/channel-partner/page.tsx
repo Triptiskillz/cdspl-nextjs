@@ -1,7 +1,8 @@
-import { InfoPage, infoMetadata } from "@/components/InfoPage";
+import { infoMetadata } from "@/components/InfoPage";
+import { PartnerPage } from "@/components/PartnerSections";
 
 export const metadata = infoMetadata("channel-partner");
 
 export default function ChannelPartnerPage() {
-  return <InfoPage page="channel-partner" />;
+  return <PartnerPage />;
 }

@@ -1,7 +1,8 @@
-import { InfoPage, infoMetadata } from "@/components/InfoPage";
+import { infoMetadata } from "@/components/InfoPage";
+import { CsrPage } from "@/components/CsrSections";
 
 export const metadata = infoMetadata("csr-activities");
 
-export default function CsrPage() {
-  return <InfoPage page="csr-activities" />;
+export default function Page() {
+  return <CsrPage />;
 }

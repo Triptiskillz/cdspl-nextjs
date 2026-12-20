@@ -1,6 +1,6 @@
 // Content for the "More" menu pages and the footer legal pages.
-// Talent Hiring, Campus Connect and Learn & Earn use content from cbsplindia.com (Dec 2026).
-// Channel Partner, Scholarship and CSR are SAMPLE text — replace with approved content before launch.
+// Talent Hiring, Campus Connect, Channel Partner, Scholarship and CSR use the client's documents (Dec 2026);
+// other copy from cbsplindia.com.
 
 export type InfoPage = {
   path: string;
@@ -9,8 +9,6 @@ export type InfoPage = {
   title: string;
   intro: string;
   features: { title: string; text: string }[];
-  steps?: { title: string; text: string }[];
-  stats?: { value: string; label: string }[];
   formTitle: string;
   formText: string;
   formType: "general" | "employer";
@@ -21,121 +19,103 @@ export const morePages = {
     path: "/talent-hiring-solutions",
     label: "Talent Hiring Solutions",
     eyebrow: "For employers",
-    title: "Your partner in recruitment, staffing & skilling",
+    // Hero copy from "talent hiring solutions.docx"; the full service text lives in src/lib/talent.ts.
+    title: "Building Stronger Teams. Empowering Businesses. Connecting Talent with Opportunities.",
     intro:
-      "CBSPL India partners with businesses to find, hire and manage the right talent — from permanent and BFSI recruitment to contract staffing, payroll and gig workforce solutions.",
+      "At Myskillsversity, we understand that the right talent is the foundation of every successful organization. Our Talent Hiring Solutions are designed to help businesses identify, attract, recruit, and manage skilled professionals across diverse industries and business functions.",
     features: [
-      {
-        title: "Permanent Recruitment",
-        text: "Hire the right talent, the first time — a tailored process, access to a large talent pool and a focus on long-term retention.",
-      },
-      {
-        title: "BFSI Recruitment",
-        text: "A dedicated team for banking, financial services and insurance, with candidates pre-screened for regulatory understanding.",
-      },
-      {
-        title: "Contract Staffing",
-        text: "Scale up or down for short-term projects or seasonal demand — we handle recruitment, onboarding and payroll.",
-      },
-      { title: "Campus Hiring", text: "Fresh, cost-effective talent from our network of 500+ partner colleges, with customisable drives." },
-      {
-        title: "Payroll Services",
-        text: "Accurate, on-time salary disbursement with tax and labour-law compliance and secure data handling.",
-      },
-      {
-        title: "Gig Partners",
-        text: "Local. Flexible. Reliable. Field staff, customer support, retail staff and delivery fleets on demand.",
-      },
-    ],
-    stats: [
-      { value: "28,500+", label: "Gig workers registered" },
-      { value: "6,500+", label: "Pincodes covered" },
-      { value: "2,000+", label: "Cities covered" },
-      { value: "34+", label: "States & UTs" },
-    ],
-    steps: [
-      { title: "Call or apply online", text: "Call us on 0120-4210159 or apply online." },
-      { title: "Shortlist for interview", text: "We screen candidates and shortlist the best fits for interview." },
-      { title: "Documentation", text: "We handle documentation and background paperwork." },
-      { title: "Selection", text: "Final selection and onboarding with your team." },
+      { title: "Permanent Recruitment", text: "Finding the right talent for long-term success." },
+      { title: "BFSI Recruitment", text: "Specialised hiring for banking, financial services and insurance." },
+      { title: "Contract Staffing", text: "Flexible workforce solutions for dynamic business needs." },
+      { title: "Campus Hiring", text: "Connecting emerging talent with career opportunities." },
+      { title: "Payroll Services", text: "Simplifying payroll management and employee administration." },
+      { title: "Gig Partners", text: "Building a flexible and on-demand workforce ecosystem." },
     ],
     formTitle: "Post a hiring requirement",
     formText: "Our corporate relations team will contact you within one working day.",
     formType: "employer",
   },
   "campus-connect": {
+    // Copy from "CAMPUS CONNECT.docx" (Dec 2026); the full page content lives in src/lib/campus.ts.
     path: "/campus-connect",
     label: "Campus Connect",
-    eyebrow: "For institutions & employers",
-    title: "Fuel your growth with fresh talent",
+    eyebrow: "For freshers, colleges & employers",
+    title: "Your Career Starts Here – Connect with 250+ Industry Partners Through MySkillsVersity Campus Drives.",
     intro:
-      "With tie-ups across 500+ colleges, we connect campuses with industry through hiring drives, live projects and internships.",
+      "At MySkillsVersity, we believe every fresher deserves the right opportunity to begin their professional journey. Our Campus Connect initiative bridges the gap between fresh graduates and the corporate world through organized campus placement drives and recruitment programs.",
     features: [
-      { title: "500+ college network", text: "Reach students across our nationwide network of partner colleges." },
-      { title: "Cost-effective hiring", text: "Build your team with fresh graduates at a lower cost than experienced hires." },
-      { title: "Customisable drives", text: "Campus drives tailored to your roles, locations and timelines." },
-      { title: "Live projects & internships", text: "Students work on real business projects in IT, finance, marketing and HR." },
+      { title: "Campus Recruitment Drives", text: "Dedicated hiring drives with our 250+ industry partners." },
+      { title: "Fresher Job Placement", text: "Entry-level job opportunities across multiple industries." },
+      { title: "Industry Partnerships", text: "A network of 250+ industry partners across sectors." },
+      { title: "Candidate Mobilization", text: "Reaching fresh graduates through colleges and institutions." },
+      { title: "Interview & Selection Coordination", text: "Smooth interviews and selection for candidates and employers." },
     ],
-    steps: [
-      { title: "Call or apply online", text: "Call us on 0120-4210159 or apply online." },
-      { title: "Shortlist for interview", text: "Candidates are screened and shortlisted for interviews." },
-      { title: "Documentation", text: "We handle documentation for shortlisted candidates." },
-      { title: "Selection", text: "Final selection and onboarding with your team." },
-    ],
-    formTitle: "Partner with us for campus hiring",
-    formText: "Tell us about your institution or hiring needs and our campus team will get in touch.",
+    formTitle: "Register for Campus Drive",
+    formText: "Freshers: register for upcoming drives. Companies & colleges: partner with us.",
     formType: "employer",
   },
   "channel-partner": {
     path: "/channel-partner",
     label: "Channel Partner",
-    eyebrow: "Grow with us",
-    title: "Become a channel partner",
+    // From "Channel Partner with MySkillsversity.docx"; the full page text lives in src/lib/partner.ts.
+    eyebrow: "Channel Partner",
+    title: "Why Become a Channel Partner with MySkillsversity?",
     intro:
-      "Join our partner network and help learners in your region access quality work-integrated education — with full support from our team.",
+      "Join the MySkillsversity Channel Partner Network and earn by promoting our WILP (Work Integrated Learning Program). Grow your income while helping students explore higher education and career development opportunities.",
     features: [
-      { title: "Attractive revenue share", text: "Transparent, rewarding commission on every enrolment." },
-      { title: "Marketing support", text: "Ready-to-use brochures, creatives and digital campaigns." },
-      { title: "Training & onboarding", text: "Product training and counselling support for your team." },
-      { title: "Dedicated manager", text: "A single point of contact for everything you need." },
+      {
+        title: "Earn on Every Admission",
+        text: "Get attractive payouts for every successful student admission generated through your referral.",
+      },
+      { title: "Zero Investment", text: "Start your partnership without any initial investment or financial commitment." },
+      {
+        title: "Training & Support",
+        text: "Get complete program training, counselling guidance, and dedicated team support to help you generate admissions.",
+      },
+      {
+        title: "Timely Payout System",
+        text: "Receive your eligible partner payouts through a transparent and timely payment process as per agreed terms.",
+      },
     ],
-    formTitle: "Apply to become a partner",
-    formText: "Share your details and our partnerships team will reach out.",
-    formType: "employer",
+    formTitle: "Become a Channel Partner Today!",
+    formText: "Connect with us and grow together!",
+    formType: "general",
   },
   "scholarship-program": {
     path: "/scholarship-program",
     label: "Scholarship Program",
-    eyebrow: "Financial support",
-    title: "Scholarship Program",
+    // From "scholarship.docx"; the full page text lives in src/lib/scholarship.ts.
+    eyebrow: "Myskillsversity – Scholarship Program",
+    title: "Empowering Dreams Through Education",
     intro:
-      "We believe finances should never stand in the way of learning. Our scholarships help deserving learners pursue their WILP qualification.",
+      "At Myskillsversity, we believe that financial limitations should never become a barrier to quality education and career growth. Our Scholarship Program is designed to support deserving, ambitious, and career-oriented students who wish to pursue higher education while gaining practical industry experience.",
     features: [
-      { title: "Merit scholarships", text: "Fee concessions for learners with strong academic records." },
-      { title: "Need-based support", text: "Assistance for learners from economically weaker sections." },
-      { title: "Women in work", text: "Special scholarships to encourage working women to upskill." },
-      { title: "Defence & families", text: "Concessions for defence personnel and their dependants." },
+      { title: "Online Education", text: "Continue your MBA or MSW studies." },
+      { title: "Work From Home", text: "Work remotely alongside your studies." },
+      { title: "Industry Experience", text: "Gain practical professional exposure." },
+      { title: "Monthly Stipend", text: "Earn through eligible work opportunities." },
     ],
-    formTitle: "Check your eligibility",
-    formText: "Tell us about yourself and a counsellor will guide you through the scholarship options.",
+    formTitle: "Apply Now – Start Your Journey Today!",
+    formText:
+      "Fill out the scholarship application form with your personal details, educational background, and preferred course.",
     formType: "general",
   },
   "csr-activities": {
     path: "/csr-activities",
     label: "CSR Activities",
-    eyebrow: "Giving back",
-    title: "CSR Activities",
+    // From "CSR Activities.docx"; the full page text lives in src/lib/csr.ts.
+    eyebrow: "CSR Activities",
+    title: "Empowering Communities Through Education, Skills & Employment",
     intro:
-      "Our corporate social responsibility initiatives focus on education, skill development and community welfare.",
+      "At Myskillsversity, we believe that education, skill development, and employment opportunities are the key drivers of social and economic transformation.",
     features: [
-      { title: "Skill development", text: "Free vocational training for youth from underserved communities." },
-      { title: "Digital literacy", text: "Computer and internet literacy camps in rural areas." },
-      { title: "Women empowerment", text: "Livelihood and entrepreneurship programmes for women." },
-      { title: "Community welfare", text: "Health, hygiene and awareness drives with local partners." },
+      { title: "Education", text: "Making Education Accessible to All" },
+      { title: "Skilling", text: "Building Skills for a Better Future" },
+      { title: "Employability", text: "Creating Pathways to Employment" },
     ],
-    formTitle: "Collaborate with us",
-    formText: "Interested in partnering on a CSR initiative? Get in touch.",
-    formType: "employer",
+    formTitle: "Get in touch",
+    formText: "",
+    formType: "general",
   },
 } satisfies Record<string, InfoPage>;
 
@@ -174,9 +154,7 @@ export const legalPages = {
       },
       {
         heading: "Your rights",
-        body: [
-          "You may request access to, correction of, or deletion of your personal data at any time by contacting us.",
-        ],
+        body: ["You may request access to, correction of, or deletion of your personal data at any time by contacting us."],
       },
     ],
   },
@@ -226,11 +204,15 @@ export const legalPages = {
       },
       {
         heading: "Intellectual property",
-        body: ["All content on this website, including text, logos and course material, is our property and may not be reused without permission."],
+        body: [
+          "All content on this website, including text, logos and course material, is our property and may not be reused without permission.",
+        ],
       },
       {
         heading: "Governing law",
-        body: ["These terms are governed by the laws of India. Disputes are subject to the jurisdiction of courts in Noida, Uttar Pradesh."],
+        body: [
+          "These terms are governed by the laws of India. Disputes are subject to the jurisdiction of courts in Noida, Uttar Pradesh.",
+        ],
       },
     ],
   },

@@ -35,9 +35,49 @@ export const pageImages = {
   contact: images.heroSecondary,
   blogs: images.classroom,
   wilp: images.classroom,
-  "talent-hiring-solutions": images.employer,
-  "campus-connect": images.campus,
-  "channel-partner": { src: u("1556761175-b413da4baf72"), alt: "Partners discussing a plan in an office" },
-  "scholarship-program": images.cta,
-  "csr-activities": { src: u("1488521787991-ed7bbaae773c"), alt: "Smiling children in a community" },
 } as const;
+
+const photo = (id: string, alt: string) => ({ src: u(id), alt });
+
+// Photos for the "More" pages, one per section, chosen to match each section's text.
+export const moreImages = {
+  "scholarship-program": {
+    banner: photo("1571260899304-425eee4c7efc", "Students studying together in a classroom"),
+    overview: photo("1588196749597-9ff075ee6b5b", "Online class on a laptop at home"),
+    mba: photo("1542744173-8e7e53415bb0", "Business team in a management meeting"),
+    msw: photo("1559027615-cd4628902d4a", "Volunteer working with a community group"),
+    studyWork: photo("1499951360447-b19be8fe80f5", "Work-from-home desk with a laptop and monitor"),
+    benefits: photo("1516321318423-f06f85e504b3", "Mentor guiding a student on a laptop"),
+  },
+  "campus-connect": {
+    banner: images.campus,
+    overview: photo("1543269865-cbf427effbad", "Young graduates talking about careers"),
+    benefits: photo("1606761568499-6d2451b23c66", "Students in a lecture hall for a campus drive"),
+  },
+  "channel-partner": {
+    banner: photo("1600880292089-90a7e086ee0c", "Partners joining hands as a team"),
+    overview: photo("1551836022-d5d88e9218df", "Counsellor talking with a student at a desk"),
+    benefits: photo("1579621970563-ebec7560ff3e", "Plant growing from a pile of coins"),
+  },
+  "csr-activities": {
+    banner: photo("1488521787991-ed7bbaae773c", "Smiling children in a community"),
+    education: photo("1509062522246-3755977927d7", "Children learning in a classroom"),
+    skilling: photo("1504917595217-d4dc5ebe6122", "Trainee welding in a vocational workshop"),
+    employability: photo("1586281380349-632531db7ed4", "Resume on a clipboard beside a laptop"),
+    benefits: photo("1593113598332-cd288d649433", "Volunteers packing supplies for a community"),
+  },
+  "talent-hiring-solutions": {
+    banner: photo("1600880292203-757bb62b4baf", "Colleagues celebrating a successful hire"),
+    overview: photo("1522071820081-009f0129c71c", "Team working together on laptops"),
+    benefits: photo("1590650153855-d9e808231d41", "Professional standing in a modern office"),
+    // One per service, in the order of talentServices (src/lib/talent.ts).
+    services: [
+      photo("1521791136064-7986c2920216", "Employer and new hire shaking hands"),
+      photo("1601597111158-2fceff292cdc", "Customer using a bank ATM"),
+      photo("1519389950473-47ba0277781c", "Contract team working at shared desks"),
+      photo("1627556704290-2b1f5853ff78", "Graduates throwing their caps outside a university"),
+      photo("1554224155-6726b3ff858f", "Payroll forms and a calculator"),
+      photo("1617347454431-f49d7ff5c3b1", "Gig delivery rider on a scooter"),
+    ],
+  },
+};

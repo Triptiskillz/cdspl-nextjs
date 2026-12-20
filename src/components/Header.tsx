@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import { mainNav, type NavItem } from "@/lib/nav";
-import { images } from "@/lib/images";
-import { wilp } from "@/lib/content";
+import { HeaderShell } from "./HeaderShell";
 import { Logo } from "./Logo";
+import { MegaMenuPanel } from "./MegaMenuPanel";
 import { MobileNav } from "./MobileNav";
 import { NavMenuItem } from "./NavMenuItem";
 import { NavTopLink } from "./NavTopLink";
@@ -39,63 +38,7 @@ function Chevron() {
 function MegaMenu({ item }: { item: NavItem }) {
   return (
     <div className={`${panel} inset-x-0`}>
-      <div className="grid grid-cols-[1fr_17rem] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
-        <div className="grid grid-cols-3 gap-x-6 gap-y-6 p-6">
-          {item.children!.map((group) => (
-            <div key={group.href}>
-              <Link href={group.href} className="group/cat flex items-center gap-3 rounded-xl p-1.5 -m-1.5 transition hover:bg-primary-50">
-                {group.image && (
-                  <span className="relative size-11 shrink-0 overflow-hidden rounded-lg">
-                    <Image
-                      src={group.image.src}
-                      alt=""
-                      fill
-                      sizes="44px"
-                      className="object-cover transition duration-500 group-hover/cat:scale-110"
-                    />
-                  </span>
-                )}
-                <span>
-                  <span className="block font-semibold text-secondary group-hover/cat:text-primary-600">{group.label}</span>
-                  <span className="block text-xs text-slate-500">
-                    {group.count} {group.count === 1 ? "programme" : "programmes"}
-                  </span>
-                </span>
-              </Link>
-              {group.children && (
-                <ul className="mt-3 space-y-1 border-l border-slate-100 pl-3 text-sm">
-                  {group.children.map((c) => (
-                    <li key={c.href}>
-                      <Link
-                        href={c.href}
-                        className="group/link flex items-center justify-between gap-2 rounded-md px-2 py-1 text-slate-600 transition hover:bg-slate-50 hover:text-primary-600"
-                      >
-                        <span className="line-clamp-1">{c.label}</span>
-                        <span className="-translate-x-1 opacity-0 transition group-hover/link:translate-x-0 group-hover/link:opacity-100" aria-hidden="true">
-                          →
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <aside className="relative isolate flex flex-col justify-end overflow-hidden p-6 text-white">
-          <Image src={images.classroom.src} alt="" fill sizes="17rem" className="-z-20 object-cover" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-primary-950 via-primary-900/80 to-primary-800/30" />
-          <p className="text-xs font-semibold tracking-wide text-primary-200 uppercase">Not sure where to start?</p>
-          <p className="mt-2 text-xl leading-snug font-bold">Get free guidance from our counsellors</p>
-          <Link href="/contact" className="btn-shine mt-5 inline-flex justify-center rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-primary-700 transition hover:-translate-y-0.5">
-            Get free counselling
-          </Link>
-          <Link href={wilp.path} className="mt-3 text-center text-sm font-medium text-primary-100 hover:text-white">
-            View all programmes →
-          </Link>
-        </aside>
-      </div>
+      <MegaMenuPanel groups={item.children!} />
     </div>
   );
 }
@@ -128,20 +71,19 @@ function Dropdown({ item }: { item: NavItem }) {
 
 export function Header() {
   return (
-    <header
-      style={{ viewTransitionName: "site-header" }}
-      className="header-raise sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-lg"
-    >
-      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-primary-600 via-primary-400 to-orange-400" />
-      <div className="container-page relative flex h-16 items-center justify-between lg:h-[4.5rem]">
+    <>
+    {/* Dims the page behind the open mega menu (see .mega-dim in globals.css). */}
+    <div aria-hidden="true" className="mega-dim" />
+    <HeaderShell>
+      <div className="container-page relative flex h-14 items-center justify-between lg:h-16">
         <Link href="/" aria-label={`${siteConfig.name} home`} className="transition hover:opacity-80">
-          <Logo className="text-2xl lg:text-[1.7rem]" />
+          <Logo className="text-xl lg:text-2xl" />
         </Link>
 
         <nav aria-label="Main" className="hidden h-full lg:block">
           <ul className="flex h-full items-center gap-1">
             {mainNav.map((item) => (
-              <NavMenuItem key={item.label} className={`group flex h-full items-center ${item.mega ? "" : "relative"}`}>
+              <NavMenuItem key={item.label} className={`group flex h-full items-center ${item.mega ? "mega-item" : "relative"}`}>
                 <NavTopLink
                   href={item.href}
                   className={topLink}
@@ -161,13 +103,13 @@ export function Header() {
           <a
             href={`tel:${siteConfig.phoneHref}`}
             aria-label={`Call ${siteConfig.phone}`}
-            className="grid size-10 place-items-center rounded-full border border-slate-200 text-slate-600 transition hover:border-primary-200 hover:bg-primary-50 hover:text-primary-600"
+            className="grid size-9 place-items-center rounded-full border border-slate-200 text-slate-600 transition hover:border-primary-200 hover:bg-primary-50 hover:text-primary-600"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4" aria-hidden="true">
               <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
             </svg>
           </a>
-          <Link href="/contact" className="btn-primary group gap-1.5 rounded-full px-5 text-sm">
+          <Link href="/contact" className="btn-primary group gap-1.5 rounded-full px-4 py-2 text-sm">
             Enquire now
             <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
           </Link>
@@ -175,6 +117,7 @@ export function Header() {
 
         <MobileNav items={mainNav} />
       </div>
-    </header>
+    </HeaderShell>
+    </>
   );
 }

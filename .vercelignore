@@ -5,3 +5,6 @@ node_modules
 .env*
 !.env.example
 .DS_Store
+
+# Source briefs (Word documents) — not part of the site.
+*.docx

@@ -9,6 +9,8 @@ export type Category = {
   slug: string;
   title: string; // full name, e.g. "B-Tech"
   description: string;
+  /** false = admissions closed: hidden from menus and listings; its pages show an "Admissions closed" notice. */
+  admissionsOpen?: boolean;
 };
 
 export type Course = {
@@ -42,32 +44,39 @@ export const categories: Category[] = [
   {
     slug: "polytechnic",
     title: "Polytechnic",
-    description: "Diploma-level engineering programmes that build strong technical foundations for working technicians.",
+    description:
+      "Diploma-level engineering programmes that build strong technical foundations for working technicians.",
   },
   {
     slug: "b-tech",
     title: "B-Tech",
-    description: "Undergraduate engineering degrees designed for working professionals and diploma holders.",
+    description:
+      "Undergraduate engineering degrees designed for working professionals and diploma holders.",
   },
   {
     slug: "bba",
     title: "BBA",
-    description: "Undergraduate business programmes that combine management theory with on-the-job learning.",
+    description:
+      "Undergraduate business programmes that combine management theory with on-the-job learning.",
   },
   {
     slug: "mba",
     title: "MBA",
-    description: "Postgraduate management programmes for professionals ready to step into leadership roles.",
+    description:
+      "Postgraduate management programmes for professionals ready to step into leadership roles.",
   },
   {
     slug: "msw",
     title: "MSW",
-    description: "A postgraduate programme in social work for professionals in the development and social sector.",
+    description:
+      "A postgraduate programme in social work for professionals in the development and social sector.",
   },
   {
     slug: "other-courses",
     title: "Other Courses",
-    description: "Short certificate and diploma programmes for quick, focused upskilling.",
+    description:
+      "Short certificate and diploma programmes for quick, focused upskilling.",
+    admissionsOpen: false, // not running at the moment (Dec 2026)
   },
 ];
 
@@ -77,7 +86,8 @@ const courses: Course[] = [
     slug: "diploma-in-mechanical-engineering",
     category: "polytechnic",
     title: "Diploma in Mechanical Engineering",
-    summary: "Core mechanical engineering — design, manufacturing, thermal systems and maintenance.",
+    summary:
+      "Core mechanical engineering — design, manufacturing, thermal systems and maintenance.",
     description:
       "A work-integrated diploma covering engineering drawing, manufacturing processes, thermal engineering and machine maintenance, applied directly in your workplace.",
     level: "Diploma",
@@ -93,10 +103,26 @@ const courses: Course[] = [
       "Apply quality and safety standards on the shop floor",
     ],
     syllabus: [
-      { title: "Engineering foundations", topics: ["Applied mathematics", "Applied physics", "Engineering drawing"] },
-      { title: "Manufacturing", topics: ["Workshop technology", "Machining", "Welding"] },
-      { title: "Thermal & fluids", topics: ["Thermodynamics", "Fluid mechanics", "IC engines"] },
-      { title: "Industry project", topics: ["Workplace project", "Maintenance", "Quality control"] },
+      {
+        title: "Engineering foundations",
+        topics: [
+          "Applied mathematics",
+          "Applied physics",
+          "Engineering drawing",
+        ],
+      },
+      {
+        title: "Manufacturing",
+        topics: ["Workshop technology", "Machining", "Welding"],
+      },
+      {
+        title: "Thermal & fluids",
+        topics: ["Thermodynamics", "Fluid mechanics", "IC engines"],
+      },
+      {
+        title: "Industry project",
+        topics: ["Workplace project", "Maintenance", "Quality control"],
+      },
     ],
     updated: "2026-12-01",
   },
@@ -104,7 +130,8 @@ const courses: Course[] = [
     slug: "diploma-in-electrical-engineering",
     category: "polytechnic",
     title: "Diploma in Electrical Engineering",
-    summary: "Electrical circuits, machines, power systems and installation practice.",
+    summary:
+      "Electrical circuits, machines, power systems and installation practice.",
     description:
       "A work-integrated diploma in electrical engineering covering circuits, electrical machines, power systems and safe installation practice.",
     level: "Diploma",
@@ -120,40 +147,28 @@ const courses: Course[] = [
       "Follow electrical safety standards",
     ],
     syllabus: [
-      { title: "Fundamentals", topics: ["Applied mathematics", "Basic electrical engineering", "Circuits"] },
-      { title: "Machines", topics: ["Transformers", "DC machines", "AC machines"] },
-      { title: "Power systems", topics: ["Generation", "Transmission", "Distribution"] },
-      { title: "Industry project", topics: ["Installation", "Estimation & costing", "Workplace project"] },
+      {
+        title: "Fundamentals",
+        topics: [
+          "Applied mathematics",
+          "Basic electrical engineering",
+          "Circuits",
+        ],
+      },
+      {
+        title: "Machines",
+        topics: ["Transformers", "DC machines", "AC machines"],
+      },
+      {
+        title: "Power systems",
+        topics: ["Generation", "Transmission", "Distribution"],
+      },
+      {
+        title: "Industry project",
+        topics: ["Installation", "Estimation & costing", "Workplace project"],
+      },
     ],
     updated: "2026-12-01",
-  },
-
-  {
-    slug: "diploma-in-electronics-engineering",
-    category: "polytechnic",
-    title: "Diploma in Electronics Engineering",
-    summary: "Electronic devices, circuits, communication systems and maintenance practice.",
-    description:
-      "A work-integrated diploma in electronics engineering covering devices, analog and digital circuits, communication systems and equipment maintenance.",
-    level: "Diploma",
-    duration: "3 years",
-    durationISO: "P3Y",
-    mode: "Blended",
-    eligibility: "10th pass, 12th pass or ITI; age 18–30.",
-    fee: "₹45,000 per year",
-    outcomes: [
-      "Build and test electronic circuits",
-      "Work with analog and digital systems",
-      "Understand communication equipment",
-      "Troubleshoot and maintain electronic devices",
-    ],
-    syllabus: [
-      { title: "Fundamentals", topics: ["Applied mathematics", "Electronic devices", "Circuit theory"] },
-      { title: "Circuits", topics: ["Analog electronics", "Digital electronics", "Microcontrollers"] },
-      { title: "Systems", topics: ["Communication systems", "Instrumentation", "Consumer electronics"] },
-      { title: "Industry project", topics: ["Testing & repair", "Workplace project"] },
-    ],
-    updated: "2026-12-08",
   },
 
   // ── B-Tech ───────────────────────────────────────────────
@@ -161,7 +176,8 @@ const courses: Course[] = [
     slug: "b-tech-in-mechanical-engineering",
     category: "b-tech",
     title: "B-Tech in Mechanical Engineering",
-    summary: "An engineering degree in design, thermal sciences and manufacturing for working professionals.",
+    summary:
+      "An engineering degree in design, thermal sciences and manufacturing for working professionals.",
     description:
       "A work-integrated B-Tech that deepens your expertise in machine design, thermal engineering, manufacturing and industrial management.",
     level: "Undergraduate",
@@ -177,10 +193,22 @@ const courses: Course[] = [
       "Lead engineering teams and projects",
     ],
     syllabus: [
-      { title: "Engineering sciences", topics: ["Engineering mathematics", "Mechanics", "Materials"] },
-      { title: "Design", topics: ["Machine design", "CAD/CAM", "Theory of machines"] },
-      { title: "Thermal engineering", topics: ["Heat transfer", "Refrigeration", "Power plants"] },
-      { title: "Capstone", topics: ["Industrial engineering", "Workplace project"] },
+      {
+        title: "Engineering sciences",
+        topics: ["Engineering mathematics", "Mechanics", "Materials"],
+      },
+      {
+        title: "Design",
+        topics: ["Machine design", "CAD/CAM", "Theory of machines"],
+      },
+      {
+        title: "Thermal engineering",
+        topics: ["Heat transfer", "Refrigeration", "Power plants"],
+      },
+      {
+        title: "Capstone",
+        topics: ["Industrial engineering", "Workplace project"],
+      },
     ],
     updated: "2026-12-01",
   },
@@ -188,7 +216,8 @@ const courses: Course[] = [
     slug: "b-tech-in-electrical-engineering",
     category: "b-tech",
     title: "B-Tech in Electrical Engineering",
-    summary: "An engineering degree in power systems, machines and control for working professionals.",
+    summary:
+      "An engineering degree in power systems, machines and control for working professionals.",
     description:
       "A work-integrated B-Tech covering power systems, electrical machines, power electronics and control systems.",
     level: "Undergraduate",
@@ -204,40 +233,21 @@ const courses: Course[] = [
       "Manage electrical projects end to end",
     ],
     syllabus: [
-      { title: "Engineering sciences", topics: ["Engineering mathematics", "Network analysis", "Electronics"] },
-      { title: "Machines & power", topics: ["Electrical machines", "Power systems", "Protection"] },
-      { title: "Advanced topics", topics: ["Power electronics", "Control systems", "Renewable energy"] },
+      {
+        title: "Engineering sciences",
+        topics: ["Engineering mathematics", "Network analysis", "Electronics"],
+      },
+      {
+        title: "Machines & power",
+        topics: ["Electrical machines", "Power systems", "Protection"],
+      },
+      {
+        title: "Advanced topics",
+        topics: ["Power electronics", "Control systems", "Renewable energy"],
+      },
       { title: "Capstone", topics: ["Workplace project"] },
     ],
     updated: "2026-12-01",
-  },
-
-  {
-    slug: "b-tech-in-electronics-engineering",
-    category: "b-tech",
-    title: "B-Tech in Electronics Engineering",
-    summary: "An engineering degree in electronic systems, embedded design and communication.",
-    description:
-      "A work-integrated B-Tech covering electronic circuits, embedded systems, signal processing and communication engineering for working professionals.",
-    level: "Undergraduate",
-    duration: "4 years",
-    durationISO: "P4Y",
-    mode: "Blended",
-    eligibility: "12th pass (Science stream) or diploma pass-out; age 18–30.",
-    fee: "₹70,000 per year",
-    outcomes: [
-      "Design analog and digital electronic systems",
-      "Develop embedded and microcontroller applications",
-      "Apply signal processing and communication principles",
-      "Lead electronics projects in industry",
-    ],
-    syllabus: [
-      { title: "Engineering sciences", topics: ["Engineering mathematics", "Network analysis", "Electronic devices"] },
-      { title: "Core electronics", topics: ["Analog circuits", "Digital design", "Microprocessors"] },
-      { title: "Advanced topics", topics: ["Embedded systems", "Signal processing", "Communication engineering"] },
-      { title: "Capstone", topics: ["Workplace project"] },
-    ],
-    updated: "2026-12-08",
   },
 
   // ── BBA ──────────────────────────────────────────────────
@@ -245,7 +255,8 @@ const courses: Course[] = [
     slug: "bba-in-marketing-management",
     category: "bba",
     title: "BBA in Marketing Management",
-    summary: "Business fundamentals with a specialisation in marketing, sales and branding.",
+    summary:
+      "Business fundamentals with a specialisation in marketing, sales and branding.",
     description:
       "A work-integrated BBA that builds business fundamentals and specialises in marketing strategy, sales, consumer behaviour and digital marketing.",
     level: "Undergraduate",
@@ -261,20 +272,34 @@ const courses: Course[] = [
       "Run digital marketing campaigns",
     ],
     syllabus: [
-      { title: "Business foundations", topics: ["Principles of management", "Economics", "Accounting"] },
-      { title: "Marketing", topics: ["Marketing management", "Consumer behaviour", "Sales management"] },
-      { title: "Specialisation", topics: ["Brand management", "Digital marketing", "Retail"] },
+      {
+        title: "Business foundations",
+        topics: ["Principles of management", "Economics", "Accounting"],
+      },
+      {
+        title: "Marketing",
+        topics: [
+          "Marketing management",
+          "Consumer behaviour",
+          "Sales management",
+        ],
+      },
+      {
+        title: "Specialisation",
+        topics: ["Brand management", "Digital marketing", "Retail"],
+      },
       { title: "Capstone", topics: ["Workplace project"] },
     ],
     updated: "2026-12-01",
   },
   {
-    slug: "bba-in-human-resource-management",
+    slug: "bba-in-hospitality-and-hotel-management",
     category: "bba",
-    title: "BBA in Human Resource Management",
-    summary: "People management, recruitment and HR operations for working professionals.",
+    title: "BBA in Hospitality & Hotel Management",
+    summary:
+      "Business fundamentals with a specialisation in hotel operations and guest services.",
     description:
-      "A work-integrated BBA covering recruitment, training, employee relations and HR operations — applied directly in your workplace.",
+      "A work-integrated BBA covering front office, food & beverage, housekeeping and hospitality management — applied directly in your workplace.",
     level: "Undergraduate",
     duration: "3 years",
     durationISO: "P3Y",
@@ -282,18 +307,31 @@ const courses: Course[] = [
     eligibility: "12th pass (any stream); age 18–30.",
     fee: "₹45,000 per year",
     outcomes: [
-      "Run recruitment and onboarding processes",
-      "Support training and employee development",
-      "Handle payroll, compliance and HR records",
-      "Build positive employee relations",
+      "Understand core business and hospitality functions",
+      "Manage front office and guest relations",
+      "Run food & beverage and housekeeping operations",
+      "Deliver consistent service quality",
     ],
     syllabus: [
-      { title: "Business foundations", topics: ["Principles of management", "Economics", "Accounting"] },
-      { title: "HR core", topics: ["Human resource management", "Recruitment & selection", "Training & development"] },
-      { title: "Specialisation", topics: ["Labour laws", "Compensation & payroll", "Employee relations"] },
+      {
+        title: "Business foundations",
+        topics: ["Principles of management", "Economics", "Accounting"],
+      },
+      {
+        title: "Hospitality core",
+        topics: [
+          "Front office operations",
+          "Food & beverage service",
+          "Housekeeping",
+        ],
+      },
+      {
+        title: "Specialisation",
+        topics: ["Hotel management", "Tourism", "Event management"],
+      },
       { title: "Capstone", topics: ["Workplace project"] },
     ],
-    updated: "2026-12-08",
+    updated: "2026-12-20",
   },
 
   // ── MBA ──────────────────────────────────────────────────
@@ -301,7 +339,8 @@ const courses: Course[] = [
     slug: "mba-in-marketing",
     category: "mba",
     title: "MBA in Marketing",
-    summary: "Advanced marketing strategy, brand leadership and analytics for managers.",
+    summary:
+      "Advanced marketing strategy, brand leadership and analytics for managers.",
     description:
       "A work-integrated MBA that develops strategic marketing, brand management, marketing analytics and leadership skills.",
     level: "Postgraduate",
@@ -317,9 +356,22 @@ const courses: Course[] = [
       "Manage teams and budgets",
     ],
     syllabus: [
-      { title: "Management core", topics: ["Organisational behaviour", "Managerial economics", "Finance"] },
-      { title: "Marketing core", topics: ["Strategic marketing", "Consumer insights", "Marketing research"] },
-      { title: "Specialisation", topics: ["Brand management", "Marketing analytics", "B2B marketing"] },
+      {
+        title: "Management core",
+        topics: ["Organisational behaviour", "Managerial economics", "Finance"],
+      },
+      {
+        title: "Marketing core",
+        topics: [
+          "Strategic marketing",
+          "Consumer insights",
+          "Marketing research",
+        ],
+      },
+      {
+        title: "Specialisation",
+        topics: ["Brand management", "Marketing analytics", "B2B marketing"],
+      },
       { title: "Capstone", topics: ["Workplace project"] },
     ],
     updated: "2026-12-01",
@@ -328,7 +380,8 @@ const courses: Course[] = [
     slug: "mba-in-human-resource",
     category: "mba",
     title: "MBA in Human Resource",
-    summary: "Strategic HR, talent management and employee relations for managers.",
+    summary:
+      "Strategic HR, talent management and employee relations for managers.",
     description:
       "A work-integrated MBA covering strategic HRM, talent acquisition, performance management, labour laws and employee relations.",
     level: "Postgraduate",
@@ -344,9 +397,22 @@ const courses: Course[] = [
       "Apply labour laws and handle employee relations",
     ],
     syllabus: [
-      { title: "Management core", topics: ["Organisational behaviour", "Managerial economics", "Finance"] },
-      { title: "HR core", topics: ["Strategic HRM", "Talent acquisition", "Training & development"] },
-      { title: "Specialisation", topics: ["Compensation", "Labour laws", "HR analytics"] },
+      {
+        title: "Management core",
+        topics: ["Organisational behaviour", "Managerial economics", "Finance"],
+      },
+      {
+        title: "HR core",
+        topics: [
+          "Strategic HRM",
+          "Talent acquisition",
+          "Training & development",
+        ],
+      },
+      {
+        title: "Specialisation",
+        topics: ["Compensation", "Labour laws", "HR analytics"],
+      },
       { title: "Capstone", topics: ["Workplace project"] },
     ],
     updated: "2026-12-01",
@@ -357,7 +423,8 @@ const courses: Course[] = [
     slug: "master-of-social-work",
     category: "msw",
     title: "Master of Social Work (MSW)",
-    summary: "Professional social work practice, community development and welfare administration.",
+    summary:
+      "Professional social work practice, community development and welfare administration.",
     description:
       "A work-integrated MSW for professionals in NGOs, CSR and the development sector, covering social work methods, community development and welfare policy.",
     level: "Postgraduate",
@@ -372,10 +439,22 @@ const courses: Course[] = [
       "Manage NGO and CSR projects",
     ],
     syllabus: [
-      { title: "Foundations", topics: ["History of social work", "Sociology", "Psychology"] },
-      { title: "Methods", topics: ["Case work", "Group work", "Community organisation"] },
-      { title: "Specialisation", topics: ["CSR", "Welfare administration", "Project management"] },
-      { title: "Field work", topics: ["Supervised field work", "Workplace project"] },
+      {
+        title: "Foundations",
+        topics: ["History of social work", "Sociology", "Psychology"],
+      },
+      {
+        title: "Methods",
+        topics: ["Case work", "Group work", "Community organisation"],
+      },
+      {
+        title: "Specialisation",
+        topics: ["CSR", "Welfare administration", "Project management"],
+      },
+      {
+        title: "Field work",
+        topics: ["Supervised field work", "Workplace project"],
+      },
     ],
     updated: "2026-12-01",
   },
@@ -385,7 +464,8 @@ const courses: Course[] = [
     slug: "certificate-in-operations-management",
     category: "other-courses",
     title: "Certificate in Operations Management",
-    summary: "Practical operations, supply chain and process improvement skills.",
+    summary:
+      "Practical operations, supply chain and process improvement skills.",
     description:
       "A short certificate covering operations planning, supply chain basics, inventory and process improvement for supervisors and team leads.",
     level: "Certificate",
@@ -400,8 +480,14 @@ const courses: Course[] = [
       "Measure operational performance",
     ],
     syllabus: [
-      { title: "Operations basics", topics: ["Planning", "Scheduling", "Capacity"] },
-      { title: "Supply chain", topics: ["Procurement", "Inventory", "Logistics"] },
+      {
+        title: "Operations basics",
+        topics: ["Planning", "Scheduling", "Capacity"],
+      },
+      {
+        title: "Supply chain",
+        topics: ["Procurement", "Inventory", "Logistics"],
+      },
       { title: "Improvement", topics: ["Lean", "Six Sigma basics", "KPIs"] },
     ],
     updated: "2026-12-01",
@@ -425,7 +511,10 @@ const courses: Course[] = [
       "Measure campaign results",
     ],
     syllabus: [
-      { title: "Marketing basics", topics: ["Marketing mix", "Segmentation", "Positioning"] },
+      {
+        title: "Marketing basics",
+        topics: ["Marketing mix", "Segmentation", "Positioning"],
+      },
       { title: "Sales", topics: ["Selling skills", "Negotiation", "CRM"] },
       { title: "Digital", topics: ["Social media", "SEO basics", "Analytics"] },
     ],
@@ -435,7 +524,8 @@ const courses: Course[] = [
     slug: "diploma-in-hotel-management",
     category: "other-courses",
     title: "Diploma in Hotel Management",
-    summary: "Hands-on hotel operations — front office, housekeeping and F&B service.",
+    summary:
+      "Hands-on hotel operations — front office, housekeeping and F&B service.",
     description:
       "A diploma for hospitality staff covering front office, housekeeping, food production and food & beverage service.",
     level: "Diploma",
@@ -450,24 +540,50 @@ const courses: Course[] = [
       "Communicate professionally with guests",
     ],
     syllabus: [
-      { title: "Front office & housekeeping", topics: ["Reservations", "Guest relations", "Room standards"] },
-      { title: "Food & beverage", topics: ["Food production", "F&B service", "Hygiene"] },
-      { title: "Professional skills", topics: ["Communication", "Grooming", "Workplace project"] },
+      {
+        title: "Front office & housekeeping",
+        topics: ["Reservations", "Guest relations", "Room standards"],
+      },
+      {
+        title: "Food & beverage",
+        topics: ["Food production", "F&B service", "Hygiene"],
+      },
+      {
+        title: "Professional skills",
+        topics: ["Communication", "Grooming", "Workplace project"],
+      },
     ],
     updated: "2026-12-01",
   },
 ];
 
-export function getCategories() {
-  return categories;
+type Scope = { includeClosed?: boolean };
+
+export function isAdmissionsOpen(
+  category: Pick<Category, "admissionsOpen"> | undefined,
+) {
+  return category?.admissionsOpen !== false;
 }
 
+/** Categories open for admission; pass { includeClosed: true } for every category (e.g. to build their pages). */
+export function getCategories({ includeClosed = false }: Scope = {}) {
+  return includeClosed ? categories : categories.filter(isAdmissionsOpen);
+}
+
+/** Looks up any category, open or closed. */
 export function getCategory(slug: string) {
   return categories.find((c) => c.slug === slug);
 }
 
-export function getCourses(category?: string) {
-  return category ? courses.filter((c) => c.category === category) : courses;
+/** Courses in open categories; pass { includeClosed: true } for every course. */
+export function getCourses(
+  category?: string,
+  { includeClosed = false }: Scope = {},
+) {
+  const list = includeClosed
+    ? courses
+    : courses.filter((c) => isAdmissionsOpen(getCategory(c.category)));
+  return category ? list.filter((c) => c.category === category) : list;
 }
 
 export function getCourse(category: string, slug: string) {

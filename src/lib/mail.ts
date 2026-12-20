@@ -11,6 +11,10 @@ export type Enquiry = {
   company: string;
   programme: string;
   message: string;
+  city?: string;
+  experience?: string;
+  /** CV attached to job applications. */
+  resume?: { filename: string; content: Buffer; contentType: string };
 };
 
 const sourceLabel: Record<string, string> = {
@@ -18,6 +22,9 @@ const sourceLabel: Record<string, string> = {
   employer: "Employer enquiry",
   wilp: "WILP program enquiry",
   other: "Other enquiry",
+  jobseeker: "Job application",
+  campus: "Campus drive registration",
+  partner: "Channel partner registration",
   chat: "Website chat",
 };
 
@@ -66,8 +73,20 @@ export async function sendEnquiryEmails(e: Enquiry) {
     ["Name", e.name],
     ["Email", e.email],
     ["Phone", e.phone],
-    ["Company", e.company],
-    ["Enquiring about", e.programme],
+    [e.type === "campus" ? "College / university" : "Company", e.company],
+    [
+      e.type === "jobseeker"
+        ? "Applying for"
+        : e.type === "campus"
+          ? "Candidate type"
+          : e.type === "partner"
+            ? "Partner type"
+            : "Enquiring about",
+      e.programme,
+    ],
+    [e.type === "campus" ? "Year of passing" : "Experience", e.experience ?? ""],
+    ["City", e.city ?? ""],
+    ["CV", e.resume ? `${e.resume.filename} (attached)` : ""],
   ];
   const table = rows
     .filter(([, v]) => v)
@@ -88,15 +107,20 @@ export async function sendEnquiryEmails(e: Enquiry) {
       to: adminTo,
       replyTo: { name: e.name, address: e.email },
       subject: `New ${source.toLowerCase()}: ${e.name}${e.programme ? ` — ${e.programme}` : ""}`,
-      text: rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n") + (e.message ? `\n\nMessage:\n${e.message}` : ""),
+      text:
+        rows
+          .filter(([, v]) => v)
+          .map(([k, v]) => `${k}: ${v}`)
+          .join("\n") + (e.message ? `\n\nMessage:\n${e.message}` : ""),
       html: layout(`New enquiry — ${esc(source)}`, `<table style="font-size:14px">${table}</table>${msg}`),
+      attachments: e.resume ? [e.resume] : undefined,
     }),
     // 2. Confirmation to the visitor.
     t.sendMail({
       from,
       to: e.email,
       replyTo: adminTo,
-      subject: `We've received your enquiry — ${siteConfig.name}`,
+      subject: `We've received your ${e.type === "jobseeker" ? "job application" : e.type === "campus" ? "campus drive registration" : e.type === "partner" ? "channel partner registration" : "enquiry"} — ${siteConfig.name}`,
       text: `Hi ${e.name},\n\nThank you for contacting ${siteConfig.name}. Our team will get back to you shortly.\nFor urgent queries call us on ${siteConfig.phone}.${e.message ? `\n\nYour message:\n${e.message}` : ""}\n\n— Team ${siteConfig.name}`,
       html: layout(
         `Thank you, ${esc(e.name)}!`,

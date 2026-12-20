@@ -17,7 +17,7 @@ export const chatTopics: ChatTopic[] = [
     label: "Programmes",
     keywords: ["programme", "program", "course", "diploma", "degree", "polytechnic", "b-tech", "btech", "bba", "mba", "wilp", "study"],
     reply:
-      "We offer Work Integrated Learning Programmes with UGC/AICTE-approved university partners: Polytechnic diplomas (Mechanical, Electrical, Electronics), B-Tech (Mechanical, Electrical, Electronics), BBA and MBA (HR & Marketing).",
+      "We offer Work Integrated Learning Programmes with UGC/AICTE-approved university partners: Polytechnic diplomas (Mechanical, Electrical), B-Tech (Mechanical, Electrical), BBA (Marketing, Hospitality & Hotel Management), MBA (Marketing, HR) and MSW.",
     links: [{ label: "Browse all programmes", href: "/wilp-program" }],
   },
   {
@@ -66,7 +66,7 @@ export const chatTopics: ChatTopic[] = [
     id: "contact",
     label: "Contact",
     keywords: ["contact", "call", "phone", "number", "email", "address", "office", "visit", "where", "location"],
-    reply: `Call us on ${siteConfig.phone} or email ${siteConfig.email}. Our corporate office is at ${siteConfig.address.street}, ${siteConfig.address.city}.`,
+    reply: `Call us on ${siteConfig.phone} or email ${siteConfig.email}. Our office is at ${siteConfig.address.street}, ${siteConfig.address.city}.`,
     links: [{ label: "Contact page", href: "/contact" }],
   },
 ];

@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { HeroVideo } from "@/components/HeroVideo";
+import { CourseSearch, RotatingWord } from "@/components/HeroSearch";
 import { Backdrop } from "@/components/Backdrop";
 import { CountUp } from "@/components/CountUp";
 import { categoryPath, coursePath, getCategories, getCourses, wilp } from "@/lib/content";
 import { morePages } from "@/lib/pages";
-import { industries, recruiters, siteConfig, siteStats, universityPartners } from "@/lib/site";
+import { clients, industries, recruiters, siteConfig, siteStats, universityPartners } from "@/lib/site";
 import { categoryImages, images } from "@/lib/images";
-import { Tilt } from "@/components/Tilt";
 import { Icon, icons } from "@/components/Icon";
 import { delay } from "@/lib/motion";
 import type { CSSProperties } from "react";
@@ -51,7 +52,7 @@ const faqs = [
   },
   {
     q: "Which WILP programmes do you offer?",
-    a: "Polytechnic diplomas (Mechanical, Electrical, Electronics), B-Tech (Mechanical, Electrical, Electronics), BBA and MBA (HR and Marketing), offered with UGC-recognised and UGC/AICTE-approved university partners.",
+    a: "Polytechnic diplomas (Mechanical, Electrical), B-Tech (Mechanical, Electrical), BBA (Marketing, Hospitality & Hotel Management), MBA (Marketing, HR) and MSW, offered with UGC-recognised and UGC/AICTE-approved university partners.",
   },
   {
     q: "How much do the programmes cost, and how do I pay?",
@@ -465,133 +466,88 @@ function Faq() {
   );
 }
 
+// Home hero: the rotating word under the headline, and the programme chips under the search.
+const heroWords = ["Degree", "Promotion", "Salary Hike", "Dream Job", "Big Move"];
+const heroChips = [
+  ...getCategories().map((c) => ({
+    label: c.title,
+    href: categoryPath(c),
+    icon:
+      ({ polytechnic: icons.layers, "b-tech": icons.building, bba: icons.briefcase, mba: icons.trend, msw: icons.heart } as Record<
+        string,
+        string
+      >)[c.slug] ?? icons.book,
+  })),
+  { label: "Scholarship", href: morePages["scholarship-program"].path, icon: icons.award },
+  { label: "Campus Connect", href: morePages["campus-connect"].path, icon: icons.users },
+  { label: "Talent Hiring", href: morePages["talent-hiring-solutions"].path, icon: icons.search },
+];
+
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-primary-50 to-white">
-        <Backdrop />
-        <div className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:pb-32">
-          <div>
-            <p className="animate-in inline-flex items-center gap-2 rounded-full border border-primary-200 bg-white/70 px-3 py-1 text-sm font-semibold text-primary-700 backdrop-blur">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary-500 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-primary-600" />
-              </span>
-              {siteConfig.tagline}
-            </p>
-            <h1
-              className="mt-5 text-4xl font-extrabold tracking-tight text-secondary sm:text-5xl lg:text-7xl"
-            >
-              <span className="sr-only">Learn while you earn.</span>
-              <span aria-hidden="true">
-                {["Learn", "while", "you"].map((w, i) => (
-                  <span key={w} className="word-in mr-[0.25em]" style={delay(120 + i * 110)}>
-                    {w}
-                  </span>
-                ))}
-              </span>
-              <span className="word-in" style={delay(470)} aria-hidden="true">
-              <span className="word-rotate">
-                <span><span className="text-gradient">earn.</span></span>
-                <span><span className="text-gradient">grow.</span></span>
-                <span><span className="text-gradient">lead.</span></span>
-              </span>
-              </span>
-            </h1>
-            <p
-              className="animate-in mt-6 max-w-xl text-lg leading-8 text-slate-600"
-              style={delay(550)}
-            >
-              {siteConfig.description}
-            </p>
-            <div
-              className="animate-in mt-8 flex flex-col gap-3 sm:flex-row"
-              style={delay(650)}
-            >
-              <Link href={wilp.path} className="btn-primary group gap-2">
-                Explore WILP programmes
-                <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-              </Link>
-              <Link href={morePages["talent-hiring-solutions"].path} className="btn-secondary">
-                I&apos;m an employer
-              </Link>
-            </div>
-          </div>
-          <div className="animate-in relative mx-auto w-full max-w-lg lg:max-w-none" style={delay(350)}>
-            <div aria-hidden="true" className="orbit pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-[115%] -translate-x-1/2 -translate-y-1/2">
-              <span />
-            </div>
-            <div className="parallax">
-            <Tilt>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-2xl shadow-primary-900/25 ring-1 ring-white/50">
-              <Image
-                src={images.hero.src}
-                alt={images.hero.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 40rem, 100vw"
-                className="object-cover"
+      {/* Hero — full-width campus video, centred serif headline, search and programme chips */}
+      <HeroVideo>
+        <div className="container-page flex min-h-[32rem] flex-col items-center pt-24 pb-7 text-center sm:min-h-[33rem] sm:pt-28 lg:min-h-[35rem] lg:pt-32 lg:pb-8">
+          <h1
+            className="animate-in text-3xl leading-[1.1] font-extrabold tracking-tight italic [text-shadow:0_1px_18px_rgb(255_255_255/0.55)] sm:text-4xl lg:text-5xl"
+            style={{ fontFamily: "var(--font-display-face), Georgia, serif" }}
+          >
+            <span className="sr-only">Study today for your next degree, promotion, salary hike or dream job.</span>
+            <span aria-hidden="true" className="block text-primary-600">
+              Study Today For Your
+            </span>
+            <RotatingWord words={heroWords} className="text-secondary" />
+          </h1>
+
+          <div className="mt-auto w-full pt-10">
+            <div className="animate-in mx-auto max-w-2xl" style={delay(250)}>
+              <CourseSearch
+                fallback={wilp.path}
+                courses={getCourses().map((c) => ({
+                  title: c.title,
+                  href: coursePath(c),
+                  category: getCategories().find((k) => k.slug === c.category)?.title ?? "",
+                }))}
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary-900/30 to-transparent" />
             </div>
-            <div className="absolute -bottom-10 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:block lg:-left-10">
-              <div className="relative aspect-square">
-                <Image src={images.heroSecondary.src} alt={images.heroSecondary.alt} fill sizes="10rem" className="object-cover" />
-              </div>
-            </div>
-            <div
-              className="absolute -top-5 -right-3 flex items-center gap-3 rounded-2xl border border-white/60 bg-white/80 px-4 py-3 shadow-xl backdrop-blur-md"
-              style={{ animation: "float 7s ease-in-out infinite" }}
+            <ul
+              aria-label="Browse by programme"
+              className="animate-in mt-6 flex flex-wrap justify-center gap-2.5 sm:gap-3 xl:flex-nowrap xl:gap-1.5"
+              style={delay(400)}
             >
-              <span className="grid size-10 place-items-center rounded-xl bg-primary-600 text-white">
-                <Icon path={icons.award} />
-              </span>
-              <div>
-                <p className="text-lg leading-tight font-extrabold text-secondary">UGC / AICTE</p>
-                <p className="text-xs text-slate-500">approved university partners</p>
-              </div>
-            </div>
-            <div
-              className="absolute right-6 -bottom-6 flex items-center gap-3 rounded-2xl border border-white/60 bg-white/80 px-4 py-3 shadow-xl backdrop-blur-md"
-              style={{ animation: "float 9s ease-in-out -3s infinite" }}
-            >
-              <div className="flex -space-x-2">
-                {universityPartners.slice(0, 3).map((u) => (
-                  <span key={u.name} className="relative size-8 overflow-hidden rounded-full bg-white ring-2 ring-white">
-                    <Image src={u.logo} alt="" fill sizes="32px" className="object-contain p-0.5" />
-                  </span>
-                ))}
-              </div>
-              <div>
-                <p className="text-sm leading-tight font-bold text-secondary">500+ colleges</p>
-                <p className="text-xs text-slate-500">partner with us</p>
-              </div>
-            </div>
-            </Tilt>
-            </div>
+              {heroChips.map((c) => (
+                <li key={c.href}>
+                  <Link
+                    href={c.href}
+                    className="group inline-flex items-center gap-2 rounded-full border-2 border-primary-200 bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap text-secondary shadow-md shadow-black/10 transition hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-700 sm:text-base xl:px-3.5 xl:text-[15px]"
+                  >
+                    <Icon path={c.icon} className="size-5 text-primary-600 xl:size-[18px]" />
+                    {c.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-        <a
-          href="#programmes"
-          aria-label="Scroll to programmes"
-          className="animate-in scroll-cue absolute bottom-6 left-1/2 hidden h-10 w-6 -translate-x-1/2 justify-center rounded-full border-2 border-slate-300 pt-2 transition hover:border-primary-500 lg:flex"
-          style={delay(900)}
-        >
-          <span className="block size-1.5 rounded-full bg-primary-600" />
-        </a>
-      </section>
+      </HeroVideo>
 
-      {/* Programme marquee */}
-      <section id="programmes" aria-label="Programmes we offer" className="scroll-mt-20 border-y border-slate-200 bg-white py-5">
-        <div className="marquee overflow-hidden">
-          <div className="marquee-track">
+      {/* Tagline + universities & recruiters logo strip */}
+      <section id="programmes" className="scroll-mt-20 bg-white pt-10 pb-6 sm:pt-12">
+        <div className="container-page text-center">
+          <p className="reveal text-2xl font-bold tracking-tight text-secondary sm:text-4xl">
+            <span className="text-primary-600">Learn while you earn</span> with India&apos;s work-integrated learning
+            platform.
+          </p>
+          <h2 className="mt-10 text-xl font-semibold text-slate-400 sm:text-3xl">Recognised universities, top recruiters</h2>
+        </div>
+        <div className="marquee mt-8 overflow-hidden">
+          <div className="marquee-track" style={{ animationDuration: "45s" }}>
             {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0 items-center">
-                {getCourses().map((c) => (
-                  <li key={c.slug} className="flex items-center gap-8 px-4 text-lg font-semibold whitespace-nowrap text-slate-400">
-                    <span className="transition hover:text-primary-600">{c.title}</span>
-                    <span className="size-1.5 rounded-full bg-primary-300" />
+              <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0 items-center gap-12 pr-12">
+                {[...universityPartners, ...clients].map((l) => (
+                  <li key={l.name} className="relative h-14 w-32 shrink-0">
+                    <Image src={l.logo} alt={copy === 0 ? l.name : ""} fill sizes="128px" className="object-contain" />
                   </li>
                 ))}
               </ul>

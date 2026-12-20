@@ -25,7 +25,6 @@ export const siteConfig = {
   phone: "0120-4210159",
   phoneHref: "+911204210159",
   address: {
-    label: "Corporate Office",
     street: "2nd Floor, H-105, Sector-63",
     city: "Noida",
     region: "Uttar Pradesh",
@@ -77,16 +76,61 @@ export const recruiters = [
 ] as const;
 
 // Clients shown on cbsplindia.com ("Our Clients" and "Our BFSI Clients", Dec 2026).
-// The site shows logos only; names below are read from the logo file names.
-export const clients = [
-  "Airtel", "Amazon", "BigBasket", "DBS Bank", "Cars24", "EbixCash", "Flipkart", "IndiaMART", "Jindal", "Justdial", "Lenskart",
-  "Okaya", "OYO", "Reliance", "Spinny", "Swiggy", "Tata", "TCS", "Tech Mahindra", "upGrad", "Zepto", "Zomato",
-] as const;
-export const bfsiClients = [
-  "Aditya Birla Capital", "AU Small Finance Bank", "Canara HSBC Life", "DBS Bank", "EFL", "Fincare", "Fincorp", "HDFC Sales", "HFS",
-  "ICICI", "IndusInd Bank", "JM Financial", "Kinara Capital", "Kotak Life Insurance", "Motilal Oswal", "MyMoney", "Ratnaafin",
-  "RBL Bank", "Reliance", "Rupeek", "Shubham Finance", "SMC Finance", "Svarkarma", "Tata Capital", "Utkarsh Small Finance Bank", "Vastu",
-] as const;
+// Logos (150×100 PNG) copied from cbsplindia.com into /public/clients; names read from the logo file names.
+// cbsplindia.com's corporate DBS logo is missing, so both lists use the BFSI one.
+export type Client = { name: string; logo: string };
+export const clients: Client[] = [
+  { name: "Airtel", logo: "/clients/corporate/airtel.png" },
+  { name: "Amazon", logo: "/clients/corporate/amazon.png" },
+  { name: "BigBasket", logo: "/clients/corporate/bigbasket.png" },
+  { name: "DBS Bank", logo: "/clients/bfsi/DBS.png" },
+  { name: "Cars24", logo: "/clients/corporate/cars24.png" },
+  { name: "EbixCash", logo: "/clients/corporate/ebixcash.png" },
+  { name: "Flipkart", logo: "/clients/corporate/flipkart.png" },
+  { name: "IndiaMART", logo: "/clients/corporate/indiamart.png" },
+  { name: "Jindal", logo: "/clients/corporate/jindal.png" },
+  { name: "Justdial", logo: "/clients/corporate/justdial.png" },
+  { name: "Lenskart", logo: "/clients/corporate/lenskart.png" },
+  { name: "Okaya", logo: "/clients/corporate/okaya.png" },
+  { name: "OYO", logo: "/clients/corporate/oyo.png" },
+  { name: "Reliance", logo: "/clients/corporate/reliance.png" },
+  { name: "Spinny", logo: "/clients/corporate/spinny.png" },
+  { name: "Swiggy", logo: "/clients/corporate/swiggy.png" },
+  { name: "Tata", logo: "/clients/corporate/tata.png" },
+  { name: "TCS", logo: "/clients/corporate/tcs.png" },
+  { name: "Tech Mahindra", logo: "/clients/corporate/techmahindra.png" },
+  { name: "upGrad", logo: "/clients/corporate/upgrad.png" },
+  { name: "Zepto", logo: "/clients/corporate/zepto.png" },
+  { name: "Zomato", logo: "/clients/corporate/zomato.png" },
+];
+export const bfsiClients: Client[] = [
+  { name: "Aditya Birla Capital", logo: "/clients/bfsi/adityabirlacapital.png" },
+  { name: "AU Small Finance Bank", logo: "/clients/bfsi/AU.png" },
+  { name: "Canara HSBC Life", logo: "/clients/bfsi/CanaraHSBC.png" },
+  { name: "DBS Bank", logo: "/clients/bfsi/DBS.png" },
+  { name: "EFL", logo: "/clients/bfsi/efl.png" },
+  { name: "Fincare", logo: "/clients/bfsi/fincare.png" },
+  { name: "Fincorp", logo: "/clients/bfsi/Fincorp.png" },
+  { name: "HDFC Sales", logo: "/clients/bfsi/HDFCsales.png" },
+  { name: "HFS", logo: "/clients/bfsi/hfs.png" },
+  { name: "ICICI", logo: "/clients/bfsi/icici.png" },
+  { name: "IndusInd Bank", logo: "/clients/bfsi/InduslndBank.png" },
+  { name: "JM Financial", logo: "/clients/bfsi/jmfinancial.png" },
+  { name: "Kinara Capital", logo: "/clients/bfsi/KinaraCapital.png" },
+  { name: "Kotak Life Insurance", logo: "/clients/bfsi/kotallifeinsurance.png" },
+  { name: "Motilal Oswal", logo: "/clients/bfsi/MotilalOswal.png" },
+  { name: "MyMoney", logo: "/clients/bfsi/mymoney.png" },
+  { name: "Ratnaafin", logo: "/clients/bfsi/Ratnaafin.png" },
+  { name: "RBL Bank", logo: "/clients/bfsi/RBLbank.png" },
+  { name: "Reliance", logo: "/clients/bfsi/reliance.png" },
+  { name: "Rupeek", logo: "/clients/bfsi/Rupeek.png" },
+  { name: "Shubham Finance", logo: "/clients/bfsi/shubhamfinancecompany.png" },
+  { name: "SMC Finance", logo: "/clients/bfsi/smcfinance.png" },
+  { name: "Svarkarma", logo: "/clients/bfsi/svarkarma.png" },
+  { name: "Tata Capital", logo: "/clients/bfsi/tatacapital.png" },
+  { name: "Utkarsh Small Finance Bank", logo: "/clients/bfsi/UtkarshSmallFinanceBank.png" },
+  { name: "Vastu", logo: "/clients/bfsi/vastu.png" },
+];
 
 export const industries = [
   "Pharma & Healthcare", "Electronics", "Electricals", "IT & Telecom", "Infrastructure", "FMCG", "Retail",

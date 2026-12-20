@@ -71,7 +71,10 @@ export function Footer() {
     { href: "/about", label: "About us" },
     ...Object.values(morePages).map((p) => ({ href: p.path, label: p.label })),
     { href: blog.path, label: blog.label },
-    { href: "/contact", label: "Contact us" },
+  ];
+  const offices = [
+    [`${siteConfig.address.street},`, `${siteConfig.address.city}, ${siteConfig.address.region} ${siteConfig.address.postalCode}`],
+    [siteConfig.registeredOffice],
   ];
   const tel = `tel:${siteConfig.phoneHref}`;
   const contacts = [
@@ -80,7 +83,7 @@ export function Footer() {
     {
       href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`,
       icon: icon.pin,
-      title: `Visit our ${siteConfig.address.label.toLowerCase()}`,
+      title: "Visit us",
       value: `${siteConfig.address.city}, ${siteConfig.address.region}`,
       external: true,
     },
@@ -158,21 +161,24 @@ export function Footer() {
           <LinkColumn title="Company" links={companyLinks} />
 
           <div>
-            <p className="text-sm font-bold tracking-wide text-primary-700 uppercase">{siteConfig.address.label}</p>
+            <p className="text-sm font-bold tracking-wide text-primary-700 uppercase">Our offices</p>
             <span aria-hidden="true" className="mt-3 block h-0.5 w-8 rounded-full bg-gradient-to-r from-primary-600 to-orange-400" />
-            <address className="mt-5 flex gap-3 text-sm leading-7 text-slate-600 not-italic">
-              <Svg d={icon.pin} className="mt-1 size-4 shrink-0 text-primary-500" />
-              <span>
-                {siteConfig.address.street},
-                <br />
-                {siteConfig.address.city}, {siteConfig.address.region} {siteConfig.address.postalCode}
-              </span>
-            </address>
-            <p className="mt-4 text-xs leading-6 text-slate-500">
-              <span className="font-semibold text-slate-700">Registered office:</span> {siteConfig.registeredOffice}
-            </p>
+            <div className="mt-5 space-y-5">
+              {offices.map((lines) => (
+                <address key={lines[0]} className="flex gap-3 text-sm leading-6 text-slate-600 not-italic">
+                  <Svg d={icon.pin} className="mt-0.5 size-4 shrink-0 text-primary-500" />
+                  <span>
+                    {lines.map((l) => (
+                      <span key={l} className="block">
+                        {l}
+                      </span>
+                    ))}
+                  </span>
+                </address>
+              ))}
+            </div>
             <Link href="/contact" className="btn-primary group mt-6 gap-2 rounded-full text-sm">
-              Get free counselling
+              Contact us
               <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
             </Link>
           </div>

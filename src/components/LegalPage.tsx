@@ -72,7 +72,7 @@ export function LegalPage({ page }: { page: Key }) {
             <div aria-hidden="true" className="absolute -top-20 -right-20 -z-10 size-60 rounded-full bg-primary-600/40 blur-3xl" />
             <h2 className="text-xl font-bold">Contact us</h2>
             <p className="mt-3 leading-7 text-slate-300">
-              {siteConfig.name}, {siteConfig.address.label}: {fullAddress()}. Email:{" "}
+              {siteConfig.name}, {fullAddress()}. Email:{" "}
               <a href={`mailto:${siteConfig.email}`} className="font-semibold text-primary-300 hover:text-white">
                 {siteConfig.email}
               </a>
