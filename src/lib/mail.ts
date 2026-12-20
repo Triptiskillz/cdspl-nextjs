@@ -1,7 +1,11 @@
-// Server-side email sending over SMTP (works with Gmail, Zoho, Outlook, Hostinger, etc.).
-// Configure with the SMTP_* and ENQUIRY_* variables in .env.local — see .env.example.
+// Server-side email sending.
+// On GoDaddy Node.js Hosting, mail goes through the platform's built-in email gateway
+// (outbound SMTP ports are blocked there). Elsewhere (e.g. local dev) it falls back to SMTP,
+// configured with the SMTP_* variables in .env.local. ENQUIRY_TO sets the admin inbox and the
+// optional EMAIL_FROM sets a verified sender on a connected domain for the gateway.
 import nodemailer from "nodemailer";
 import { siteConfig } from "./site";
+import { sendEmail, GatewayUnreachableError } from "./emailGateway";
 
 export type Enquiry = {
   type: string;
@@ -31,8 +35,12 @@ const sourceLabel: Record<string, string> = {
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-export function isMailConfigured() {
+function smtpConfigured() {
   return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+}
+
+export function isMailConfigured() {
+  return smtpConfigured() || Boolean(process.env.ENQUIRY_TO);
 }
 
 function transporter() {
@@ -43,6 +51,37 @@ function transporter() {
     secure: port === 465,
     auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
   });
+}
+
+type MailMessage = {
+  from: string;
+  to: string;
+  replyTo: string | { name: string; address: string };
+  subject: string;
+  text: string;
+  html: string;
+  attachments?: { filename: string; content: Buffer; contentType: string }[];
+};
+
+/** Sends via the hosting email gateway; falls back to SMTP when the gateway isn't available. */
+async function deliver(m: MailMessage) {
+  try {
+    await sendEmail({
+      to: m.to,
+      subject: m.subject,
+      text: m.text,
+      html: m.html,
+      replyTo: typeof m.replyTo === "string" ? m.replyTo : m.replyTo.address,
+      from: process.env.EMAIL_FROM || undefined,
+      attachments: m.attachments,
+    });
+  } catch (err) {
+    if (err instanceof GatewayUnreachableError && smtpConfigured()) {
+      await transporter().sendMail(m);
+      return;
+    }
+    throw err;
+  }
 }
 
 function layout(title: string, body: string) {
@@ -99,7 +138,7 @@ export async function sendEnquiryEmails(e: Enquiry) {
     ? `<div style="margin-top:16px;padding:16px;background:#f4f4f5;border-radius:8px;white-space:pre-wrap">${esc(e.message)}</div>`
     : "";
 
-  const t = transporter();
+  const t = { sendMail: deliver };
   await Promise.all([
     // 1. Admin notification — "Reply" goes straight to the visitor.
     t.sendMail({
