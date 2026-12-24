@@ -62,6 +62,10 @@ export const diplomaImages: Record<string, { hero: Photo; training: Photo[]; job
 
 // Photos for Job + Degree course pages, keyed like courseDocs (jobDegree.ts). Courses not listed use their category photo.
 export const degreeImages: Record<string, { hero: Photo; careers: Photo }> = {
+  "mba/mba-in-marketing": {
+    hero: photo("1557804506-669a67965ba0", "Marketing team planning a campaign at a whiteboard"),
+    careers: photo("1533750349088-cd871a92f312", "Desk with marketing books and a sheet titled Marketing Strategy"),
+  },
   "mba/mba-in-human-resource": {
     hero: photo("1573497620053-ea5300f94f21", "HR professional interviewing a candidate at a table"),
     careers: photo("1565688534245-05d6b5be184a", "Interviewers going through a candidate's documents"),
