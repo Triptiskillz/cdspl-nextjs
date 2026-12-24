@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  allowedDevOrigins: ["**.*"], // dev/preview only: lets the GoDaddy preview (next dev) run on any host
   experimental: {
     // Job applications can attach a CV of up to 3 MB (see src/lib/jobs.ts); leave room for form overhead.
     serverActions: { bodySizeLimit: "4mb" },
