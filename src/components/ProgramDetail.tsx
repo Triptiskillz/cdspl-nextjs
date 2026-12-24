@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "./CtaBand";
 import { Icon, icons } from "./Icon";
 import { HeroChip, PageHero } from "./PageHero";
-import { categoryImages, diplomaImages, mswImages } from "@/lib/images";
+import { categoryImages, degreeImages, diplomaImages, mswImages } from "@/lib/images";
 import { JsonLd } from "./JsonLd";
 import {
   categoryPath,
@@ -87,6 +88,7 @@ export function CourseDetail({
   const hero = doc ?? diploma ?? msw;
   const earnings = (diploma ?? msw)?.earnings;
   const photos = diplomaImages[`${cat.slug}/${c.slug}`];
+  const degreePhotos = degreeImages[`${cat.slug}/${c.slug}`];
 
   return (
     <>
@@ -112,7 +114,10 @@ export function CourseDetail({
           )
         }
         intro={hero ? hero.heroIntro : c.summary}
-        image={photos?.hero ?? (msw ? mswImages.hero : categoryImages[cat.slug])}
+        image={
+          (photos ?? degreePhotos)?.hero ??
+          (msw ? mswImages.hero : categoryImages[cat.slug])
+        }
       >
         <HeroChip>
           <Icon path={icons.cap} className="size-4 text-primary-600" />
@@ -130,7 +135,12 @@ export function CourseDetail({
 
       <div className="container-page after-hero grid gap-10 pb-16 lg:grid-cols-3">
         {doc ? (
-          <DocArticle doc={doc} title={c.title} eligibility={c.eligibility} />
+          <DocArticle
+            doc={doc}
+            title={c.title}
+            eligibility={c.eligibility}
+            careersPhoto={degreePhotos?.careers}
+          />
         ) : diploma ? (
           <DiplomaArticle doc={diploma} photos={photos} />
         ) : msw ? (
@@ -356,10 +366,12 @@ function DocArticle({
   doc,
   title,
   eligibility,
+  careersPhoto,
 }: {
   doc: CourseDoc;
   title: string;
   eligibility: string;
+  careersPhoto?: { src: string; alt: string };
 }) {
   return (
     <article className="space-y-16 lg:col-span-2">
@@ -475,6 +487,17 @@ function DocArticle({
           <span className="text-gradient">{title}</span>
         </H2>
         <p className="mt-3 leading-7 text-slate-600">{doc.careers.intro}</p>
+        {careersPhoto && (
+          <div className="reveal relative mt-6 aspect-[2/1] overflow-hidden rounded-3xl shadow-lg shadow-primary-900/10">
+            <Image
+              src={careersPhoto.src}
+              alt={careersPhoto.alt}
+              fill
+              sizes="(min-width: 1024px) 50rem, 100vw"
+              className="object-cover"
+            />
+          </div>
+        )}
         <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
             Industries

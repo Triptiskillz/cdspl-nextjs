@@ -1,4 +1,4 @@
-// "Job + Degree Program" copy for WILP pages, from mba-marketing.docx (Dec 2026).
+// "Job + Degree Program" copy for WILP pages, from mba-marketing.docx and mba-hr.docx (Dec 2026).
 // `jobDegree` is the programme-wide part (how it works, salary-based fees, university partners),
 // worded for any degree so category pages can share it; `degree` is filled in per page ("MBA").
 // `categoryDocs` and `courseDocs` hold page-specific copy, keyed by category slug and "category/course".
@@ -192,6 +192,104 @@ export const courseDocs: Record<string, CourseDoc> = {
       title: "Build your future with MySkillsversity",
       question: "Why wait to complete your education before starting your professional journey?",
       text: "With MySkillsversity's Job + Degree Program, you can work towards your MBA in Marketing while gaining valuable industry experience and earning a monthly salary. Develop your marketing skills, understand the business world, gain professional exposure, and take the next step towards a successful career.",
+    },
+  },
+  // Copied from MBA in Marketing (mba-hr.docx). HR learning areas and roles are a draft: verify with the academic team.
+  "mba/mba-in-human-resource": {
+    degree: "MBA",
+    heroTitle: ["MBA in Human Resource —", "Earn While You Learn"],
+    heroIntro: "Build your career in the people-focused world of human resources with MySkillsversity's Job + Degree Program.",
+    intro: [
+      "Our MBA in Human Resource program is designed for ambitious candidates who want to pursue higher education while gaining practical industry experience. Through the Work Integrated Learning Program (WILP), candidates get the opportunity to work in a professional environment, earn a monthly salary, and pursue their MBA simultaneously.",
+      "The program is offered through our associated partner universities, enabling candidates to combine academic learning with real-world business exposure.",
+    ],
+    overview: {
+      title: "Turn your people skills into a successful career",
+      paragraphs: [
+        "Human resources plays a crucial role in hiring the right talent, developing employees, building workplace culture, and supporting business growth.",
+        "An MBA in Human Resource helps candidates develop the knowledge and skills required to understand organisational behaviour, recruit and develop talent, manage performance, handle employee relations, and align people strategy with business goals.",
+        "Our MBA in Human Resource program is designed for candidates who aspire to build careers in recruitment, talent management, training and development, payroll, employee relations, and related HR functions. Candidates can pursue their MBA through our partner universities while gaining valuable professional experience through associated employment opportunities.",
+      ],
+    },
+    highlights: [
+      "MBA in Human Resource",
+      "Degree offered through our partner universities",
+      "Work Integrated Learning Program (WILP) model",
+      "Opportunity to work and study simultaneously",
+      "Earn a monthly salary while pursuing your MBA",
+      "Flexible learning approach for working professionals",
+      "Practical exposure to corporate and business environments",
+      "Salary-based education fee deduction facility, subject to applicable terms",
+      "Opportunities to develop professional and managerial skills",
+    ],
+    why: [
+      { title: "Learn While You Earn", text: "Pursue your MBA while working and earning a monthly salary." },
+      { title: "Practical Industry Exposure", text: "Gain real-world experience in recruitment, onboarding, HR operations, and employee engagement." },
+      {
+        title: "University-Based MBA Degree",
+        text: "Pursue your MBA through our associated partner universities, subject to their admission and academic requirements.",
+      },
+      { title: "Financial Convenience", text: "Manage your education expenses through the applicable salary-based fee deduction arrangement." },
+      {
+        title: "Develop Business & HR Skills",
+        text: "Learn about talent acquisition, performance management, labour laws, HR analytics, and people strategy.",
+      },
+      { title: "Career Development", text: "Build a strong professional profile by combining academic qualifications with practical work experience." },
+    ],
+    learning: {
+      intro: "The MBA in Human Resource helps candidates understand important business and human resource concepts. Key learning areas may include:",
+      areas: [
+        "Human Resource Management",
+        "HR Analytics & Digital HR",
+        "Organisational Behaviour",
+        "Recruitment & Talent Acquisition",
+        "Employer Branding",
+        "Workforce Planning",
+        "Training & Development",
+        "Strategic HR Management",
+        "Performance Management",
+        "Employee Relations & Engagement",
+        "Compensation & Benefits",
+        "Labour Laws & Compliance",
+      ],
+      note: "The actual subjects and curriculum will depend on the selected partner university.",
+    },
+    careers: {
+      intro: "An MBA in Human Resource can open opportunities across different industries. Candidates can explore career opportunities in the following roles:",
+      industries: ["FMCG", "Banking & Financial Services", "IT", "E-commerce", "Retail", "Education", "Healthcare", "Manufacturing"],
+      roles: [
+        "HR Executive",
+        "Recruitment Executive",
+        "Talent Acquisition Executive",
+        "HR Operations Executive",
+        "HR Analyst",
+        "Training & Development Executive",
+        "Employee Relations Executive",
+        "Payroll Executive",
+        "Compensation & Benefits Analyst",
+        "Employee Engagement Executive",
+        "HR Generalist",
+        "Assistant HR Manager",
+      ],
+      progression:
+        "With relevant industry experience and professional development, candidates can progress towards senior HR, talent management, and people leadership positions.",
+    },
+    whoCanApply: {
+      intro: "The MBA in Human Resource under the Job + Degree Program is suitable for candidates who:",
+      points: [
+        "Have completed graduation from a recognized university.",
+        "Are interested in pursuing an MBA in Human Resource.",
+        "Want to gain practical corporate experience.",
+        "Have an interest in recruitment, employee relations, training, or people management.",
+        "Want to earn a salary while continuing higher education.",
+        "Are willing to balance academic studies with professional responsibilities.",
+      ],
+      note: "Final eligibility will be determined by the respective partner university.",
+    },
+    closing: {
+      title: "Build your future with MySkillsversity",
+      question: "Why wait to complete your education before starting your professional journey?",
+      text: "With MySkillsversity's Job + Degree Program, you can work towards your MBA in Human Resource while gaining valuable industry experience and earning a monthly salary. Develop your HR skills, understand the business world, gain professional exposure, and take the next step towards a successful career.",
     },
   },
 };
