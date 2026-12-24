@@ -230,8 +230,9 @@ export function ProgramBrowser({ categories }: { categories: BrowserCategory[] }
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h3 className="relative mt-3 leading-snug font-bold text-secondary transition group-hover:text-primary-600">
-                    <Link href={course.href} className="after:absolute after:inset-0">
+                  <h3 className="mt-3 leading-snug font-bold text-secondary transition group-hover:text-primary-600">
+                    {/* Stretched link: covers the whole card, so the h3 must not be positioned */}
+                    <Link href={course.href} className="after:absolute after:inset-0 after:z-10">
                       {course.title}
                     </Link>
                   </h3>

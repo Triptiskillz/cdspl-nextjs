@@ -39,6 +39,34 @@ export const pageImages = {
 
 const photo = (id: string, alt: string) => ({ src: u(id), alt });
 
+// Photos for Job + Diploma course pages, keyed by "category/course" like diplomaDocs (jobDiploma.ts).
+type Photo = { src: string; alt: string };
+export const diplomaImages: Record<string, { hero: Photo; training: Photo[]; jobs: Photo }> = {
+  "polytechnic/diploma-in-electrical-engineering": {
+    hero: photo("1621905251189-08b45d6a269e", "Electrician in a hard hat and gloves wiring an electrical unit"),
+    training: [
+      photo("1581092162384-8987c1d64718", "Operating an industrial automation touchscreen"),
+      photo("1565608438257-fac3c27beb36", "Testing a circuit with a digital multimeter"),
+    ],
+    jobs: photo("1473341304170-971dccb5ac1e", "High-voltage power transmission lines at sunset"),
+  },
+  "polytechnic/diploma-in-mechanical-engineering": {
+    hero: photo("1581091226033-d5c48150dbaa", "Engineers working with a laptop at a vehicle test rig"),
+    training: [
+      photo("1504328345606-18bbc8c9d7d1", "Welder in a protective mask joining metal"),
+      photo("1537462715879-360eeb61a0ad", "Close-up of mechanical suspension and engine parts"),
+    ],
+    jobs: photo("1504917595217-d4dc5ebe6122", "Worker grinding a steel beam with sparks flying"),
+  },
+};
+
+// Photos on the MSW course page.
+export const mswImages = {
+  hero: photo("1609252509229-364936a1d1a2", "Village women sitting in a circle for a community group meeting"),
+  homeLocation: photo("1768052271115-3a01d2b042b9", "Woman and children walking through an Indian village"),
+  sectors: photo("1735966329265-6b57ed8dd2ef", "Smiling schoolchildren in a rural community"),
+};
+
 // Photos for the "More" pages, one per section, chosen to match each section's text.
 export const moreImages = {
   "scholarship-program": {

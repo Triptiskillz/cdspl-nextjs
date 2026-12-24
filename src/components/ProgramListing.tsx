@@ -352,7 +352,7 @@ export function CategoryListing({ slug }: { slug: string }) {
       {/* Key facts */}
       <section
         aria-label={`${cat.title} at a glance`}
-        className="container-page"
+        className="container-page after-hero"
       >
         <dl className="stagger grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 shadow-xl shadow-slate-900/5 lg:grid-cols-4">
           {facts.map((f, i) => (
@@ -552,12 +552,12 @@ export function CategoryListing({ slug }: { slug: string }) {
 
       {doc && (
         <>
-          <HowItWorks degree={doc.degree} />
+          <HowItWorks steps={jobDegree.steps(doc.degree)} />
           <SalaryFees
             degree={doc.degree}
             fee={minFee ? `${inr(minFee)} per year` : undefined}
           />
-          <UniversityPartners degree={doc.degree} />
+          <UniversityPartners text={jobDegree.partners.text(doc.degree)} />
         </>
       )}
 

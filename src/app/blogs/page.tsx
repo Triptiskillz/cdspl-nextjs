@@ -25,7 +25,7 @@ export default function BlogsPage() {
         }
         intro={blog.intro}
       />
-      <section className="section pt-4 sm:pt-6">
+      <section className="section pt-10 sm:pt-14">
         <div className="container-page grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
             <PostCard key={p.slug} post={p} />

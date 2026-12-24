@@ -58,7 +58,7 @@ export default function ContactPage() {
         intro="Questions about admissions, a WILP programme, hiring or partnerships? Send us an enquiry and our team will get back to you."
       />
 
-      <section className="section pt-4 sm:pt-6">
+      <section className="section pt-10 sm:pt-14">
         <div className="container-page grid items-start gap-8 lg:grid-cols-[5fr_7fr] lg:gap-12">
           {/* Contact details */}
           <aside className="reveal relative isolate overflow-hidden rounded-3xl bg-secondary p-6 text-white shadow-2xl shadow-slate-900/20 sm:p-8 lg:sticky lg:top-28">

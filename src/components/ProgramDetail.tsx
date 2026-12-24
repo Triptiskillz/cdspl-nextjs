@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CtaBand } from "./CtaBand";
 import { Icon, icons } from "./Icon";
 import { HeroChip, PageHero } from "./PageHero";
-import { categoryImages } from "@/lib/images";
+import { categoryImages, diplomaImages, mswImages } from "@/lib/images";
 import { JsonLd } from "./JsonLd";
 import {
   categoryPath,
@@ -22,6 +22,14 @@ import {
   SalaryFees,
   UniversityPartners,
 } from "./JobDegreeSections";
+import { getDiplomaDoc } from "@/lib/jobDiploma";
+import {
+  DiplomaArticle,
+  DiplomaFaqs,
+  PartnershipModel,
+} from "./JobDiplomaSections";
+import { getMswDoc } from "@/lib/jobMsw";
+import { MswArticle } from "./JobMswSections";
 import { AdmissionsClosed } from "./AdmissionsClosed";
 
 export function courseStaticParams() {
@@ -72,6 +80,13 @@ export function CourseDetail({
   const siblings = getCourses(cat.slug).length > 1;
   // Job + Degree copy from the course brief (e.g. mba-marketing.docx), when there is one.
   const doc = getCourseDoc(cat.slug, c.slug);
+  // Job + Diploma copy (elect.docx) for Polytechnic courses.
+  const diploma = getDiplomaDoc(cat.slug, c.slug);
+  // Job + Degree copy for MSW (MSW wilp.docx).
+  const msw = getMswDoc(cat.slug, c.slug);
+  const hero = doc ?? diploma ?? msw;
+  const earnings = (diploma ?? msw)?.earnings;
+  const photos = diplomaImages[`${cat.slug}/${c.slug}`];
 
   return (
     <>
@@ -82,22 +97,22 @@ export function CourseDetail({
           { href: path, label: c.title },
         ]}
         eyebrow={
-          doc
-            ? `${jobDegree.eyebrow} · ${cat.title}`
+          hero
+            ? `${diploma ? diploma.eyebrow : jobDegree.eyebrow} · ${cat.title}`
             : `${wilp.label} · ${cat.title}`
         }
         title={
-          doc ? (
+          hero ? (
             <>
-              {doc.heroTitle[0]}{" "}
-              <span className="text-gradient">{doc.heroTitle[1]}</span>
+              {hero.heroTitle[0]}{" "}
+              <span className="text-gradient">{hero.heroTitle[1]}</span>
             </>
           ) : (
             c.title
           )
         }
-        intro={doc ? doc.heroIntro : c.summary}
-        image={categoryImages[cat.slug]}
+        intro={hero ? hero.heroIntro : c.summary}
+        image={photos?.hero ?? (msw ? mswImages.hero : categoryImages[cat.slug])}
       >
         <HeroChip>
           <Icon path={icons.cap} className="size-4 text-primary-600" />
@@ -113,9 +128,13 @@ export function CourseDetail({
         </HeroChip>
       </PageHero>
 
-      <div className="container-page grid gap-10 pb-16 lg:grid-cols-3">
+      <div className="container-page after-hero grid gap-10 pb-16 lg:grid-cols-3">
         {doc ? (
           <DocArticle doc={doc} title={c.title} eligibility={c.eligibility} />
+        ) : diploma ? (
+          <DiplomaArticle doc={diploma} photos={photos} />
+        ) : msw ? (
+          <MswArticle doc={msw} />
         ) : (
           <article className="space-y-14 lg:col-span-2">
             <section>
@@ -202,6 +221,9 @@ export function CourseDetail({
                   [icons.clock, "Duration", c.duration],
                   [icons.monitor, "Mode", c.mode],
                   [icons.briefcase, "Format", "Work integrated"],
+                  ...(earnings
+                    ? [[icons.trend, "Earnings", earnings]]
+                    : []),
                   [icons.file, "Fee", c.fee ?? "On request"],
                 ].map(([icon, k, v]) => (
                   <div
@@ -252,22 +274,41 @@ export function CourseDetail({
 
       {doc && (
         <>
-          <HowItWorks degree={doc.degree} />
+          <HowItWorks steps={jobDegree.steps(doc.degree)} />
           <SalaryFees degree={doc.degree} fee={c.fee} />
-          <UniversityPartners degree={doc.degree} />
+          <UniversityPartners text={jobDegree.partners.text(doc.degree)} />
         </>
       )}
 
-      {doc ? (
+      {msw && (
+        <>
+          <HowItWorks steps={msw.steps} intro={msw.stepsIntro} />
+          <UniversityPartners text={msw.universities} />
+        </>
+      )}
+
+      {diploma && (
+        <>
+          <HowItWorks
+            steps={diploma.steps}
+            program={diploma.eyebrow}
+            intro={diploma.stepsIntro}
+          />
+          <PartnershipModel doc={diploma} />
+          <DiplomaFaqs faqs={diploma.faqs} />
+        </>
+      )}
+
+      {hero ? (
         <CtaBand
-          eyebrow={doc.closing.title}
+          eyebrow={hero.closing.title}
           title={
             <>
-              {doc.closing.question.replace(/\?$/, "")}
+              {hero.closing.question.replace(/\?$/, "")}
               <span className="text-gradient">?</span>
             </>
           }
-          text={doc.closing.text}
+          text={hero.closing.text}
         />
       ) : (
         <CtaBand />

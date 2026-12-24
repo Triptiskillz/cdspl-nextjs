@@ -56,7 +56,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
         </HeroChip>
       </PageHero>
 
-      <article className="container-page max-w-3xl pb-16">
+      <article className="container-page after-hero max-w-3xl pb-16">
         <div className="reveal relative aspect-[16/9] overflow-hidden rounded-3xl shadow-2xl shadow-primary-900/15">
           <Image src={img.src} alt={img.alt} fill priority sizes="48rem" className="object-cover" />
         </div>

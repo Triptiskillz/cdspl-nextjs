@@ -89,6 +89,10 @@ body {
   .section {
     @apply py-16 sm:py-20;
   }
+  /* First block under a PageHero: keeps the same gap below the banner on every page. */
+  .after-hero {
+    @apply pt-10 sm:pt-14;
+  }
   .eyebrow {
     @apply text-sm font-semibold tracking-wide text-primary-600 uppercase;
   }

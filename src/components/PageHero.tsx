@@ -79,7 +79,7 @@ export function PageHero({
             </p>
           )}
           {children && (
-            <div className="animate-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style={delay(240)}>
+            <div className="animate-in mt-8 flex flex-wrap items-center gap-3 max-sm:[&>.btn-primary]:w-full max-sm:[&>.btn-secondary]:w-full" style={delay(240)}>
               {children}
             </div>
           )}

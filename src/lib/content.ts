@@ -430,8 +430,8 @@ const courses: Course[] = [
     level: "Postgraduate",
     duration: "2 years",
     durationISO: "P2Y",
-    mode: "Blended",
-    eligibility: "Graduation in any discipline, currently employed.",
+    mode: "Online",
+    eligibility: "Bachelor's degree in any discipline; no upper age bar.",
     outcomes: [
       "Apply professional social work methods",
       "Plan and run community development programmes",

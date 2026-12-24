@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon, icons } from "./Icon";
-import { jobDegree } from "@/lib/jobDegree";
+import { jobDegree, type Step } from "@/lib/jobDegree";
 import { universityPartners } from "@/lib/site";
 
 // Sections of the "Job + Degree Program" story (mba-marketing.docx), shared by the
@@ -9,29 +9,35 @@ import { universityPartners } from "@/lib/site";
 
 const stepIcons = [icons.chat, icons.cap, icons.briefcase, icons.book, icons.file, icons.rocket];
 
-/** "How does the Job + Degree Program work?" — six numbered steps. */
-export function HowItWorks({ degree }: { degree: string }) {
-  const steps = jobDegree.steps(degree);
+/** "How does the … Program work?" — numbered step cards, shared with the Job + Diploma pages. */
+export function HowItWorks({
+  steps,
+  program = jobDegree.eyebrow,
+  intro = "Our Job + Degree Program integrates employment opportunities with higher education, so you develop academically and professionally at the same time.",
+}: {
+  steps: Step[];
+  program?: string;
+  intro?: string;
+}) {
   return (
     <section className="section relative isolate overflow-hidden bg-gradient-to-b from-white via-primary-50/50 to-white">
       <div aria-hidden="true" className="grid-pattern -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
       <div className="container-page">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">{jobDegree.eyebrow}</p>
+          <p className="eyebrow">{program}</p>
           <h2 className="heading mt-2">
-            How does the Job + Degree Program <span className="text-gradient">work?</span>
+            How does the {program} <span className="text-gradient">work?</span>
           </h2>
           <p className="reveal mt-4 leading-7 text-slate-600">
-            Our Job + Degree Program integrates employment opportunities with higher education, so you develop academically and
-            professionally at the same time.
+            {intro}
           </p>
         </div>
 
-        <ol className="stagger relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ol className={`stagger relative mt-14 grid gap-5 md:grid-cols-2 ${steps.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {steps.map((s, i) => (
             <li
               key={s.title}
-              style={{ "--i": i % 3 } as React.CSSProperties}
+              style={{ "--i": i % (steps.length % 4 === 0 ? 4 : 3) } as React.CSSProperties}
               className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-2xl hover:shadow-primary-900/10"
             >
               <span
@@ -114,8 +120,7 @@ export function SalaryFees({ degree, fee }: { degree: string; fee?: string }) {
 }
 
 /** University partnerships with partner logos. */
-export function UniversityPartners({ degree }: { degree: string }) {
-  const p = jobDegree.partners;
+export function UniversityPartners({ text }: { text: string[] }) {
   return (
     <section className="section">
       <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
@@ -125,7 +130,7 @@ export function UniversityPartners({ degree }: { degree: string }) {
             Our university <span className="text-gradient">partnerships</span>
           </h2>
           <div className="reveal mt-5 space-y-4 leading-7 text-slate-600">
-            {p.text(degree).map((t) => (
+            {text.map((t) => (
               <p key={t}>{t}</p>
             ))}
           </div>

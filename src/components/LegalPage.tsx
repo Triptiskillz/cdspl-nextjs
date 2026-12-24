@@ -32,7 +32,7 @@ export function LegalPage({ page }: { page: Key }) {
         </HeroChip>
       </PageHero>
 
-      <div className="container-page grid gap-10 pb-20 lg:grid-cols-[16rem_1fr]">
+      <div className="container-page after-hero grid gap-10 pb-20 lg:grid-cols-[16rem_1fr]">
         <nav aria-label="On this page" className="hidden lg:block">
           <div className="sticky top-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
