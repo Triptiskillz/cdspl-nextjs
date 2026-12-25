@@ -25,7 +25,7 @@ const pillars = [
     title: "WILP Programmes",
     text: "Polytechnic, B-Tech, BBA and MBA programmes — earn a monthly salary while you study.",
     cta: "Explore programmes",
-    image: images.classroom,
+    image: images.workStudy,
     icon: "cap",
   },
   {
@@ -147,7 +147,7 @@ function WhyChooseUs() {
 function HowItWorks() {
   return (
     <section className="section relative isolate overflow-hidden bg-secondary text-white">
-      <Image src={images.classroom.src} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
+      <Image src={images.collegeBuilding.src} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
       <Backdrop dark />
       <div className="container-page">
         <div className="mx-auto max-w-2xl text-center">

@@ -1,7 +1,8 @@
 // Stock photos, saved locally in
 // /public/photos so they load fast and never time out: files named pexels-<id>.jpg are from Pexels
 // (https://www.pexels.com/photo/<id>/, free licence: https://www.pexels.com/license/), the rest from Unsplash
-// (https://unsplash.com/license). People shown should be Indian. To use your own photo, drop it in
+// (https://unsplash.com/license). Use each photo in one place only; category photos are the exception, they
+// mark the same category wherever it appears. People shown should be Indian. To use your own photo, drop it in
 // /public/photos and change the path here (e.g. src: "/photos/our-campus.jpg").
 
 const u = (id: string) => `/photos/${id}.jpg`;
@@ -14,6 +15,8 @@ export const images = {
   employer: { src: u("pexels-4308105"), alt: "Two Indian colleagues talking over work on a laptop" },
   cta: { src: u("pexels-39006532"), alt: "Indian college students sitting together on campus" },
   campus: { src: u("pexels-13019686"), alt: "Two Indian graduates smiling outdoors" },
+  workStudy: { src: u("1686249959385-ee6c7dcdf0ec"), alt: "Young working professional studying on a laptop" },
+  collegeBuilding: { src: u("1583050993230-063b163ae2df"), alt: "College building and garden in Delhi" },
 } as const;
 
 export const blogImages: Record<string, { src: string; alt: string }> = {
@@ -33,10 +36,10 @@ export const categoryImages: Record<string, { src: string; alt: string }> = {
 
 // Hero photos for inner pages.
 export const pageImages = {
-  about: images.why,
+  about: images.hero,
   contact: images.heroSecondary,
-  blogs: images.classroom,
-  wilp: images.classroom,
+  blogs: { src: u("1566746631278-37f6e978d02c"), alt: "Man reading on a tablet beside a window with a city view" },
+  wilp: { src: u("1722573783625-eceb04251036"), alt: "Students in a seminar hall in Kochi" },
 } as const;
 
 const photo = (id: string, alt: string) => ({ src: u(id), alt });
@@ -47,7 +50,7 @@ export const diplomaImages: Record<string, { hero: Photo; training: Photo[]; job
   "polytechnic/diploma-in-electrical-engineering": {
     hero: photo("pexels-36892097", "Technician repairing a streetlight on a pole in India"),
     training: [
-      photo("pexels-35872217", "Trainee technician repairing electronics at a workbench"),
+      photo("1659261658551-f92c4780499c", "Hands working on a circuit board"),
       photo("1565608438257-fac3c27beb36", "Testing a circuit with a digital multimeter"),
     ],
     jobs: photo("1473341304170-971dccb5ac1e", "High-voltage power transmission lines at sunset"),
@@ -78,7 +81,7 @@ export const degreeImages: Record<string, { hero: Photo; careers: Photo }> = {
 export const mswImages = {
   hero: photo("1609252509229-364936a1d1a2", "Village women sitting in a circle for a community group meeting"),
   homeLocation: photo("1768052271115-3a01d2b042b9", "Woman and children walking through an Indian village"),
-  sectors: photo("1735966329265-6b57ed8dd2ef", "Smiling schoolchildren in a rural community"),
+  sectors: photo("1759738101500-6d8d522b2681", "Women and children in an Indian village"),
 };
 
 // Photos for the "More" pages, one per section, chosen to match each section's text.
@@ -86,26 +89,26 @@ export const moreImages = {
   "scholarship-program": {
     banner: photo("pexels-16504590", "Student reading in a Delhi library"),
     overview: photo("pexels-4307970", "Young Indian woman studying on a laptop at home"),
-    mba: photo("pexels-40719520", "Indian business team in a conference room"),
-    msw: photo("1609252509229-364936a1d1a2", "Village women sitting in a circle for a community group meeting"),
+    mba: photo("1659353221405-29b7d087f9e5", "Young manager in a suit using a tablet"),
+    msw: photo("1708593337380-6f97a307696f", "Women from a village sitting together"),
     studyWork: photo("1499951360447-b19be8fe80f5", "Work-from-home desk with a laptop and monitor"),
     benefits: photo("pexels-4308100", "Two people going over notes beside a laptop"),
-    form: photo("pexels-16504591", "Student reading a book between library shelves"),
+    form: photo("1675664533677-2f3479b85c20", "Student in Delhi working on a laptop with a backpack beside them"),
     // One per step, in the order of scholarshipProcess (src/lib/scholarship.ts).
     steps: [
-      photo("pexels-8837758", "Young woman applying online on a laptop"),
-      photo("1565688534245-05d6b5be184a", "Documents being handed over across a desk"),
-      photo("pexels-7580938", "Reviewer going through papers at a desk"),
-      photo("pexels-7580706", "Two people talking at an office desk"),
+      photo("1654262609484-76d1a8f3b016", "Young man filling in an online application on a laptop"),
+      photo("1631651693480-97f1132e333d", "Forms and a pen on a wooden table"),
+      photo("1565688534245-05d6b5be184a", "Reviewers going through papers at a desk"),
+      photo("1659355894000-b8617fc7cf8d", "Officer checking details on a clipboard"),
       photo("1521791136064-7986c2920216", "Handshake"),
-      photo("pexels-4622108", "College students studying together on campus"),
+      photo("1653539465770-2d7120d830bb", "Students with backpacks walking into campus"),
     ],
   },
   "campus-connect": {
-    banner: images.campus,
+    banner: photo("1680084521816-cc1ad0433ceb", "College campus building in India"),
     overview: photo("pexels-15598638", "Two students looking at a laptop on a bench"),
-    benefits: photo("pexels-41816745", "Students in a lecture hall at an Indian college"),
-    form: photo("pexels-15598638", "Two students looking at a laptop on a bench"),
+    benefits: photo("1719159381981-1327b22aff9b", "Students in a college computer lab in India"),
+    form: photo("1604177091072-b7b677a077f6", "Smiling student with a laptop on campus steps"),
     // One per group, in the order of campusAudience (src/lib/campus.ts).
     audience: [
       photo("pexels-14509186", "Graduate smiling in a cap and gown"),
@@ -116,10 +119,10 @@ export const moreImages = {
     ],
     // One per step, in the order of campusProcess (src/lib/campus.ts).
     steps: [
-      photo("pexels-4307817", "Young man registering on a laptop"),
+      photo("1672249720268-095a577bab89", "Young woman registering on a laptop"),
       photo("1586281380349-632531db7ed4", "Resume on a clipboard beside a laptop"),
-      photo("pexels-39006532", "College students gathered on campus"),
-      photo("1573497620053-ea5300f94f21", "Candidate in a face-to-face interview"),
+      photo("1558023608-bbcc13ffdc24", "Group of college friends smiling"),
+      photo("1686771416317-b964cc4e0002", "Candidate in a face-to-face interview"),
       photo("pexels-7580992", "Young professional at a new office desk"),
     ],
   },
@@ -130,33 +133,33 @@ export const moreImages = {
     form: photo("pexels-7580637", "Two smiling professionals with documents in an office"),
     // One per step, in the order of partnerSteps (src/lib/partner.ts).
     steps: [
-      photo("pexels-4307970", "Woman registering on a laptop at home"),
-      photo("pexels-31786661", "Two professionals going through training on a laptop"),
-      photo("pexels-15598638", "Two students looking at course details on a laptop"),
-      photo("pexels-4308105", "Counsellor and student talking over notes"),
-      photo("pexels-14907338", "Indian rupee notes and coins"),
+      photo("1743865318581-2e0e59e7292e", "Woman registering on a laptop at home"),
+      photo("1551731409-43eb3e517a1a", "Trainer speaking to a group with a microphone"),
+      photo("1682962232755-f1d051ddb638", "Group of students in Delhi laughing around a table"),
+      photo("1653503425441-9d975e51ce91", "Two people discussing course options beside a laptop"),
+      photo("1729077548491-0df37e844eb2", "Hand holding a fan of Indian rupee notes"),
     ],
   },
   "csr-activities": {
     banner: photo("1735966329265-6b57ed8dd2ef", "Smiling schoolchildren in a rural community"),
     education: photo("pexels-18012456", "Indian schoolchildren listening in class"),
-    skilling: photo("1504917595217-d4dc5ebe6122", "Trainee welding in a vocational workshop"),
-    employability: photo("1586281380349-632531db7ed4", "Resume on a clipboard beside a laptop"),
-    form: photo("1735966329265-6b57ed8dd2ef", "Smiling schoolchildren in a rural community"),
+    skilling: photo("1616674202799-054e7c831378", "Women learning tailoring at sewing machines in Faridabad"),
+    employability: photo("1741275273537-e172e1411b3a", "Young woman at work on a factory machine"),
+    form: photo("1524069290683-0457abfe42c3", "Smiling schoolchildren waving at the camera"),
   },
   "talent-hiring-solutions": {
-    banner: photo("pexels-40719519", "Indian team in a conference room after a successful meeting"),
+    banner: photo("1781246212288-7fa538344718", "Team of young professionals in a meeting with laptops"),
     overview: photo("pexels-7580705", "Two professionals working at their desks"),
     benefits: photo("pexels-7580821", "Confident business professional with arms crossed"),
-    hire: photo("pexels-4308091", "Two Indian colleagues smiling as they work on a laptop"),
-    apply: photo("pexels-8837758", "Young professional talking on the phone beside a laptop"),
+    hire: photo("1770626899426-baed57609a30", "Recruiter at an office desk in New Delhi"),
+    apply: photo("1589386417686-0d34b5903d23", "Smiling young job seeker in a suit"),
     // One per service, in the order of talentServices (src/lib/talent.ts).
     services: [
       photo("pexels-7984730", "Professional on a phone call in an office"),
-      photo("pexels-14907338", "Indian rupee notes and coins"),
+      photo("1565373679580-fc0cb538f49c", "Rolled Indian rupee notes and stacks of coins"),
       photo("pexels-31212954", "Worker at a sewing machine in an Indian textile factory"),
       photo("pexels-39006530", "Indian college students gathered under a tree on campus"),
-      photo("pexels-7580938", "Payroll professional going through documents at a desk"),
+      photo("1626266061368-46a8f578ddd6", "Hands working out figures on a calculator"),
       photo("pexels-11091214", "Food delivery partner beside a motorcycle on an Indian street"),
     ],
   },
