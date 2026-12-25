@@ -247,20 +247,17 @@ export function ProgramBrowser({ categories }: { categories: BrowserCategory[] }
                     </Meta>
                   </dl>
 
-                  <div className="relative mt-auto flex items-end justify-between gap-3 pt-5">
-                    {course.fee ? (
-                      <p>
-                        <span className="block text-lg font-extrabold text-secondary">{course.fee.replace(" per year", "")}</span>
-                        <span className="block text-xs text-slate-500">per year</span>
-                      </p>
-                    ) : (
-                      <span />
-                    )}
-                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
-                      View details
-                      <span className="grid size-9 place-items-center rounded-full bg-primary-50 transition duration-300 group-hover:translate-x-1 group-hover:-rotate-45 group-hover:bg-primary-600 group-hover:text-white">
-                        →
+                  <div className="relative mt-auto pt-5">
+                    <p className="flex items-baseline gap-1.5">
+                      <span className="text-xl font-extrabold text-secondary">
+                        {course.fee ? course.fee.replace(" per year", "") : "Fee on request"}
                       </span>
+                      {course.fee && <span className="text-xs text-slate-500">per year</span>}
+                    </p>
+                    {/* Looks like a button; the title's stretched link makes the whole card clickable */}
+                    <span className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-primary-50 px-4 py-2.5 text-sm font-semibold text-primary-700 transition duration-300 group-hover:bg-primary-600 group-hover:text-white">
+                      View details
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                     </span>
                   </div>
                 </article>

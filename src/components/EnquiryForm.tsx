@@ -33,14 +33,20 @@ const Flat = createContext(false);
 const useStyles = () => styles[useContext(Flat) ? "flat" : "card"];
 
 /** Label + input. In the flat look the label is visually hidden and shown as the placeholder instead. */
-function TextField({ label, required, className = "", ...input }: { label: string } & InputHTMLAttributes<HTMLInputElement>) {
+function TextField({
+  label,
+  required,
+  className = "",
+  placeholder,
+  ...input
+}: { label: string; placeholder: string } & InputHTMLAttributes<HTMLInputElement>) {
   const s = useStyles();
   const flat = s === styles.flat;
   const text = `${label}${required ? " *" : ""}`;
   return (
     <label className={`${s.label} ${className}`}>
       <span className={s.labelText}>{text}</span>
-      <input required={required} {...input} placeholder={flat ? text : input.placeholder} className={s.field} />
+      <input required={required} {...input} placeholder={flat ? text : placeholder} className={s.field} />
     </label>
   );
 }
@@ -192,8 +198,15 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
       <input type="hidden" name="type" value={type} />
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className={`grid ${gap} ${short || flat ? "" : "sm:grid-cols-2"}`}>
-        <TextField label={nameLabel} name="name" required autoComplete="name" />
-        <TextField label={emailLabel} name="email" type="email" required autoComplete="email" />
+        <TextField label={nameLabel} name="name" required autoComplete="name" placeholder="Enter your full name" />
+        <TextField
+          label={emailLabel}
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder={employer ? "Enter your work email" : "Enter your email address"}
+        />
       </div>
       {candidate && (
         <>
@@ -207,11 +220,18 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
               placeholder="Enter your phone number"
               {...phoneRules}
             />
-            <TextField label="Current city" name="city" required autoComplete="address-level2" />
+            <TextField label="Current city" name="city" required autoComplete="address-level2" placeholder="Enter your current city" />
           </div>
           {campus ? (
             <>
-              <TextField label="College / university" name="company" required maxLength={150} autoComplete="organization" />
+              <TextField
+                label="College / university"
+                name="company"
+                required
+                maxLength={150}
+                autoComplete="organization"
+                placeholder="Enter your college or university"
+              />
               <div className={`grid ${gap} sm:grid-cols-2`}>
                 <SelectField name="programme" title="I am a" options={campusQualifications} placeholder="Select one" required />
                 <SelectField
@@ -267,14 +287,22 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
               placeholder="Enter your phone number"
               {...phoneRules}
             />
-            <TextField label="City" name="city" required autoComplete="address-level2" />
+            <TextField label="City" name="city" required autoComplete="address-level2" placeholder="Enter your city" />
           </div>
           <SelectField name="programme" title="I am a" options={partnerTypes} placeholder="Select one" required />
         </>
       )}
       {!candidate && !partner && (
         <div className={`grid ${gap} ${short || flat ? "" : "sm:grid-cols-2"}`}>
-          {employer && <TextField label="Company / organisation" name="company" required autoComplete="organization" />}
+          {employer && (
+            <TextField
+              label="Company / organisation"
+              name="company"
+              required
+              autoComplete="organization"
+              placeholder="Enter your company name"
+            />
+          )}
           <TextField
             label={short ? "Phone number" : "Phone"}
             name="phone"
@@ -282,7 +310,8 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
             autoComplete="tel"
             required={short}
             className={employer || short || flat ? "" : "sm:col-span-2"}
-            {...(short ? { placeholder: "Enter your phone number", ...phoneRules } : {})}
+            placeholder="Enter your phone number"
+            {...(short ? phoneRules : {})}
           />
         </div>
       )}
@@ -310,7 +339,11 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
                   : optionalMessage
                     ? "Anything else we should know?"
                     : "Message *"
-                : undefined
+                : employer
+                  ? "Tell us about your hiring requirement"
+                  : optionalMessage
+                    ? "Add any other details (optional)"
+                    : "Type your message here"
             }
             className={s.field}
           />
