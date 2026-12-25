@@ -24,8 +24,8 @@ export default function OpenGraphImage() {
         <div style={{ fontSize: 32, opacity: 0.8 }}>{siteConfig.tagline}</div>
         <div style={{ display: "flex", fontSize: 96, fontWeight: 800, marginTop: 16, letterSpacing: -2 }}>
           <span>My</span>
-          <span style={{ color: "#ff4d4f" }}>skills</span>
-          <span>versity</span>
+          <span style={{ color: "#ff4d4f" }}>Skills</span>
+          <span>Versity</span>
         </div>
         <div style={{ fontSize: 32, marginTop: 24, maxWidth: 900, opacity: 0.9 }}>
           {siteConfig.motto}

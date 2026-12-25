@@ -22,7 +22,7 @@ export const morePages = {
     // Hero copy from "talent hiring solutions.docx"; the full service text lives in src/lib/talent.ts.
     title: "Building Stronger Teams. Empowering Businesses. Connecting Talent with Opportunities.",
     intro:
-      "At Myskillsversity, we understand that the right talent is the foundation of every successful organization. Our Talent Hiring Solutions are designed to help businesses identify, attract, recruit, and manage skilled professionals across diverse industries and business functions.",
+      "At MySkillsVersity, we understand that the right talent is the foundation of every successful organization. Our Talent Hiring Solutions are designed to help businesses identify, attract, recruit, and manage skilled professionals across diverse industries and business functions.",
     features: [
       { title: "Permanent Recruitment", text: "Finding the right talent for long-term success." },
       { title: "BFSI Recruitment", text: "Specialised hiring for banking, financial services and insurance." },
@@ -59,9 +59,9 @@ export const morePages = {
     label: "Channel Partner",
     // From "Channel Partner with MySkillsversity.docx"; the full page text lives in src/lib/partner.ts.
     eyebrow: "Channel Partner",
-    title: "Why Become a Channel Partner with MySkillsversity?",
+    title: "Why Become a Channel Partner with MySkillsVersity?",
     intro:
-      "Join the MySkillsversity Channel Partner Network and earn by promoting our WILP (Work Integrated Learning Program). Grow your income while helping students explore higher education and career development opportunities.",
+      "Join the MySkillsVersity Channel Partner Network and earn by promoting our WILP (Work Integrated Learning Program). Grow your income while helping students explore higher education and career development opportunities.",
     features: [
       {
         title: "Earn on Every Admission",
@@ -85,10 +85,10 @@ export const morePages = {
     path: "/scholarship-program",
     label: "Scholarship Program",
     // From "scholarship.docx"; the full page text lives in src/lib/scholarship.ts.
-    eyebrow: "Myskillsversity – Scholarship Program",
+    eyebrow: "MySkillsVersity – Scholarship Program",
     title: "Empowering Dreams Through Education",
     intro:
-      "At Myskillsversity, we believe that financial limitations should never become a barrier to quality education and career growth. Our Scholarship Program is designed to support deserving, ambitious, and career-oriented students who wish to pursue higher education while gaining practical industry experience.",
+      "At MySkillsVersity, we believe that financial limitations should never become a barrier to quality education and career growth. Our Scholarship Program is designed to support deserving, ambitious, and career-oriented students who wish to pursue higher education while gaining practical industry experience.",
     features: [
       { title: "Online Education", text: "Continue your MBA or MSW studies." },
       { title: "Work From Home", text: "Work remotely alongside your studies." },
@@ -107,13 +107,13 @@ export const morePages = {
     eyebrow: "CSR Activities",
     title: "Empowering Communities Through Education, Skills & Employment",
     intro:
-      "At Myskillsversity, we believe that education, skill development, and employment opportunities are the key drivers of social and economic transformation.",
+      "At MySkillsVersity, we believe that education, skill development, and employment opportunities are the key drivers of social and economic transformation.",
     features: [
       { title: "Education", text: "Making Education Accessible to All" },
       { title: "Skilling", text: "Building Skills for a Better Future" },
       { title: "Employability", text: "Creating Pathways to Employment" },
     ],
-    formTitle: "Get in touch",
+    formTitle: "Get in Touch",
     formText: "",
     formType: "general",
   },

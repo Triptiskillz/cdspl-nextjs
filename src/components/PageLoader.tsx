@@ -5,8 +5,8 @@ import { siteConfig } from "@/lib/site";
 
 const parts = [
   { text: "My", className: "text-secondary" },
-  { text: "skills", className: "text-primary-600" },
-  { text: "versity", className: "text-secondary" },
+  { text: "Skills", className: "text-primary-600" },
+  { text: "Versity", className: "text-secondary" },
 ];
 // Each letter with its running index, for the staggered rise.
 const letters = parts.map((p, n) => ({

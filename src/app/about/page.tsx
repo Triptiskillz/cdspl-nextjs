@@ -39,7 +39,7 @@ export default function AboutPage() {
             About <span className="text-gradient">{siteConfig.name}</span>
           </>
         }
-        intro={`${siteConfig.name} is the skilling brand of ${siteConfig.company} — dedicated to the employment and skilling landscape. We partner with businesses and educational institutions to offer recruitment, skilling and staffing solutions that bridge the gap between talent and opportunity.`}
+        intro={`${siteConfig.name} is dedicated to the employment and skilling landscape. We partner with businesses and educational institutions to offer recruitment, skilling and staffing solutions that bridge the gap between talent and opportunity.`}
         image={pageImages.about}
       >
         <Link href="/wilp-program" className="btn-primary group gap-2">

@@ -101,7 +101,7 @@ export function DiplomaArticle({ doc, photos }: { doc: DiplomaDoc; photos?: (typ
 
       <section>
         <h2 className={h2}>
-          Why choose MySkillsversity&apos;s <span className="text-gradient">Job + Diploma Program?</span>
+          Why choose MySkillsVersity&apos;s <span className="text-gradient">Job + Diploma Program?</span>
         </h2>
         <ol className="stagger mt-6 grid gap-4 sm:grid-cols-2">
           {doc.why.map((w, i) => (
@@ -203,7 +203,7 @@ export function DiplomaArticle({ doc, photos }: { doc: DiplomaDoc; photos?: (typ
   );
 }
 
-/** Who does what: academic partners, industry partners and MySkillsversity. */
+/** Who does what: academic partners, industry partners and MySkillsVersity. */
 export function PartnershipModel({ doc }: { doc: DiplomaDoc }) {
   const partnerIcons = [icons.cap, icons.building, icons.users];
   return (

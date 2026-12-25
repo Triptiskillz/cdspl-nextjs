@@ -88,7 +88,7 @@ function layout(title: string, body: string) {
   return `<!doctype html><html><body style="margin:0;background:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:#18181b">
   <div style="max-width:560px;margin:24px auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e4e4e7">
     <div style="background:#09090b;padding:20px 24px;color:#fff;font-size:20px;font-weight:800">
-      My<span style="color:#e11d1f">skills</span>versity
+      My<span style="color:#e11d1f">Skills</span>Versity
     </div>
     <div style="height:4px;background:#a80708"></div>
     <div style="padding:24px">
@@ -96,7 +96,7 @@ function layout(title: string, body: string) {
       ${body}
     </div>
     <div style="padding:16px 24px;background:#fafafa;color:#71717a;font-size:12px">
-      ${esc(siteConfig.legalName)} · ${esc(siteConfig.phone)} · ${esc(siteConfig.email)}
+      ${esc(siteConfig.name)} · ${esc(siteConfig.phone)} · ${esc(siteConfig.email)}
     </div>
   </div></body></html>`;
 }

@@ -2,15 +2,12 @@
 // Everything (metadata, JSON-LD, sitemap, footer, OG image) reads from here.
 
 export const siteConfig = {
-  name: "Myskillsversity",
-  shortName: "Myskillsversity",
+  name: "MySkillsVersity",
+  shortName: "MySkillsVersity",
   tagline: "Build Your Skills. Build Your Future.",
   motto: "Learn · Upskill · Grow",
   description:
-    "Myskillsversity by CBSPL India connects skills with opportunity — Work Integrated Learning Programmes (Polytechnic, B-Tech, BBA and MBA) with UGC/AICTE-approved university partners, plus recruitment, staffing and campus hiring for employers.",
-  // Company behind the brand (from cbsplindia.com)
-  company: "CBSPL India",
-  legalName: "Chiranjivi Business Solution (OPC) Private Limited",
+    "MySkillsVersity connects skills with opportunity — Work Integrated Learning Programmes (Polytechnic, B-Tech, BBA and MBA) with UGC/AICTE-approved university partners, plus recruitment, staffing and campus hiring for employers.",
   // NEXT_PUBLIC_SITE_URL wins; on Vercel fall back to the project's production domain.
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -31,14 +28,10 @@ export const siteConfig = {
     postalCode: "201301",
     country: "IN",
   },
-  registeredOffice: "Bhatwaliya, P.S. Sangrampur, East Champaran, Motihari, Bihar 845417",
   social: {
-    twitter: "", // X handle not verified on cbsplindia.com — add e.g. "@cbsplindia" if correct
-    links: [
-      "https://www.linkedin.com/company/chiranjivi-business-solutions-opc-pvt-ltd",
-      "https://www.facebook.com/people/CBSPL-India/100081820855511/",
-      "https://www.youtube.com/channel/UCy1LFOASjmfD05e00d0OZPA",
-    ] as string[],
+    // Paste each page URL here: its icon becomes a link once set (LinkedIn: footer and contact page; Instagram: footer).
+    linkedin: "",
+    instagram: "",
   },
   keywords: [
     "WILP",
@@ -139,7 +132,13 @@ export const industries = [
 
 export function fullAddress() {
   const a = siteConfig.address;
-  return `${a.street}, ${a.city}, ${a.region} ${a.postalCode}`;
+  return `${a.street}, ${a.city}, ${a.region} – ${a.postalCode}`;
+}
+
+/** URL-encoded office address for Google Maps links and embeds. */
+export function mapQuery() {
+  const a = siteConfig.address;
+  return encodeURIComponent(`${a.street}, ${a.city}, ${a.region} ${a.postalCode}`);
 }
 
 export function absoluteUrl(path = "/") {

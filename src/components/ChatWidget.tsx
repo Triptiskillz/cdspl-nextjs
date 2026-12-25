@@ -145,9 +145,9 @@ export function ChatWidget() {
                   <input type="hidden" name="type" value="chat" />
                   <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <input type="hidden" name="message" value={lastQuestion || "Requested a callback via chat"} />
-                  <input name="name" required placeholder="Your name" autoComplete="name" className="chat-field" />
-                  <input name="email" type="email" required placeholder="Email address" autoComplete="email" className="chat-field" />
-                  <input name="phone" type="tel" placeholder="Phone (optional)" autoComplete="tel" className="chat-field" />
+                  <input name="name" required placeholder="Your Name" autoComplete="name" className="chat-field" />
+                  <input name="email" type="email" required placeholder="Email Address" autoComplete="email" className="chat-field" />
+                  <input name="phone" type="tel" placeholder="Phone (Optional)" autoComplete="tel" className="chat-field" />
                   {state && !state.ok && <p className="text-xs text-primary-700">{state.message}</p>}
                   <button type="submit" disabled={pending} className="btn-primary w-full justify-center py-2.5 text-sm">
                     {pending ? "Sending…" : "Request a callback"}

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { ContactForms } from "@/components/ContactForms";
 import { Icon, icons } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
+import { SocialLinks } from "@/components/SocialLinks";
 import { getCourses } from "@/lib/content";
 import { morePages } from "@/lib/pages";
-import { fullAddress, siteConfig } from "@/lib/site";
+import { fullAddress, mapQuery, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -12,8 +13,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   openGraph: { url: "/contact" },
 };
-
-const mapQuery = encodeURIComponent(fullAddress());
 
 export default function ContactPage() {
   const contacts = [
@@ -24,7 +23,7 @@ export default function ContactPage() {
       icon: icons.pin,
       title: "Address",
       value: fullAddress(),
-      href: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
+      href: `https://www.google.com/maps/search/?api=1&query=${mapQuery()}`,
       external: true,
     },
   ];
@@ -52,7 +51,7 @@ export default function ContactPage() {
         eyebrow="We're here to help"
         title={
           <>
-            Let&apos;s <span className="text-gradient">talk</span>
+            Let&apos;s <span className="text-gradient">Talk</span>
           </>
         }
         intro="Questions about admissions, a WILP programme, hiring or partnerships? Send us an enquiry and our team will get back to you."
@@ -64,7 +63,7 @@ export default function ContactPage() {
           <aside className="reveal relative isolate overflow-hidden rounded-3xl bg-secondary p-6 text-white shadow-2xl shadow-slate-900/20 sm:p-8 lg:sticky lg:top-28">
             <div aria-hidden="true" className="absolute -top-24 -right-24 -z-10 size-64 rounded-full bg-primary-600/40 blur-3xl" />
             <div aria-hidden="true" className="absolute -bottom-24 -left-24 -z-10 size-64 rounded-full bg-orange-500/20 blur-3xl" />
-            <h2 className="text-2xl font-bold">Get in touch</h2>
+            <h2 className="text-2xl font-bold">Get in Touch</h2>
             <p className="mt-2 text-sm leading-6 text-slate-300">Reach us directly by email or phone, or visit our office.</p>
             <ul className="mt-8 space-y-3">
               {contacts.map((c) => (
@@ -87,12 +86,13 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
+            <SocialLinks dark className="mt-6" />
           </aside>
 
           {/* Enquiry forms */}
           <div>
             <h2 className="mb-5 text-2xl font-bold text-secondary sm:text-3xl">
-              Send us an <span className="text-gradient">enquiry</span>
+              Send us an <span className="text-gradient">Enquiry</span>
             </h2>
             <ContactForms tabs={tabs} />
           </div>
@@ -108,7 +108,7 @@ export default function ContactPage() {
           <div className="reveal relative mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-2xl shadow-slate-900/5">
             <iframe
               title={`Map showing the ${siteConfig.name} office`}
-              src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}
+              src={`https://maps.google.com/maps?q=${mapQuery()}&z=16&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
@@ -120,7 +120,7 @@ export default function ContactPage() {
                 {fullAddress()}
               </p>
               <a
-                href={`https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`}
+                href={`https://www.google.com/maps/dir/?api=1&destination=${mapQuery()}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary group mt-4 gap-2"

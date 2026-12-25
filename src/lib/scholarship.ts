@@ -1,13 +1,13 @@
 // Scholarship Program page copy, from "scholarship.docx" (Dec 2026), in the document's seven sections.
 
 export const scholarshipHero = {
-  eyebrow: "Myskillsversity – Scholarship Program",
+  eyebrow: "MySkillsVersity – Scholarship Program",
   title: "Empowering Dreams Through Education",
 };
 
 // 1. Empowering Dreams Through Education
 export const scholarshipAbout = [
-  "At Myskillsversity, we believe that financial limitations should never become a barrier to quality education and career growth. Our Scholarship Program is designed to support deserving, ambitious, and career-oriented students who wish to pursue higher education while gaining practical industry experience.",
+  "At MySkillsVersity, we believe that financial limitations should never become a barrier to quality education and career growth. Our Scholarship Program is designed to support deserving, ambitious, and career-oriented students who wish to pursue higher education while gaining practical industry experience.",
   "Through our scholarship initiative, students can pursue professional postgraduate programs such as Master of Business Administration (MBA) and Master of Social Work (MSW) without academic fee charges, subject to scholarship eligibility and program conditions.",
   "What makes our program unique is the opportunity to Study, Work From Home, Gain Experience, and Earn a Stipend alongside your education.",
   "Students can continue their academic journey while working in the same professional domain, gaining practical exposure, developing industry-relevant skills, and earning through eligible work opportunities.",
@@ -33,7 +33,7 @@ export const scholarshipPrograms = [
 
 // 3. Benefits of Scholarship Program
 export const scholarshipBenefitsTitle = "Benefits of Scholarship Program";
-export const scholarshipBenefitsSub = "Why Choose Myskillsversity Scholarship Program?";
+export const scholarshipBenefitsSub = "Why Choose MySkillsVersity Scholarship Program?";
 export const scholarshipBenefits = [
   {
     title: "100% Academic Fee Support",
@@ -73,7 +73,7 @@ export const scholarshipBenefits = [
 export const scholarshipStudyWork = {
   title: "Study + Work From Home – Earn While You Learn",
   sub: "Don't Just Study, Build Your Career Alongside!",
-  text: "Myskillsversity provides eligible students with an opportunity to combine higher education with practical professional work.",
+  text: "MySkillsVersity provides eligible students with an opportunity to combine higher education with practical professional work.",
   pillars: [
     { title: "Online Education", text: "Continue your MBA or MSW studies." },
     { title: "Work From Home", text: "Work remotely alongside your studies." },
@@ -113,7 +113,7 @@ export const scholarshipProcess = [
   },
   {
     title: "Admission & Enrollment",
-    text: "Complete the admission formalities and begin your academic journey with Myskillsversity.",
+    text: "Complete the admission formalities and begin your academic journey with MySkillsVersity.",
   },
 ];
 
@@ -121,7 +121,7 @@ export const scholarshipProcess = [
 export const scholarshipEligibility = {
   title: "Eligibility Criteria",
   sub: "Who Can Apply?",
-  text: "Students interested in pursuing MBA or MSW programs through Myskillsversity can apply for the scholarship, subject to the following eligibility requirements:",
+  text: "Students interested in pursuing MBA or MSW programs through MySkillsVersity can apply for the scholarship, subject to the following eligibility requirements:",
   points: [
     "Applicants must hold a Bachelor's degree from a recognized university.",
     "Students must meet the admission requirements of their selected MBA or MSW program.",

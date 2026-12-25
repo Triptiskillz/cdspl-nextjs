@@ -99,7 +99,7 @@ export function EnquiryForm({
   flat = false,
 }: {
   type?: EnquiryType;
-  /** Options for the programme / "I'm enquiring about" dropdown (not used by employer forms). */
+  /** Options for the programme / "I'm Enquiring About" dropdown (not used by employer forms). */
   programmes?: string[];
   /** Fields straight on a coloured card, labels as placeholders. */
   flat?: boolean;
@@ -154,8 +154,8 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
   const optionalMessage = candidate || partner;
   // The contact page's two short lead forms: name, email, phone and topic — no message.
   const short = type === "wilp" || type === "other";
-  const nameLabel = type === "wilp" || candidate || partner ? "Full name" : "Name";
-  const emailLabel = employer ? "Work email" : type === "wilp" ? "Email address" : type === "other" ? "Email ID" : "Email";
+  const nameLabel = type === "wilp" || candidate || partner ? "Full Name" : "Name";
+  const emailLabel = employer ? "Work Email" : type === "wilp" ? "Email Address" : type === "other" ? "Email ID" : "Email";
   const gap = flat ? "gap-3" : "gap-5";
 
   const select: SelectProps | null =
@@ -164,14 +164,14 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
       : short
         ? {
             name: "programme",
-            title: "I'm enquiring about",
+            title: "I'm Enquiring About",
             options: programmes,
             placeholder: "Select an option",
             required: true,
           }
         : {
             name: "programme",
-            title: "Programme of interest",
+            title: "Programme of Interest",
             options: programmes,
             placeholder: "Not sure yet — help me choose",
           };
@@ -212,7 +212,7 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
         <>
           <div className={`grid ${gap} sm:grid-cols-2`}>
             <TextField
-              label="Phone number"
+              label="Phone Number"
               name="phone"
               type="tel"
               required
@@ -220,12 +220,12 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
               placeholder="Enter your phone number"
               {...phoneRules}
             />
-            <TextField label="Current city" name="city" required autoComplete="address-level2" placeholder="Enter your current city" />
+            <TextField label="Current City" name="city" required autoComplete="address-level2" placeholder="Enter your current city" />
           </div>
           {campus ? (
             <>
               <TextField
-                label="College / university"
+                label="College / University"
                 name="company"
                 required
                 maxLength={150}
@@ -233,10 +233,10 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
                 placeholder="Enter your college or university"
               />
               <div className={`grid ${gap} sm:grid-cols-2`}>
-                <SelectField name="programme" title="I am a" options={campusQualifications} placeholder="Select one" required />
+                <SelectField name="programme" title="I Am a" options={campusQualifications} placeholder="Select one" required />
                 <SelectField
                   name="experience"
-                  title="Year of passing"
+                  title="Year of Passing"
                   options={passingYears}
                   placeholder="Select year"
                   required
@@ -245,7 +245,7 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
             </>
           ) : (
             <div className={`grid ${gap} sm:grid-cols-2`}>
-              <TextField label="Applying for" name="programme" required maxLength={150} placeholder="e.g. Sales Executive" />
+              <TextField label="Applying For" name="programme" required maxLength={150} placeholder="e.g. Sales Executive" />
               <SelectField
                 name="experience"
                 title="Experience"
@@ -259,7 +259,7 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
             <span className={flat ? "mb-1 block text-xs text-white/80" : ""}>
               Upload CV{" "}
               <span className={`font-normal ${flat ? "" : "text-slate-500"}`}>
-                (optional, PDF or Word, up to {RESUME_MAX_MB} MB)
+                (Optional, PDF or Word, up to {RESUME_MAX_MB} MB)
               </span>
             </span>
             <input
@@ -279,7 +279,7 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
         <>
           <div className={`grid ${gap} sm:grid-cols-2`}>
             <TextField
-              label="Phone number"
+              label="Phone Number"
               name="phone"
               type="tel"
               required
@@ -289,14 +289,14 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
             />
             <TextField label="City" name="city" required autoComplete="address-level2" placeholder="Enter your city" />
           </div>
-          <SelectField name="programme" title="I am a" options={partnerTypes} placeholder="Select one" required />
+          <SelectField name="programme" title="I Am a" options={partnerTypes} placeholder="Select one" required />
         </>
       )}
       {!candidate && !partner && (
         <div className={`grid ${gap} ${short || flat ? "" : "sm:grid-cols-2"}`}>
           {employer && (
             <TextField
-              label="Company / organisation"
+              label="Company / Organisation"
               name="company"
               required
               autoComplete="organization"
@@ -304,7 +304,7 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
             />
           )}
           <TextField
-            label={short ? "Phone number" : "Phone"}
+            label={short ? "Phone Number" : "Phone"}
             name="phone"
             type="tel"
             autoComplete="tel"
@@ -326,7 +326,7 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
       {!short && (
         <label className={s.label}>
           <span className={s.labelText}>
-            {employer ? "Your requirement *" : optionalMessage ? "Anything else we should know?" : "Message *"}
+            {employer ? "Your Requirement *" : optionalMessage ? "Anything Else We Should Know?" : "Message *"}
           </span>
           <textarea
             name="message"
@@ -335,9 +335,9 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
             placeholder={
               flat
                 ? employer
-                  ? "Your requirement *"
+                  ? "Your Requirement *"
                   : optionalMessage
-                    ? "Anything else we should know?"
+                    ? "Anything Else We Should Know?"
                     : "Message *"
                 : employer
                   ? "Tell us about your hiring requirement"

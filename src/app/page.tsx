@@ -305,7 +305,7 @@ function MottoBand() {
       {[0, 1].map((line) => (
         <div
           key={line}
-          className={`${line ? "scroll-x-reverse -ml-[25%]" : "scroll-x"} flex gap-8 text-6xl leading-[1.15] font-extrabold tracking-tight whitespace-nowrap sm:text-8xl`}
+          className={`${line ? "scroll-x-reverse -ml-[25%]" : "scroll-x"} flex gap-8 text-6xl leading-[1.15] font-extrabold tracking-tight whitespace-nowrap uppercase sm:text-8xl`}
         >
           {row.map((w, i) => (
             <span key={i} className="flex items-center gap-8">

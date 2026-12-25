@@ -7,7 +7,7 @@ export const mswDoc = {
   heroIntro: "Pursue your MSW degree along with a job – without leaving your home location!",
   motto: ["Earn While You Learn", "Work + Study + Earn a Degree"],
   intro: [
-    "MySkillsversity presents an excellent opportunity for graduates to pursue a Master of Social Work (MSW) through the Job + Degree Program under the Work Integrated Learning Program (WILP).",
+    "MySkillsVersity presents an excellent opportunity for graduates to pursue a Master of Social Work (MSW) through the Job + Degree Program under the Work Integrated Learning Program (WILP).",
     "This program is designed for candidates who want to pursue higher education while gaining practical industry experience and earning a monthly salary.",
     "Through our university partnerships and industry associations, candidates can get employment opportunities in or near their preferred home locations and continue their MSW education through distance learning.",
     "Candidates can earn a monthly salary from their employment and utilize their earnings to manage their educational expenses, making higher education more accessible and affordable.",
@@ -56,7 +56,7 @@ export const mswDoc = {
   ] as Step[],
   homeLocation: {
     text: [
-      "One of the major advantages of the MySkillsversity Job + Degree Program is the opportunity to work in or near your preferred home location.",
+      "One of the major advantages of the MySkillsVersity Job + Degree Program is the opportunity to work in or near your preferred home location.",
       "Candidates do not necessarily need to relocate to another city for employment. Through our industry and staffing partnerships, we aim to connect candidates with suitable employment opportunities in their respective locations.",
     ],
     benefits: [
@@ -69,7 +69,7 @@ export const mswDoc = {
     note: "Final job location depends on industry requirements, vacancy availability and candidate selection.",
   },
   universities: [
-    "MySkillsversity is associated with UGC-recognised university partners to facilitate postgraduate education opportunities.",
+    "MySkillsVersity is associated with UGC-recognised university partners to facilitate postgraduate education opportunities.",
     "Through these academic partnerships, eligible candidates can pursue their Master of Social Work (MSW) degree through the applicable distance learning mode.",
     "The respective university manages the academic curriculum, admission, examinations, evaluation and degree certification in accordance with applicable regulations.",
   ],
@@ -132,7 +132,7 @@ export const mswDoc = {
   },
   why: {
     text: [
-      "MySkillsversity focuses on connecting education with employment through its Job + Degree initiative.",
+      "MySkillsVersity focuses on connecting education with employment through its Job + Degree initiative.",
       "Our objective is to help candidates achieve academic qualifications, professional experience and financial independence together.",
     ],
     points: [
@@ -149,7 +149,7 @@ export const mswDoc = {
   closing: {
     title: "Job + Degree Program",
     question: "Ready to start your professional journey?",
-    text: "Start your professional journey with MySkillsversity. Talk to our counsellors about MSW admission, job opportunities near you and fees.",
+    text: "Start your professional journey with MySkillsVersity. Talk to our counsellors about MSW admission, job opportunities near you and fees.",
   },
 };
 

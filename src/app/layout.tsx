@@ -48,7 +48,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: siteConfig.social.twitter || undefined,
     title: siteConfig.name,
     description: siteConfig.description,
   },
@@ -92,7 +91,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             "@context": "https://schema.org",
             "@type": "EducationalOrganization",
             name: siteConfig.name,
-            legalName: siteConfig.legalName,
             url: siteConfig.url,
             description: siteConfig.description,
             email: siteConfig.email,
@@ -105,7 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               postalCode: siteConfig.address.postalCode,
               addressCountry: siteConfig.address.country,
             },
-            sameAs: siteConfig.social.links,
+            sameAs: Object.values(siteConfig.social).filter(Boolean),
           }}
         />
       </body>
