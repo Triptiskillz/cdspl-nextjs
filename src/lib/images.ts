@@ -148,7 +148,7 @@ export const moreImages = {
     form: photo("1524069290683-0457abfe42c3", "Smiling schoolchildren waving at the camera"),
   },
   "talent-hiring-solutions": {
-    banner: photo("1577962917302-cd874c4e31d2-crop", "Team applauding a colleague in an office meeting in Noida"),
+    banner: photo("pexels-7580636", "Smiling Indian colleagues going through papers in an office"),
     overview: photo("pexels-7580705", "Two professionals working at their desks"),
     benefits: photo("1781246081182-b8e658662ebd-crop", "Colleagues discussing work around an office table"),
     hire: photo("1762341116897-921e2a52f7ff", "Recruiter at an office desk with a laptop and files"),
