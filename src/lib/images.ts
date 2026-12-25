@@ -151,7 +151,7 @@ export const moreImages = {
     banner: photo("1781246212288-7fa538344718", "Team of young professionals in a meeting with laptops"),
     overview: photo("pexels-7580705", "Two professionals working at their desks"),
     benefits: photo("pexels-7580821", "Confident business professional with arms crossed"),
-    hire: photo("1770626899426-baed57609a30", "Recruiter at an office desk in New Delhi"),
+    hire: photo("1762341116897-921e2a52f7ff", "Recruiter at an office desk with a laptop and files"),
     apply: photo("1589386417686-0d34b5903d23", "Smiling young job seeker in a suit"),
     // One per service, in the order of talentServices (src/lib/talent.ts).
     services: [

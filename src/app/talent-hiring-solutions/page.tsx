@@ -28,7 +28,7 @@ const forms = [
     text: "Tell us who you need and we'll find the right people.",
     points: ["Permanent, contract and campus hiring", "Specialized BFSI recruitment", "Sourcing, screening and interview support"],
     image: img.hire,
-    focus: "object-[60%_0%]",
+    focus: "object-[85%_0%]",
   },
   {
     type: "jobseeker" as const,
