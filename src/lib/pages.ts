@@ -1,3 +1,5 @@
+import { refundContact, refundSections, termsIntro, termsSections, type LegalSection } from "./legal";
+
 // Content for the "More" menu pages and the footer legal pages.
 // Talent Hiring, Campus Connect, Channel Partner, Scholarship and CSR use the client's documents (Dec 2026);
 // other copy from cbsplindia.com.
@@ -124,96 +126,41 @@ export type LegalPage = {
   label: string;
   title: string;
   updated: string;
-  sections: { heading: string; body: string[] }[];
+  /** Label before the date; "Last updated" unless the document gives an effective date. */
+  dateLabel?: string;
+  /** Opening text above section 1. */
+  intro?: string[];
+  sections: LegalSection[];
+  /** First line of the closing contact card. */
+  contact?: string;
 };
 
+// Which document goes on which page is the client's choice (Dec 2026), by file name — see the note in legal.ts.
 export const legalPages = {
   "privacy-policy": {
     path: "/privacy-policy",
     label: "Privacy Policy",
     title: "Privacy Policy",
-    updated: "2026-12-08",
-    sections: [
-      {
-        heading: "Information we collect",
-        body: [
-          "We collect the information you provide when you submit an enquiry, apply for a programme or contact us — such as your name, email address, phone number and educational details.",
-          "We also collect basic usage data (pages visited, device and browser type) to improve our website.",
-        ],
-      },
-      {
-        heading: "How we use your information",
-        body: [
-          "To respond to enquiries, process admissions, provide counselling and share information about our programmes.",
-          "We do not sell your personal information to third parties.",
-        ],
-      },
-      {
-        heading: "Data security",
-        body: ["We use reasonable technical and organisational measures to protect your personal information."],
-      },
-      {
-        heading: "Your rights",
-        body: ["You may request access to, correction of, or deletion of your personal data at any time by contacting us."],
-      },
-    ],
+    updated: "2026-12-25",
+    intro: termsIntro,
+    sections: termsSections,
   },
   "refund-policy": {
     path: "/refund-policy",
     label: "Refund Policy",
-    title: "Refund Policy",
-    updated: "2026-12-08",
-    sections: [
-      {
-        heading: "Eligibility for refund",
-        body: [
-          "Refund requests must be submitted in writing within the period specified in your admission terms.",
-          "Registration and application fees are non-refundable.",
-        ],
-      },
-      {
-        heading: "Refund process",
-        body: [
-          "Approved refunds are processed to the original payment method within 15–30 working days.",
-          "Any applicable deductions will be communicated at the time of approval.",
-        ],
-      },
-      {
-        heading: "Contact",
-        body: ["For refund requests, please contact our support team using the details on the Contact page."],
-      },
-    ],
+    title: "Refund & Cancellation Policy",
+    updated: "2026-12-25",
+    dateLabel: "Effective date",
+    sections: refundSections,
+    contact: refundContact,
   },
   "terms-and-conditions": {
     path: "/terms-and-conditions",
     label: "Terms & Conditions",
     title: "Terms & Conditions",
-    updated: "2026-12-08",
-    sections: [
-      {
-        heading: "Use of this website",
-        body: [
-          "By using this website you agree to these terms. The content is provided for general information about our programmes and may change without notice.",
-        ],
-      },
-      {
-        heading: "Admissions",
-        body: [
-          "Admission to any programme is subject to eligibility criteria, document verification and the rules of the awarding body.",
-        ],
-      },
-      {
-        heading: "Intellectual property",
-        body: [
-          "All content on this website, including text, logos and course material, is our property and may not be reused without permission.",
-        ],
-      },
-      {
-        heading: "Governing law",
-        body: [
-          "These terms are governed by the laws of India. Disputes are subject to the jurisdiction of courts in Noida, Uttar Pradesh.",
-        ],
-      },
-    ],
+    updated: "2026-12-25",
+    dateLabel: "Effective date",
+    sections: refundSections,
+    contact: refundContact,
   },
 } satisfies Record<string, LegalPage>;

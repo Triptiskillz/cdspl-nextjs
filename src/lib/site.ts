@@ -6,8 +6,7 @@ export const siteConfig = {
   shortName: "MySkillsVersity",
   tagline: "Build Your Skills. Build Your Future.",
   motto: "Learn · Upskill · Grow",
-  description:
-    "MySkillsVersity connects skills with opportunity — Work Integrated Learning Programmes (Polytechnic, B-Tech, BBA and MBA) with UGC/AICTE-approved university partners, plus recruitment, staffing and campus hiring for employers.",
+  description:"Myskillsversity is committed to bridging the gap between education, skills and employment. We empower individuals through Work Integrated Learning Programmes (WILP), industry-oriented training, higher education and career opportunities. Our mission is to make quality education accessible while enabling candidates to learn, earn and grow professionally. We also collaborate with employers and educational institutions to create meaningful career pathways and build a skilled workforce for the future.",
   // NEXT_PUBLIC_SITE_URL wins; on Vercel fall back to the project's production domain.
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -30,7 +29,7 @@ export const siteConfig = {
   },
   social: {
     // Paste each page URL here: its icon becomes a link once set (LinkedIn: footer and contact page; Instagram: footer).
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/company/vhedc-vidya-higher-education-and-development-council/",
     instagram: "",
   },
   keywords: [

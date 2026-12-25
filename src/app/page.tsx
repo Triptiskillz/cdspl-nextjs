@@ -6,7 +6,7 @@ import { CourseSearch, RotatingWord } from "@/components/HeroSearch";
 import { Backdrop } from "@/components/Backdrop";
 import { CountUp } from "@/components/CountUp";
 import { IndustriesServed, OurClients } from "@/components/IndustriesAndClients";
-import { categoryPath, coursePath, getCategories, getCourses, wilp } from "@/lib/content";
+import { categoryPath, coursePath, getCategories, getCourses, isAdmissionsOpen, wilp } from "@/lib/content";
 import { morePages } from "@/lib/pages";
 import { industries, siteConfig, siteStats, talentResults, universityPartners } from "@/lib/site";
 import { categoryImages, images } from "@/lib/images";
@@ -292,7 +292,9 @@ function CategoryGrid() {
           </Link>
         </div>
         <div className="stagger mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {getCategories().map((cat, i) => {
+          {/* Every category, like the menu; ones with admissions closed (Other Courses) say so. */}
+          {getCategories({ includeClosed: true }).map((cat, i) => {
+            const open = isAdmissionsOpen(cat);
             const courses = getCourses(cat.slug);
             const href = courses.length === 1 ? coursePath(courses[0]) : categoryPath(cat);
             const img = categoryImages[cat.slug];
@@ -314,7 +316,7 @@ function CategoryGrid() {
                 )}
                 <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-secondary/90 via-secondary/40 to-transparent transition duration-500 group-hover:from-primary-950/95 group-hover:via-primary-900/60" />
                 <span className="absolute top-5 left-5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur-md">
-                  {courses.length} {courses.length === 1 ? "programme" : "programmes"}
+                  {open ? `${courses.length} ${courses.length === 1 ? "programme" : "programmes"}` : "Admissions closed"}
                 </span>
                 <span
                   aria-hidden="true"
