@@ -14,17 +14,20 @@ export function CtaBand({
   eyebrow = "Free counselling",
   title = (
     <>
-      Ready to start your <span className="text-gradient">journey?</span>
+      Ready to Start Your <span className="text-gradient">Journey?</span>
     </>
   ),
   text = "Talk to our counsellors and find the right programme for your goals — no cost, no commitment.",
   className = "pb-16 sm:pb-24",
+  showPartners = true,
 }: {
   eyebrow?: string;
   title?: React.ReactNode;
   text?: string;
   /** Section spacing; use "py-16 sm:py-24" when nothing padded sits above. */
   className?: string;
+  /** The floating "university partners" badge on the photo (hidden on the blog pages). */
+  showPartners?: boolean;
 }) {
   return (
       <section className={className}>
@@ -73,22 +76,24 @@ export function CtaBand({
             <div className="relative min-h-72 lg:min-h-full">
               <Image src={images.cta.src} alt={images.cta.alt} fill sizes="(min-width: 1024px) 40rem, 100vw" className="object-cover" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/20 to-transparent lg:bg-gradient-to-r" />
-              <div
-                className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 backdrop-blur-md lg:bottom-10 lg:left-auto lg:right-10"
-                style={{ animation: "float 8s ease-in-out infinite" }}
-              >
-                <div className="flex -space-x-2">
-                  {universityPartners.slice(0, 3).map((u) => (
-                    <span key={u.name} className="relative size-9 overflow-hidden rounded-full bg-white ring-2 ring-secondary">
-                      <Image src={u.logo} alt="" fill sizes="36px" className="object-contain p-0.5" />
-                    </span>
-                  ))}
+              {showPartners && (
+                <div
+                  className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 backdrop-blur-md lg:bottom-10 lg:left-auto lg:right-10"
+                  style={{ animation: "float 8s ease-in-out infinite" }}
+                >
+                  <div className="flex -space-x-2">
+                    {universityPartners.slice(0, 3).map((u) => (
+                      <span key={u.name} className="relative size-9 overflow-hidden rounded-full bg-white ring-2 ring-secondary">
+                        <Image src={u.logo} alt="" fill sizes="36px" className="object-contain p-0.5" />
+                      </span>
+                    ))}
+                  </div>
+                  <div>
+                    <p className="text-sm leading-tight font-bold">4 university partners</p>
+                    <p className="text-xs text-slate-300">UGC / AICTE approved</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm leading-tight font-bold">4 university partners</p>
-                  <p className="text-xs text-slate-300">UGC / AICTE approved</p>
-                </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

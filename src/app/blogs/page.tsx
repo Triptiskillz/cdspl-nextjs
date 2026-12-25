@@ -20,7 +20,7 @@ export default function BlogsPage() {
         eyebrow="Resources"
         title={
           <>
-            Stories, photos &amp; <span className="text-gradient">videos</span>
+            Stories, Photos &amp; <span className="text-gradient">Videos</span>
           </>
         }
         intro={blog.intro}
@@ -32,7 +32,7 @@ export default function BlogsPage() {
           ))}
         </div>
       </section>
-      <CtaBand />
+      <CtaBand showPartners={false} />
     </>
   );
 }

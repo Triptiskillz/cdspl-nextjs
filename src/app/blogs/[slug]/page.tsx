@@ -167,7 +167,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
         </section>
       )}
 
-      <CtaBand className="py-16 sm:py-24" />
+      <CtaBand className="py-16 sm:py-24" showPartners={false} />
 
       <JsonLd
         data={{
