@@ -7,13 +7,3 @@ export const resumeTypes: Record<string, string> = {
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 };
 export const resumeAccept = [...Object.keys(resumeTypes).map((e) => `.${e}`), ...Object.values(resumeTypes)].join(",");
-
-// Campus drive registration (Campus Connect) — "Who can participate?" from the client's document.
-export const campusQualifications = [
-  "Final-year college student",
-  "Fresh graduate",
-  "Undergraduate",
-  "Postgraduate",
-  "Looking for my first job",
-];
-export const passingYears = ["2028", "2027", "2026", "2025", "2024", "2023 or earlier"];

@@ -18,7 +18,7 @@ export const morePages = {
   "talent-hiring-solutions": {
     path: "/talent-hiring-solutions",
     label: "Talent Hiring Solutions",
-    eyebrow: "For employers",
+    eyebrow: "For Employers",
     // Hero copy from "talent hiring solutions.docx"; the full service text lives in src/lib/talent.ts.
     title: "Building Stronger Teams. Empowering Businesses. Connecting Talent with Opportunities.",
     intro:
@@ -39,7 +39,7 @@ export const morePages = {
     // Copy from "CAMPUS CONNECT.docx" (Dec 2026); the full page content lives in src/lib/campus.ts.
     path: "/campus-connect",
     label: "Campus Connect",
-    eyebrow: "For freshers, colleges & employers",
+    eyebrow: "For Freshers, Colleges & Employers",
     title: "Your Career Starts Here – Connect with 250+ Industry Partners Through MySkillsVersity Campus Drives.",
     intro:
       "At MySkillsVersity, we believe every fresher deserves the right opportunity to begin their professional journey. Our Campus Connect initiative bridges the gap between fresh graduates and the corporate world through organized campus placement drives and recruitment programs.",

@@ -4,7 +4,7 @@ import { createContext, Suspense, useActionState, useContext, useState, type Inp
 import { useSearchParams } from "next/navigation";
 import { submitEnquiry, type EnquiryState } from "@/lib/actions";
 import { partnerTypes } from "@/lib/partner";
-import { campusQualifications, experienceLevels, passingYears, RESUME_MAX_MB, resumeAccept } from "@/lib/jobs";
+import { experienceLevels, RESUME_MAX_MB, resumeAccept } from "@/lib/jobs";
 
 // Two looks: the default white card with labels above fields, and `flat` — fields sit straight on a coloured card,
 // with the label as placeholder text (Campus Connect hero).
@@ -97,18 +97,21 @@ export function EnquiryForm({
   type = "general",
   programmes = [],
   flat = false,
+  bare = false,
 }: {
   type?: EnquiryType;
   /** Options for the programme / "I'm Enquiring About" dropdown (not used by employer forms). */
   programmes?: string[];
   /** Fields straight on a coloured card, labels as placeholders. */
   flat?: boolean;
+  /** No card of its own: for a form inside a card, filling its height (the message box stretches). */
+  bare?: boolean;
 }) {
   // Bumping the key remounts the form, clearing it and its result, for "Send another".
   const [round, setRound] = useState(0);
   return (
     <Flat.Provider value={flat}>
-      <FormBody key={round} type={type} programmes={programmes} onReset={() => setRound((n) => n + 1)} />
+      <FormBody key={round} type={type} programmes={programmes} bare={bare} onReset={() => setRound((n) => n + 1)} />
     </Flat.Provider>
   );
 }
@@ -140,13 +143,23 @@ function ThankYou({ message, again, onReset }: { message: string; again: string;
   );
 }
 
-function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes: string[]; onReset: () => void }) {
+function FormBody({
+  type,
+  programmes,
+  bare,
+  onReset,
+}: {
+  type: EnquiryType;
+  programmes: string[];
+  bare: boolean;
+  onReset: () => void;
+}) {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, null);
   const s = useStyles();
   const flat = s === styles.flat;
   const employer = type === "employer";
   const job = type === "jobseeker";
-  // Campus drive registration (Campus Connect): like a job application, but asks for college, qualification and year.
+  // Campus drive registration (Campus Connect): basic contact details and college only, no CV.
   const campus = type === "campus";
   const candidate = job || campus;
   // Channel partner registration: phone, city and partner type; the message is optional.
@@ -188,8 +201,8 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
     );
 
   return (
-    <form action={action} className={s.form}>
-      {!flat && (
+    <form action={action} className={bare ? "relative flex h-full flex-col gap-5" : s.form}>
+      {!flat && !bare && (
         <span
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-600 via-primary-400 to-orange-400"
@@ -223,26 +236,14 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
             <TextField label="Current City" name="city" required autoComplete="address-level2" placeholder="Enter your current city" />
           </div>
           {campus ? (
-            <>
-              <TextField
-                label="College / University"
-                name="company"
-                required
-                maxLength={150}
-                autoComplete="organization"
-                placeholder="Enter your college or university"
-              />
-              <div className={`grid ${gap} sm:grid-cols-2`}>
-                <SelectField name="programme" title="I Am a" options={campusQualifications} placeholder="Select one" required />
-                <SelectField
-                  name="experience"
-                  title="Year of Passing"
-                  options={passingYears}
-                  placeholder="Select year"
-                  required
-                />
-              </div>
-            </>
+            <TextField
+              label="College / University"
+              name="company"
+              required
+              maxLength={150}
+              autoComplete="organization"
+              placeholder="Enter your college or university"
+            />
           ) : (
             <div className={`grid ${gap} sm:grid-cols-2`}>
               <TextField label="Applying For" name="programme" required maxLength={150} placeholder="e.g. Sales Executive" />
@@ -255,24 +256,26 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
               />
             </div>
           )}
-          <label className={s.label}>
-            <span className={flat ? "mb-1 block text-xs text-white/80" : ""}>
-              Upload CV{" "}
-              <span className={`font-normal ${flat ? "" : "text-slate-500"}`}>
-                (Optional, PDF or Word, up to {RESUME_MAX_MB} MB)
+          {job && (
+            <label className={s.label}>
+              <span className={flat ? "mb-1 block text-xs text-white/80" : ""}>
+                Upload CV{" "}
+                <span className={`font-normal ${flat ? "" : "text-slate-500"}`}>
+                  (Optional, PDF or Word, up to {RESUME_MAX_MB} MB)
+                </span>
               </span>
-            </span>
-            <input
-              name="resume"
-              type="file"
-              accept={resumeAccept}
-              className={`${s.field} cursor-pointer py-2.5 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:px-4 file:py-2 file:text-sm file:font-semibold ${
-                flat
-                  ? "file:bg-white file:text-primary-700"
-                  : "file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"
-              }`}
-            />
-          </label>
+              <input
+                name="resume"
+                type="file"
+                accept={resumeAccept}
+                className={`${s.field} cursor-pointer py-2.5 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:px-4 file:py-2 file:text-sm file:font-semibold ${
+                  flat
+                    ? "file:bg-white file:text-primary-700"
+                    : "file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"
+                }`}
+              />
+            </label>
+          )}
         </>
       )}
       {partner && (
@@ -324,7 +327,7 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
           </Suspense>
         ))}
       {!short && (
-        <label className={s.label}>
+        <label className={bare ? "flex flex-1 flex-col text-sm font-medium text-slate-700" : s.label}>
           <span className={s.labelText}>
             {employer ? "Your Requirement *" : optionalMessage ? "Anything Else We Should Know?" : "Message *"}
           </span>
@@ -345,7 +348,7 @@ function FormBody({ type, programmes, onReset }: { type: EnquiryType; programmes
                     ? "Add any other details (optional)"
                     : "Type your message here"
             }
-            className={s.field}
+            className={bare ? `${s.field} flex-1` : s.field}
           />
         </label>
       )}

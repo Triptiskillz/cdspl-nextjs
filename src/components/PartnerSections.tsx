@@ -1,5 +1,5 @@
 import { categoryImages, moreImages } from "@/lib/images";
-import { categoryPath, getCategories, wilp } from "@/lib/content";
+import { categoryPath, getCategories, isAdmissionsOpen, wilp } from "@/lib/content";
 import {
   partnerBenefits,
   partnerBenefitsTitle,
@@ -13,28 +13,20 @@ import {
 } from "@/lib/partner";
 import { EnquiryForm } from "./EnquiryForm";
 import { icons } from "./Icon";
-import { ApplyBand, AudienceCards, BenefitsBand, Panel, PhotoBanner, PhotoCards, SplitText, Steps, Title } from "./ProgramLayout";
+import { BenefitsBand, FormCard, FormSection, IconAudience, MorePage, Panel, PhotoBanner, PhotoCards, SplitText, Steps, Title } from "./ProgramLayout";
 import { StickyCta } from "./StickyCta";
 
 // Channel Partner page, in the Scholarship Program layout (ProgramLayout.tsx). Wording from
 // "Channel Partner with MySkillsversity.docx" (src/lib/partner.ts); the programmes section lists the WILP catalogue.
 
-const typeIcons = [
-  icons.chat,
-  icons.users,
-  icons.cap,
-  icons.building,
-  icons.briefcase,
-  icons.monitor,
-  icons.layers,
-  icons.rocket,
-];
 const img = moreImages["channel-partner"];
+// The 3D icons are named after the partner type: "Digital Marketers" → digital-marketers.svg.
+const partnerIcon = (type: string) => `/partners/3d/${type.toLowerCase().replace(/[^a-z]+/g, "-")}.svg`;
 const cta = { href: "#enquiry", label: "Become a Partner" };
 
 export function PartnerPage() {
   return (
-    <>
+    <MorePage>
       <PhotoBanner
         eyebrow="Channel Partner"
         title={partnerHero.title}
@@ -45,13 +37,11 @@ export function PartnerPage() {
       />
 
       <Panel id="overview">
-        <Title>{partnerHero.title}</Title>
-        <div className="mt-8">
-          <SplitText highlight={partnerCta.closing} image={img.overview}>
-            <p className="text-lg leading-8">{partnerHero.text}</p>
-            <p>{partnerCta.text}</p>
-          </SplitText>
-        </div>
+        <SplitText highlight={partnerCta.closing} image={img.overview}>
+          <Title>{partnerHero.title}</Title>
+          <p className="text-lg leading-8">{partnerHero.text}</p>
+          <p>{partnerCta.text}</p>
+        </SplitText>
       </Panel>
 
       <BenefitsBand
@@ -65,7 +55,7 @@ export function PartnerPage() {
       <Panel id="how">
         <Title>{partnerStepsTitle}</Title>
         <div className="mt-8">
-          <Steps items={partnerSteps} />
+          <Steps items={partnerSteps} images={img.steps} />
         </div>
       </Panel>
 
@@ -75,8 +65,9 @@ export function PartnerPage() {
         <div className="mt-8">
           <PhotoCards
             cols="sm:grid-cols-2 lg:grid-cols-3"
-            items={getCategories().map((c) => ({
+            items={getCategories({ includeClosed: true }).map((c) => ({
               short: c.title,
+              name: isAdmissionsOpen(c) ? undefined : "Admissions closed",
               text: c.description,
               image: categoryImages[c.slug],
               href: categoryPath(c),
@@ -85,16 +76,27 @@ export function PartnerPage() {
         </div>
       </Panel>
 
-      <AudienceCards title={partnerWhoTitle} text={partnerWhoText} items={partnerTypes} iconPaths={typeIcons} />
-
-      <ApplyBand
-        title={partnerCta.title}
-        text={partnerCta.text}
-        chips={partnerBenefits.map((b) => b.title)}
-        form={<EnquiryForm type="partner" />}
+      <IconAudience
+        eyebrow="Our Partners"
+        title={partnerWhoTitle}
+        text={partnerWhoText}
+        items={partnerTypes.map((label) => ({ label, icon: partnerIcon(label) }))}
       />
 
+      <FormSection eyebrow="Get Started" title={partnerCta.title}>
+        <FormCard
+          audience="For Channel Partners"
+          label={cta.label}
+          text={partnerCta.text}
+          points={partnerBenefits.map((b) => b.title)}
+          image={img.form}
+          focus="object-[35%_0%]"
+        >
+          <EnquiryForm type="partner" bare />
+        </FormCard>
+      </FormSection>
+
       <StickyCta label={cta.label} />
-    </>
+    </MorePage>
   );
 }

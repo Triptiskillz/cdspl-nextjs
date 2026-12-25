@@ -77,7 +77,7 @@ const posts: Post[] = [
     ],
     gallery: [
       photo("1460925895917-afdab827c52f", "Business analytics dashboard on a laptop", "Business analytics"),
-      photo("pexels-7580637", "Indian professionals in a modern office", "Strategy sessions"),
+      photo("pexels-40719520", "Indian business team in a conference room", "Strategy sessions"),
       photo("pexels-4308105", "Two Indian colleagues talking over work on a laptop", "Teamwork"),
     ],
     video: localVideo("choosing-between-bba-and-mba", "BBA or MBA? Choose the right programme"),

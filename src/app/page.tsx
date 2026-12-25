@@ -5,9 +5,10 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { CourseSearch, RotatingWord } from "@/components/HeroSearch";
 import { Backdrop } from "@/components/Backdrop";
 import { CountUp } from "@/components/CountUp";
+import { IndustriesServed, OurClients } from "@/components/IndustriesAndClients";
 import { categoryPath, coursePath, getCategories, getCourses, wilp } from "@/lib/content";
 import { morePages } from "@/lib/pages";
-import { clients, industries, recruiters, siteConfig, siteStats, universityPartners } from "@/lib/site";
+import { industries, siteConfig, siteStats, talentResults, universityPartners } from "@/lib/site";
 import { categoryImages, images } from "@/lib/images";
 import { Icon, icons } from "@/components/Icon";
 import { delay } from "@/lib/motion";
@@ -176,11 +177,9 @@ function HowItWorks() {
 }
 
 function Partners() {
-  // Recruiters split into three columns that scroll vertically (middle one in reverse).
-  const cols = [0, 1, 2].map((c) => recruiters.filter((_, i) => i % 3 === c));
   const facts = [
     { value: universityPartners.length, label: "University partners" },
-    { value: `${recruiters.length}+`, label: "Hiring partners" },
+    { value: talentResults[0].value, label: talentResults[0].label },
     { value: industries.length, label: "Industries" },
   ];
 
@@ -214,7 +213,7 @@ function Partners() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12">
           {/* University partners */}
           <div className="reveal flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8">
             <div className="flex items-center gap-3">
@@ -226,7 +225,7 @@ function Partners() {
                 <p className="text-sm text-slate-500">Recognised degrees and diplomas</p>
               </div>
             </div>
-            <ul className="stagger mt-6 grid flex-1 auto-rows-fr grid-cols-2 gap-4">
+            <ul className="stagger mt-6 grid flex-1 auto-rows-fr grid-cols-2 gap-4 lg:grid-cols-4">
               {universityPartners.map((u, i) => (
                 <li
                   key={u.name}
@@ -248,48 +247,6 @@ function Partners() {
             </ul>
           </div>
 
-          {/* Recruiters */}
-          <div className="reveal relative isolate flex flex-col overflow-hidden rounded-3xl bg-secondary p-6 text-white shadow-2xl shadow-slate-900/20 sm:p-8">
-            <div aria-hidden="true" className="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-primary-600/40 blur-3xl" />
-            <div aria-hidden="true" className="absolute -bottom-24 -left-24 -z-10 size-72 rounded-full bg-orange-500/15 blur-3xl" />
-            <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-800 shadow-lg shadow-black/30">
-                <Icon path={icons.briefcase} />
-              </span>
-              <div>
-                <h3 className="font-bold">Our candidates are hired by</h3>
-                <p className="text-sm text-slate-400">Leading brands across {industries.length} industries</p>
-              </div>
-            </div>
-
-            <p className="sr-only">{recruiters.join(", ")}</p>
-            <div aria-hidden="true" className="marquee-y mt-6 grid h-72 grid-cols-3 gap-3 overflow-hidden">
-              {cols.map((col, c) => (
-                <div key={c} className={`marquee-y-track ${c === 1 ? "marquee-reverse" : ""}`} style={{ animationDuration: `${22 + c * 4}s` }}>
-                  {[0, 1].map((copy) => (
-                    <ul key={copy} className="flex flex-col gap-3 pb-3">
-                      {col.map((r) => (
-                        <li
-                          key={r}
-                          className="grid h-16 place-items-center rounded-xl border border-white/10 bg-white/[0.04] px-2 text-center text-sm font-bold tracking-tight text-white/85 transition hover:border-primary-400/60 hover:bg-primary-600 hover:text-white sm:text-base"
-                        >
-                          {r}
-                        </li>
-                      ))}
-                    </ul>
-                  ))}
-                </div>
-              ))}
-            </div>
-
-            <ul className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-6">
-              {industries.map((ind) => (
-                <li key={ind} className="rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-slate-300">
-                  {ind}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </section>
@@ -429,10 +386,6 @@ function Faq() {
               style={idx(i % 3)}
               className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:border-primary-200 hover:shadow-lg hover:shadow-primary-900/5 open:border-primary-200 open:shadow-xl open:shadow-primary-900/10"
             >
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-gradient-to-b from-primary-600 to-orange-400 transition-transform duration-500 group-open:scale-y-100"
-              />
               <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-50 text-sm font-bold text-primary-600 transition duration-300 group-open:bg-primary-600 group-open:text-white">
                   {String(i + 1).padStart(2, "0")}
@@ -532,29 +485,17 @@ export default function HomePage() {
         </div>
       </HeroVideo>
 
-      {/* Tagline + universities & recruiters logo strip */}
+      {/* Tagline */}
       <section id="programmes" className="scroll-mt-20 bg-white pt-10 pb-6 sm:pt-12">
         <div className="container-page text-center">
           <p className="reveal text-2xl font-bold tracking-tight text-secondary sm:text-4xl">
             <span className="text-primary-600">Learn while you earn</span> with India&apos;s work-integrated learning
             platform.
           </p>
-          <h2 className="mt-10 text-xl font-semibold text-slate-400 sm:text-3xl">Recognised universities, top recruiters</h2>
-        </div>
-        <div className="marquee mt-8 overflow-hidden">
-          <div className="marquee-track" style={{ animationDuration: "45s" }}>
-            {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0 items-center gap-12 pr-12">
-                {[...universityPartners, ...clients].map((l) => (
-                  <li key={l.name} className="relative h-14 w-32 shrink-0">
-                    <Image src={l.logo} alt={copy === 0 ? l.name : ""} fill sizes="128px" className="object-contain" />
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
         </div>
       </section>
+
+      <OurClients />
 
       {/* Stats */}
       <section className="relative z-10 -mb-10 pt-14 sm:pt-16">
@@ -639,6 +580,7 @@ export default function HomePage() {
       <CategoryGrid />
       <HowItWorks />
       <Partners />
+      <IndustriesServed />
 
       <Faq />
 

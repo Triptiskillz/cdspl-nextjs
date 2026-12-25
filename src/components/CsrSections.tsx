@@ -3,7 +3,7 @@ import { morePages } from "@/lib/pages";
 import { csrAbout, csrHero, csrPartner, csrPrograms, csrProgramsTitle, csrVision } from "@/lib/csr";
 import { EnquiryForm } from "./EnquiryForm";
 import { Icon, icons } from "./Icon";
-import { ApplyBand, Panel, PhotoBanner, Pillars, SplitText, TickList, Title } from "./ProgramLayout";
+import { FormCard, FormSection, MorePage, Panel, PhotoBanner, Pillars, SplitText, TickList, Title } from "./ProgramLayout";
 import { StickyCta } from "./StickyCta";
 
 // CSR Activities page, in the Scholarship Program layout (ProgramLayout.tsx). From "CSR Activities.docx": a section for
@@ -17,7 +17,7 @@ const cta = { href: "#enquiry", label: page.formTitle };
 
 export function CsrPage() {
   return (
-    <>
+    <MorePage>
       <PhotoBanner
         eyebrow={csrHero.title}
         title={csrHero.tagline}
@@ -41,17 +41,15 @@ export function CsrPage() {
 
       {csrPrograms.map((p, i) => (
         <Panel key={p.id} id={p.id} tint={i % 2 === 0}>
-          <p className="inline-flex items-center gap-2 rounded-full bg-primary-50 px-3 py-1 text-sm font-semibold text-primary-700">
-            <Icon path={programIcons[i]} className="size-4" /> {p.name}
-          </p>
-          <Title className="mt-4">{p.title}</Title>
-          <div className="mt-8">
-            <SplitText image={programImages[i]} reverse={i % 2 === 1}>
-              <p className="text-lg leading-8">{p.text}</p>
-              <p className="font-semibold text-secondary">{p.listTitle}</p>
-              <TickList items={p.points} />
-            </SplitText>
-          </div>
+          <SplitText image={programImages[i]} reverse={i % 2 === 1}>
+            <p className="flex w-fit items-center gap-2 rounded-full bg-primary-50 px-3 py-1 text-sm font-semibold text-primary-700">
+              <Icon path={programIcons[i]} className="size-4" /> {p.name}
+            </p>
+            <Title>{p.title}</Title>
+            <p className="text-lg leading-8">{p.text}</p>
+            <p className="font-semibold text-secondary">{p.listTitle}</p>
+            <TickList items={p.points} />
+          </SplitText>
         </Panel>
       ))}
 
@@ -77,14 +75,20 @@ export function CsrPage() {
         </div>
       </Panel>
 
-      <ApplyBand
-        title={csrVision.heading}
-        text={csrVision.text}
-        chips={csrVision.closing}
-        form={<EnquiryForm type="general" />}
-      />
+      <FormSection eyebrow={csrVision.heading} title={csrVision.closing.join(" ")}>
+        <FormCard
+          audience="For Partners & Supporters"
+          label={page.formTitle}
+          text={csrVision.text}
+          points={csrPrograms.map((p) => p.title)}
+          image={img.form}
+          focus="object-[45%_0%]"
+        >
+          <EnquiryForm type="general" bare />
+        </FormCard>
+      </FormSection>
 
       <StickyCta label={page.formTitle} />
-    </>
+    </MorePage>
   );
 }

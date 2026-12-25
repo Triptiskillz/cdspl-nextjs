@@ -4,9 +4,17 @@ import { Icon, icons } from "./Icon";
 import { idx } from "./SectionHeading";
 
 // Shared building blocks for the "More" pages (Scholarship, Campus Connect, Channel Partner, CSR, Talent Hiring):
-// photo banner → full-width sections, one after another (Panel) → benefits band → audience cards → red apply band.
+// photo banner → full-width sections, one after another (Panel) → benefits band → audience cards → form card (FormSection).
 
 type Photo = { src: string; alt: string };
+
+/** Space above and below every section on these pages. */
+const pad = "py-8 sm:py-10";
+
+/** Wraps a "More" page: gives the sections shared with other pages (`.section`) the same tighter spacing as `pad`. */
+export function MorePage({ children }: { children: ReactNode }) {
+  return <div className="[&_.section]:py-8 sm:[&_.section]:py-10">{children}</div>;
+}
 
 /** Red sub-heading used inside sections. */
 export function Title({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -14,10 +22,18 @@ export function Title({ children, className = "" }: { children: ReactNode; class
 }
 
 /** One full-width page section. `id` makes it linkable (`#id`); alternate `tint` to separate neighbours. */
-export function Panel({ id, tint, children }: { id: string; tint?: boolean; children: ReactNode }) {
+export function Panel({
+  id,
+  tint,
+  children,
+}: {
+  id: string;
+  tint?: boolean;
+  children: ReactNode;
+}) {
   return (
     <section id={id} className={`relative isolate scroll-mt-16 overflow-hidden ${tint ? "bg-slate-50" : "bg-white"}`}>
-      <div className="container-page py-14 sm:py-20">{children}</div>
+      <div className={`container-page ${pad}`}>{children}</div>
     </section>
   );
 }
@@ -79,17 +95,19 @@ export function OffsetPhoto({ image }: { image: Photo }) {
   );
 }
 
-/** Text beside a photo; `highlight` is a red-ruled callout under the text. */
+/** Text beside a photo; `highlight` is a closing line in a soft red box, or just bold text with `plainHighlight`. */
 export function SplitText({
   heading,
   children,
   highlight,
+  plainHighlight,
   image,
   reverse,
 }: {
   heading?: ReactNode;
   children: ReactNode;
   highlight?: ReactNode;
+  plainHighlight?: boolean;
   image: Photo;
   reverse?: boolean;
 }) {
@@ -97,11 +115,9 @@ export function SplitText({
     <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
       <div className={reverse ? "lg:order-2" : ""}>
         {heading && <h3 className="text-xl font-bold text-secondary">{heading}</h3>}
-        <div className="mt-4 space-y-4 leading-7 text-slate-700">{children}</div>
+        <div className={`space-y-4 leading-7 text-slate-700 ${heading ? "mt-4" : ""}`}>{children}</div>
         {highlight && (
-          <p className="mt-6 border-l-4 border-primary-600 bg-primary-50/60 py-3 pr-4 pl-5 font-semibold text-secondary">
-            {highlight}
-          </p>
+          <p className={plainHighlight ? "mt-4 leading-7 font-semibold text-secondary" : "callout mt-6 leading-7"}>{highlight}</p>
         )}
       </div>
       <OffsetPhoto image={image} />
@@ -150,18 +166,44 @@ export function Pillars({
   );
 }
 
-/** Numbered step cards. */
-export function Steps({ items }: { items: readonly { title: string; text: string }[] }) {
+/** Numbered photo steps (`images`: one per step, in order) joined by a dotted line: all in one row on desktop, a vertical timeline on smaller screens. */
+export function Steps({
+  items,
+  images,
+}: {
+  items: readonly { title: string; text: string }[];
+  images: readonly Photo[];
+}) {
   return (
-    <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ol className="lg:flex">
       {items.map((st, i) => (
-        <li key={st.title} className="relative rounded-2xl border border-primary-200 bg-white p-6 shadow-sm">
-          <span className="absolute top-5 right-5 text-4xl font-extrabold text-primary-100">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <span className="grid size-10 place-items-center rounded-full bg-primary-600 font-bold text-white">{i + 1}</span>
-          <h3 className="mt-4 text-lg font-bold text-secondary">{st.title}</h3>
-          <p className="mt-1 text-sm leading-6 text-slate-600">{st.text}</p>
+        <li
+          key={st.title}
+          className="relative flex gap-5 pb-10 last:pb-0 lg:min-w-0 lg:flex-1 lg:flex-col lg:items-center lg:gap-4 lg:px-2.5 lg:pb-0 lg:text-center"
+        >
+          {/* Dotted line from this photo to the next one */}
+          {i < items.length - 1 && (
+            <span
+              aria-hidden="true"
+              className="absolute top-[5.5rem] bottom-2 left-10 -translate-x-1/2 border-l-4 border-dotted border-primary-300 lg:top-12 lg:bottom-auto lg:left-[calc(50%+3.75rem)] lg:w-[calc(100%-7.5rem)] xl:top-14 xl:left-[calc(50%+4.25rem)] xl:w-[calc(100%-8.5rem)] lg:translate-x-0 lg:-translate-y-1/2 lg:border-t-4 lg:border-l-0"
+            />
+          )}
+          <div className="relative size-20 shrink-0 lg:size-24 xl:size-28">
+            <Image
+              src={images[i].src}
+              alt={images[i].alt}
+              fill
+              sizes="14rem"
+              className="rounded-full object-cover shadow-lg ring-4 shadow-primary-900/20 ring-primary-100"
+            />
+            <span className="absolute -top-1 -left-1 grid size-8 place-items-center rounded-full bg-primary-600 text-sm font-bold text-white ring-2 ring-white">
+              {i + 1}
+            </span>
+          </div>
+          <div className="min-w-0 pt-1 lg:pt-0">
+            <h3 className="font-bold text-secondary">{st.title}</h3>
+            <p className="mt-1 text-sm leading-6 text-slate-600">{st.text}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -227,22 +269,26 @@ export function BenefitsBand({
   image: Photo;
   badge?: string;
 }) {
+  // A long list with descriptions would run far past the photo in one column.
+  const split = items.length > 6 && items.some((b) => b.text);
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-primary-50 via-white to-orange-50/60 py-16 sm:py-20">
+    <section
+      className={`relative isolate overflow-hidden bg-gradient-to-br from-primary-50 via-white to-orange-50/60 ${pad}`}
+    >
       <div aria-hidden="true" className="grid-pattern -z-10 opacity-50" />
       <div className="container-page grid gap-12 lg:grid-cols-[1.25fr_0.75fr]">
         <div>
           <p className="text-sm font-bold tracking-[0.2em] text-primary-600 uppercase">{eyebrow}</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-secondary sm:text-4xl">{title}</h2>
-          <ul className="stagger mt-8">
+          <ul className={`stagger ${split ? "mt-5 grid sm:grid-cols-2 sm:gap-x-8" : "mt-8"}`}>
             {items.map((b, i) => (
-              <li key={b.title} style={idx(i)} className="relative border-b border-slate-300 py-4 pl-6 last:border-b-0">
+              <li key={b.title} style={idx(i)} className={`relative border-b border-slate-300 py-4 pl-6 last:border-b-0 ${split ? "sm:nth-last-2:border-b-0" : ""}`}>
                 <span
                   aria-hidden="true"
                   className="absolute top-6 left-0 size-2.5 rounded-full bg-primary-600 ring-4 ring-primary-100"
                 />
                 <h3 className="font-bold text-secondary">{b.title}</h3>
-                {b.text && <p className="mt-1 text-slate-700">{b.text}</p>}
+                {b.text && <p className={`mt-1 text-slate-700 ${split ? "text-sm leading-6" : ""}`}>{b.text}</p>}
               </li>
             ))}
           </ul>
@@ -250,7 +296,7 @@ export function BenefitsBand({
         <div className="relative hidden lg:block">
           <div className="sticky top-40">
             <div aria-hidden="true" className="absolute -inset-6 -z-10 rounded-full bg-primary-100/70 blur-2xl" />
-            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[2rem] shadow-2xl ring-8 shadow-primary-900/20 ring-white">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-t-[13rem] rounded-b-[2rem] shadow-2xl ring-8 shadow-primary-900/20 ring-white">
               <Image src={image.src} alt={image.alt} fill sizes="28rem" className="object-cover" />
             </div>
             <span className="absolute top-10 -left-8 grid size-16 place-items-center rounded-2xl bg-white text-primary-600 shadow-xl">
@@ -263,36 +309,38 @@ export function BenefitsBand({
   );
 }
 
-/** "Who can apply"-style icon cards on white. */
+/** "Who can apply"-style cards: a 3D illustration (public/…/3d) above each point. `art` is in the order of `items`. */
 export function AudienceCards({
   title,
   text,
   items,
-  iconPaths,
-  tint,
+  art,
 }: {
   title: ReactNode;
   text?: ReactNode;
   items: readonly string[];
-  iconPaths: string[];
-  tint?: boolean;
+  art: readonly string[];
 }) {
   return (
-    <section className={`py-16 sm:py-20 ${tint ? "bg-slate-50" : "bg-white"}`}>
+    <section className={`${pad} bg-white`}>
       <div className="container-page">
         <Title>{title}</Title>
         {text && <p className="mt-3 max-w-4xl leading-7 text-slate-700">{text}</p>}
-        <ul className="stagger mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="stagger mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((t, i) => (
             <li
               key={t}
               style={idx(i % 4)}
-              className="group rounded-2xl border border-primary-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary-900/10"
+              className="group flex items-center gap-3 rounded-2xl border border-primary-100 bg-gradient-to-b from-primary-50/60 to-white px-3 py-2 transition duration-300 hover:-translate-y-1 hover:border-primary-300 hover:shadow-xl hover:shadow-primary-900/10 sm:block sm:px-4 sm:pt-1 sm:pb-4"
             >
-              <span className="grid size-12 place-items-center rounded-xl bg-primary-50 text-primary-600 transition group-hover:bg-primary-600 group-hover:text-white">
-                <Icon path={iconPaths[i % iconPaths.length]} className="size-6" />
-              </span>
-              <p className="mt-4 leading-7 font-medium text-slate-700">{t}</p>
+              <Image
+                src={art[i]}
+                alt=""
+                width={220}
+                height={252}
+                className="h-auto w-16 shrink-0 transition duration-300 group-hover:scale-105 sm:mx-auto sm:w-24"
+              />
+              <p className="text-sm leading-5 font-medium text-slate-700 sm:text-center sm:text-balance">{t}</p>
             </li>
           ))}
         </ul>
@@ -301,48 +349,135 @@ export function AudienceCards({
   );
 }
 
-/** Red band: heading, text and chips beside the page's form (`#enquiry`). */
-export function ApplyBand({
+/** "Who can join"-style cards: a 3D icon (public/…/3d) in a circle over a soft red band, and a label. */
+export function IconAudience({
+  eyebrow,
   title,
   text,
-  chips = [],
-  extra,
-  form,
-  wide,
+  items,
 }: {
+  eyebrow: string;
   title: ReactNode;
   text?: ReactNode;
-  chips?: readonly string[];
-  extra?: ReactNode;
-  form: ReactNode;
-  /** Form area below the text at full width, instead of beside it. */
-  wide?: boolean;
+  items: readonly { label: string; icon: string }[];
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-primary-700 via-primary-600 to-primary-800 py-16 text-white sm:py-20">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-10 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:18px_18px]"
-      />
-      <div className={`container-page grid gap-10 ${wide ? "" : "lg:grid-cols-[0.9fr_1.1fr] lg:items-center"}`}>
-        <div>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-          {text && <p className="mt-4 text-lg text-primary-100">{text}</p>}
-          {chips.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {chips.map((w) => (
-                <li key={w} className="rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold ring-1 ring-white/25">
-                  {w}
-                </li>
-              ))}
-            </ul>
-          )}
-          {extra}
-        </div>
-        <div id="enquiry" className="scroll-mt-32 text-slate-900">
-          {form}
-        </div>
+    <section className={`${pad} relative isolate overflow-hidden bg-gradient-to-b from-white to-primary-50`}>
+      <div aria-hidden="true" className="grid-pattern -z-10 opacity-40" />
+      <div className="container-page">
+        <p className="eyebrow">{eyebrow}</p>
+        <Title className="mt-2">{title}</Title>
+        {text && <p className="mt-3 max-w-4xl leading-7 text-slate-700">{text}</p>}
+        <ul className="stagger mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {items.map((t, i) => (
+            <li
+              key={t.label}
+              style={idx(i % 4)}
+              className="group overflow-hidden rounded-3xl bg-white text-center shadow-sm ring-1 ring-primary-100 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary-900/10 hover:ring-primary-300"
+            >
+              <div aria-hidden="true" className="h-16 bg-gradient-to-br from-primary-100 to-primary-200 sm:h-20" />
+              <div className="relative px-3 pb-4 sm:px-5 sm:pb-5">
+                <span className="mx-auto -mt-12 grid size-24 place-items-center rounded-full bg-white shadow-lg ring-4 shadow-primary-900/15 ring-white sm:-mt-16 sm:size-32">
+                  <Image
+                    src={t.icon}
+                    alt=""
+                    width={220}
+                    height={252}
+                    className="h-auto w-[4.5rem] -translate-y-1.5 transition duration-300 group-hover:scale-110 sm:w-24"
+                  />
+                </span>
+                <h3 className="mx-auto mt-2 max-w-48 text-sm leading-tight font-bold text-balance text-secondary sm:text-base sm:leading-tight">
+                  {t.label}
+                </h3>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
+  );
+}
+
+/** Section around a page's form(s): centred heading on a soft wash, then FormCards. */
+export function FormSection({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children: ReactNode }) {
+  return (
+    <section
+      id="enquiry"
+      className="section relative isolate scroll-mt-16 overflow-hidden bg-gradient-to-b from-white to-primary-50"
+    >
+      <div aria-hidden="true" className="grid-pattern -z-10 opacity-40" />
+      <div className="container-page">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 className="heading mt-2">{title}</h2>
+        </div>
+        <div className="mt-8 space-y-8">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+/** Photo with text and ticked points beside a form. Pass `<EnquiryForm bare />` as children; `reverse` puts the photo on the right. */
+export function FormCard({
+  id,
+  audience,
+  label,
+  text,
+  points,
+  image,
+  focus = "",
+  extra,
+  reverse,
+  children,
+}: {
+  id?: string;
+  audience: string;
+  label: string;
+  text: ReactNode;
+  points: readonly string[];
+  image: Photo;
+  /** Tailwind object-position class, to keep faces in view above the text. */
+  focus?: string;
+  /** Below the points, e.g. links. */
+  extra?: ReactNode;
+  reverse?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <article
+      id={id}
+      className={`grid scroll-mt-24 overflow-hidden rounded-3xl bg-white shadow-xl ring-1 shadow-primary-900/10 ring-primary-100 ${
+        reverse ? "lg:grid-cols-[1.2fr_0.8fr]" : "lg:grid-cols-[0.8fr_1.2fr]"
+      }`}
+    >
+      <div
+        className={`relative isolate flex min-h-[29rem] flex-col justify-end p-6 pt-52 text-white sm:p-8 sm:pt-52 lg:pt-32 ${reverse ? "lg:order-2" : ""}`}
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes="(min-width: 1024px) 32rem, 100vw"
+          className={`-z-20 object-cover ${focus}`}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-primary-950 from-15% via-primary-900/80 via-50% to-transparent to-75% max-lg:via-65% max-lg:to-90%"
+        />
+        <p className="w-fit rounded-full bg-white px-3 py-1 text-sm font-semibold text-primary-700">{audience}</p>
+        <h3 className="mt-3 text-3xl font-bold tracking-tight">{label}</h3>
+        <p className="mt-2 leading-7 text-white/90">{text}</p>
+        <ul className="mt-5 space-y-2.5 border-t border-white/20 pt-5">
+          {points.map((p) => (
+            <li key={p} className="flex gap-3 text-sm font-medium">
+              <Icon path={icons.check} className="size-5 shrink-0 text-primary-200" />
+              {p}
+            </li>
+          ))}
+        </ul>
+        {extra}
+      </div>
+      <div className="p-6 sm:p-8 lg:p-10">{children}</div>
+    </article>
   );
 }

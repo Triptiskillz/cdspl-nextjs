@@ -23,7 +23,7 @@ export function MswArticle({ doc }: { doc: typeof mswDoc }) {
             {t}
           </p>
         ))}
-        <p className="border-l-4 border-primary-600 pl-5 text-xl font-bold text-secondary">{doc.callout}</p>
+        <p className="callout text-xl">{doc.callout}</p>
       </section>
 
       <section>

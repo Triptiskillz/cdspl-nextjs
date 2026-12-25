@@ -89,6 +89,10 @@ body {
   .section {
     @apply py-16 sm:py-20;
   }
+  /* Key line under a block of text (mission, objective, course callout): soft red box with a red shadow. */
+  .callout {
+    @apply rounded-2xl bg-primary-100/70 px-5 py-4 font-semibold text-secondary shadow-lg shadow-primary-600/15;
+  }
   /* First block under a PageHero: keeps the same gap below the banner on every page. */
   .after-hero {
     @apply pt-10 sm:pt-14;
@@ -534,29 +538,6 @@ details[open]::details-content {
   -webkit-text-stroke: 1.5px var(--color-primary-300);
 }
 
-.marquee-reverse {
-  animation-direction: reverse;
-}
-
-/* Vertical marquee columns (recruiters panel) */
-.marquee-y {
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-}
-.marquee-y-track {
-  animation: marquee-y 24s linear infinite;
-}
-.marquee-y-track.marquee-reverse {
-  animation-direction: reverse;
-}
-.marquee-y:hover .marquee-y-track {
-  animation-play-state: paused;
-}
-@keyframes marquee-y {
-  to {
-    transform: translateY(-50%);
-  }
-}
-
 /* Scroll-reveal for cards and section headings, where supported */
 @supports (animation-timeline: view()) {
   .card,
@@ -573,11 +554,12 @@ details[open]::details-content {
     animation-range: 0 120px;
   }
 
-  /* Staggered reveal: children rise in one after another. Set style={{ "--i": index }} on each child. */
+  /* Staggered reveal: children rise in one after another. Set style={{ "--i": index }} on each child.
+     The delay is capped so every child has finished by the time it is fully on screen (entry 100%). */
   .stagger > * {
     animation: rise linear both;
     animation-timeline: view();
-    animation-range: entry calc(var(--i, 0) * 12%) entry calc(70% + var(--i, 0) * 12%);
+    animation-range: entry calc(min(var(--i, 0), 3) * 10%) entry calc(70% + min(var(--i, 0), 3) * 10%);
   }
   /* Image wipes open from the bottom as it scrolls into view */
   .reveal-clip {
@@ -615,7 +597,6 @@ details[open]::details-content {
   from {
     opacity: 0;
     transform: translateY(48px) scale(0.96);
-    filter: blur(4px);
   }
 }
 @keyframes clip-reveal {

@@ -3,10 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { CountUp } from "@/components/CountUp";
 import { CtaBand } from "@/components/CtaBand";
+import { IndustriesServed, OurClients } from "@/components/IndustriesAndClients";
 import { Icon, icons } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { images, pageImages } from "@/lib/images";
-import { industries, siteConfig, siteStats, universityPartners } from "@/lib/site";
+import { siteConfig, siteStats, universityPartners } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -108,7 +109,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* University partners & industries */}
+      {/* University partners */}
       <section className="section bg-slate-50">
         <div className="container-page">
           <div className="mx-auto max-w-2xl text-center">
@@ -130,22 +131,11 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-
-          <div className="mt-20 text-center">
-            <p className="eyebrow">Industries we serve</p>
-            <ul className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-3">
-              {industries.map((ind) => (
-                <li
-                  key={ind}
-                  className="reveal rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:text-primary-700"
-                >
-                  {ind}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
+
+      <IndustriesServed />
+      <OurClients />
 
       {/* Values */}
       <section className="section">

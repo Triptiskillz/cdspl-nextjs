@@ -437,10 +437,6 @@ function DocArticle({
               style={{ "--i": i % 2 } as React.CSSProperties}
               className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-xl hover:shadow-primary-900/10"
             >
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-4 left-0 w-1 origin-center scale-y-0 rounded-r-full bg-gradient-to-b from-primary-600 to-orange-400 transition-transform duration-300 group-hover:scale-y-100"
-              />
               <span className="font-logo text-3xl leading-none font-extrabold text-primary-100 transition group-hover:text-primary-300">
                 {String(i + 1).padStart(2, "0")}
               </span>

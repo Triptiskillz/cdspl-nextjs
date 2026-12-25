@@ -62,12 +62,6 @@ export const universityPartners = [
   { name: "Mangalayatan University", logo: uni("mangalayatan-university") },
 ] as const;
 
-// Recruiters shown on cbsplindia.com (client logos).
-export const recruiters = [
-  "Airtel", "Amazon", "Flipkart", "Swiggy", "Zomato", "TCS", "Tech Mahindra", "upGrad", "Zepto", "Lenskart",
-  "Aditya Birla Capital", "ICICI", "Kotak Life", "Tata Capital", "RBL Bank", "DBS", "Canara HSBC", "AU Bank",
-] as const;
-
 // Clients shown on cbsplindia.com ("Our Clients" and "Our BFSI Clients", Dec 2026).
 // Logos (150×100 PNG) copied from cbsplindia.com into /public/clients; names read from the logo file names.
 // cbsplindia.com's corporate DBS logo is missing, so both lists use the BFSI one.
@@ -128,6 +122,43 @@ export const bfsiClients: Client[] = [
 export const industries = [
   "Pharma & Healthcare", "Electronics", "Electricals", "IT & Telecom", "Infrastructure", "FMCG", "Retail",
   "FMCD", "Office Automation", "E-commerce", "Logistics", "BFSI", "Media & Entertainment", "Automotive",
+] as const;
+
+const industrySlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+/** Isometric illustration in brand red, drawn for this site. */
+export const industryArt = (name: (typeof industries)[number]) => `/industries/3d/${industrySlug(name)}.svg`;
+
+/** Typical roles in each industry, shown on the Talent Hiring cards. */
+export const industryRoles: Record<(typeof industries)[number], string> = {
+  "Pharma & Healthcare": "Medical reps, lab, nursing aides",
+  Electronics: "Assembly, testing, repair",
+  Electricals: "Electricians, technicians",
+  "IT & Telecom": "Support, field, network",
+  Infrastructure: "Site engineers, supervisors",
+  FMCG: "Sales, merchandising",
+  Retail: "Store staff, cashiers",
+  FMCD: "Promoters, installation, service",
+  "Office Automation": "Service engineers, sales",
+  "E-commerce": "Packing, delivery, support",
+  Logistics: "Warehouse, drivers, dispatch",
+  BFSI: "Field sales, collections",
+  "Media & Entertainment": "Production, promotions",
+  Automotive: "Assembly, quality, service",
+};
+
+/** Client totals given by the client (Dec 2026); more than the logos we have. */
+export const clientStats = [
+  { value: "22+", label: "Corporate Clients" },
+  { value: "100+", label: "BFSI Clients" },
+] as const;
+
+/** "Our results in numbers" on Talent Hiring, in the client's order (Dec 2026). */
+export const talentResults = [
+  { value: "100+", label: "Clients" },
+  { value: "400+", label: "Gig Partners" },
+  { value: "500+", label: "Colleges Tie-ups" },
+  { value: "20+", label: "States Covered" },
+  { value: "10K+", label: "Placed Candidates" },
 ] as const;
 
 export function fullAddress() {

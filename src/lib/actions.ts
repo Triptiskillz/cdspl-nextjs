@@ -34,14 +34,16 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
 
   // The contact page's WILP / other enquiry forms have no message box but need a phone number and topic.
   const short = enquiry.type === "wilp" || enquiry.type === "other";
-  // Job applications need phone, city, role and experience; the message is optional.
+  // Job applications need phone, city, role and experience; campus registrations phone, city and college. The message is optional.
   const missing = partner
     ? !enquiry.phone || !enquiry.city || !enquiry.programme
-    : job || campus
-      ? !enquiry.phone || !enquiry.city || !enquiry.programme || !enquiry.experience || (campus && !enquiry.company)
-      : short
-        ? !enquiry.phone || !enquiry.programme
-        : !enquiry.message || (enquiry.type === "employer" && !enquiry.company);
+    : campus
+      ? !enquiry.phone || !enquiry.city || !enquiry.company
+      : job
+        ? !enquiry.phone || !enquiry.city || !enquiry.programme || !enquiry.experience
+        : short
+          ? !enquiry.phone || !enquiry.programme
+          : !enquiry.message || (enquiry.type === "employer" && !enquiry.company);
   if (!enquiry.name || !enquiry.email || missing) {
     return { ok: false, message: "Please fill in all required fields." };
   }
@@ -52,9 +54,9 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     return { ok: false, message: "Please enter a valid phone number." };
   }
 
-  // Optional CV on job applications and campus registrations.
+  // Optional CV on job applications.
   let resume: { filename: string; content: Buffer; contentType: string } | undefined;
-  const file = job || campus ? formData.get("resume") : null;
+  const file = job ? formData.get("resume") : null;
   if (file instanceof File && file.size > 0) {
     const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
     if (!resumeTypes[ext]) return { ok: false, message: "Please upload your CV as a PDF or Word file." };

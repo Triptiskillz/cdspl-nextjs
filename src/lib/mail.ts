@@ -116,14 +116,12 @@ export async function sendEnquiryEmails(e: Enquiry) {
     [
       e.type === "jobseeker"
         ? "Applying for"
-        : e.type === "campus"
-          ? "Candidate type"
-          : e.type === "partner"
-            ? "Partner type"
-            : "Enquiring about",
+        : e.type === "partner"
+          ? "Partner type"
+          : "Enquiring about",
       e.programme,
     ],
-    [e.type === "campus" ? "Year of passing" : "Experience", e.experience ?? ""],
+    ["Experience", e.experience ?? ""],
     ["City", e.city ?? ""],
     ["CV", e.resume ? `${e.resume.filename} (attached)` : ""],
   ];

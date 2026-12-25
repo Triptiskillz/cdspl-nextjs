@@ -33,6 +33,8 @@ export const talentServices: TalentService[] = [
   },
   {
     title: "BFSI Recruitment",
+    // Not in the document: written to match the other services' taglines.
+    tagline: "Specialized Hiring for Banking, Financial Services & Insurance",
     paragraphs: [
       "The BFSI industry requires professionals with strong financial knowledge, customer-handling capabilities, compliance awareness, and industry-specific expertise.",
       "At MySkillsVersity, we offer specialized recruitment solutions for the Banking, Financial Services, and Insurance sectors. We help financial institutions identify and hire suitable candidates across various operational, sales, customer service, and managerial functions.",
