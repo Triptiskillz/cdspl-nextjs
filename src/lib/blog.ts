@@ -30,7 +30,7 @@ const posts: Post[] = [
     title: "What is a Work Integrated Learning Programme (WILP)?",
     excerpt: "How WILP lets you earn a recognised qualification without leaving your job.",
     date: "2026-11-20",
-    author: "MySkillsVersity Team",
+    author: "MySkillsversity Team",
     body: [
       "A Work Integrated Learning Programme (WILP) is designed for working professionals who want to earn a recognised qualification while continuing their jobs.",
       "Instead of separating study from work, WILP connects the two: what you learn in class is applied at your workplace, and your work experience becomes part of your learning.",
@@ -49,7 +49,7 @@ const posts: Post[] = [
     title: "B-Tech for working professionals: is it right for you?",
     excerpt: "Who should consider a work-integrated B-Tech, and what to expect.",
     date: "2026-11-05",
-    author: "MySkillsVersity Team",
+    author: "MySkillsversity Team",
     body: [
       "Diploma holders working in engineering roles often hit a ceiling without a degree. A work-integrated B-Tech helps you move into higher roles without a career break.",
       "Classes are scheduled around your working hours, and projects are built around real problems from your workplace — so your degree adds value to your current job from day one.",
@@ -68,7 +68,7 @@ const posts: Post[] = [
     title: "Choosing between a BBA and an MBA",
     excerpt: "A quick guide to picking the right management programme for your career stage.",
     date: "2026-10-18",
-    author: "MySkillsVersity Team",
+    author: "MySkillsversity Team",
     body: [
       "A BBA is an undergraduate degree that builds business fundamentals; an MBA is a postgraduate programme for those ready for management and leadership roles.",
       "If you have completed Class 12 and are early in your career, a BBA is the natural first step. It covers marketing, finance, accounting, HR and operations.",

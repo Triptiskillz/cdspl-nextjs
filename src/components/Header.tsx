@@ -77,7 +77,7 @@ export function Header() {
     <HeaderShell>
       <div className="container-page relative flex h-14 items-center justify-between lg:h-16">
         <Link href="/" aria-label={`${siteConfig.name} home`} className="transition hover:opacity-80">
-          <Logo className="text-xl lg:text-2xl" />
+          <Logo className="h-6 lg:h-7" />
         </Link>
 
         <nav aria-label="Main" className="hidden h-full lg:block">

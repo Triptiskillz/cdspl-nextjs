@@ -1,8 +1,8 @@
 // Channel Partner page copy, from "Channel Partner with MySkillsversity.docx" (Dec 2026).
 
 export const partnerHero = {
-  title: "Why Become a Channel Partner with MySkillsVersity?",
-  text: "Join the MySkillsVersity Channel Partner Network and earn by promoting our WILP (Work Integrated Learning Program). Grow your income while helping students explore higher education and career development opportunities.",
+  title: "Why Become a Channel Partner with MySkillsversity?",
+  text: "Join the MySkillsversity Channel Partner Network and earn by promoting our WILP (Work Integrated Learning Program). Grow your income while helping students explore higher education and career development opportunities.",
 };
 
 export const partnerBenefitsTitle = "Key Benefits";
@@ -24,7 +24,7 @@ export const partnerBenefits = [
 
 export const partnerStepsTitle = "How to Work?";
 export const partnerSteps = [
-  { title: "Register", text: "Join MySkillsVersity as a Channel Partner." },
+  { title: "Register", text: "Join MySkillsversity as a Channel Partner." },
   { title: "Get Trained", text: "Understand our WILP programs, eligibility, and admission process." },
   { title: "Connect with Students", text: "Share program details and generate student leads." },
   { title: "Counselling & Admission", text: "Our team supports students with counselling and admission formalities." },
@@ -48,6 +48,6 @@ export const partnerTypes = [
 
 export const partnerCta = {
   title: "Become a Channel Partner Today!",
-  text: "Start your journey with MySkillsVersity. No investment, professional support, and an opportunity to earn on every successful admission.",
+  text: "Start your journey with MySkillsversity. No investment, professional support, and an opportunity to earn on every successful admission.",
   closing: "Connect with us and grow together!",
 };

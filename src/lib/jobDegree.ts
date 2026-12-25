@@ -11,7 +11,7 @@ export const jobDegree = {
   steps: (degree: string): Step[] => [
     {
       title: "Registration & Career Counselling",
-      text: `Register with MySkillsVersity and get guidance on the ${degree}, eligibility, university options, job opportunities and programme structure.`,
+      text: `Register with MySkillsversity and get guidance on the ${degree}, eligibility, university options, job opportunities and programme structure.`,
     },
     {
       title: "University Admission",
@@ -37,7 +37,7 @@ export const jobDegree = {
   fees: {
     title: "Affordable higher education through salary-based fee deduction",
     intro: (degree: string) =>
-      `At MySkillsVersity, we aim to make higher education more accessible for aspiring professionals. Our Job + Degree Program offers a structured salary-based fee repayment model, so you can manage your ${degree} education expenses while earning a monthly salary.`,
+      `At MySkillsversity, we aim to make higher education more accessible for aspiring professionals. Our Job + Degree Program offers a structured salary-based fee repayment model, so you can manage your ${degree} education expenses while earning a monthly salary.`,
     benefits: (degree: string) => [
       "No requirement to arrange the entire course fee upfront, subject to program terms.",
       "Convenient monthly salary-based fee deductions.",
@@ -50,7 +50,7 @@ export const jobDegree = {
   partners: {
     title: "Our university partnerships",
     text: (degree: string) => [
-      "MySkillsVersity collaborates with partner universities to facilitate higher education opportunities for aspiring professionals.",
+      "MySkillsversity collaborates with partner universities to facilitate higher education opportunities for aspiring professionals.",
       `Through these partnerships, candidates can explore ${degree} programmes that support their academic and career goals.`,
       `The ${degree} degree is awarded by the respective partner university, subject to its admission, academic, examination and completion requirements.`,
     ],
@@ -72,11 +72,11 @@ export const categoryDocs: Record<string, CategoryDoc> = {
     degree: "MBA",
     heroTitle: ["MBA —", "Earn While You Learn"],
     heroIntro:
-      "Pursue your MBA with MySkillsVersity's Job + Degree Program: work in a professional environment, earn a monthly salary and study with our associated partner universities.",
+      "Pursue your MBA with MySkillsversity's Job + Degree Program: work in a professional environment, earn a monthly salary and study with our associated partner universities.",
     about: [
       "Our MBA programmes are designed for ambitious candidates who want to pursue higher education while gaining practical industry experience. Through the Work Integrated Learning Program (WILP), candidates work in a professional environment, earn a monthly salary and pursue their MBA simultaneously.",
       "The programme is offered through our associated partner universities, enabling candidates to combine academic learning with real-world business exposure.",
-      "At MySkillsVersity, we believe that professional experience and higher education together create better career opportunities.",
+      "At MySkillsversity, we believe that professional experience and higher education together create better career opportunities.",
     ],
   },
 };
@@ -100,7 +100,7 @@ export const courseDocs: Record<string, CourseDoc> = {
   "mba/mba-in-marketing": {
     degree: "MBA",
     heroTitle: ["MBA in Marketing —", "Earn While You Learn"],
-    heroIntro: "Build your career in the dynamic world of marketing with MySkillsVersity's Job + Degree Program.",
+    heroIntro: "Build your career in the dynamic world of marketing with MySkillsversity's Job + Degree Program.",
     intro: [
       "Our MBA in Marketing program is designed for ambitious candidates who want to pursue higher education while gaining practical industry experience. Through the Work Integrated Learning Program (WILP), candidates get the opportunity to work in a professional environment, earn a monthly salary, and pursue their MBA simultaneously.",
       "The program is offered through our associated partner universities, enabling candidates to combine academic learning with real-world business exposure.",
@@ -189,16 +189,16 @@ export const courseDocs: Record<string, CourseDoc> = {
       note: "Final eligibility will be determined by the respective partner university.",
     },
     closing: {
-      title: "Build your future with MySkillsVersity",
+      title: "Build your future with MySkillsversity",
       question: "Why wait to complete your education before starting your professional journey?",
-      text: "With MySkillsVersity's Job + Degree Program, you can work towards your MBA in Marketing while gaining valuable industry experience and earning a monthly salary. Develop your marketing skills, understand the business world, gain professional exposure, and take the next step towards a successful career.",
+      text: "With MySkillsversity's Job + Degree Program, you can work towards your MBA in Marketing while gaining valuable industry experience and earning a monthly salary. Develop your marketing skills, understand the business world, gain professional exposure, and take the next step towards a successful career.",
     },
   },
   // Copied from MBA in Marketing (mba-hr.docx). HR learning areas and roles are a draft: verify with the academic team.
   "mba/mba-in-human-resource": {
     degree: "MBA",
     heroTitle: ["MBA in Human Resource —", "Earn While You Learn"],
-    heroIntro: "Build your career in the people-focused world of human resources with MySkillsVersity's Job + Degree Program.",
+    heroIntro: "Build your career in the people-focused world of human resources with MySkillsversity's Job + Degree Program.",
     intro: [
       "Our MBA in Human Resource program is designed for ambitious candidates who want to pursue higher education while gaining practical industry experience. Through the Work Integrated Learning Program (WILP), candidates get the opportunity to work in a professional environment, earn a monthly salary, and pursue their MBA simultaneously.",
       "The program is offered through our associated partner universities, enabling candidates to combine academic learning with real-world business exposure.",
@@ -287,9 +287,9 @@ export const courseDocs: Record<string, CourseDoc> = {
       note: "Final eligibility will be determined by the respective partner university.",
     },
     closing: {
-      title: "Build your future with MySkillsVersity",
+      title: "Build your future with MySkillsversity",
       question: "Why wait to complete your education before starting your professional journey?",
-      text: "With MySkillsVersity's Job + Degree Program, you can work towards your MBA in Human Resource while gaining valuable industry experience and earning a monthly salary. Develop your HR skills, understand the business world, gain professional exposure, and take the next step towards a successful career.",
+      text: "With MySkillsversity's Job + Degree Program, you can work towards your MBA in Human Resource while gaining valuable industry experience and earning a monthly salary. Develop your HR skills, understand the business world, gain professional exposure, and take the next step towards a successful career.",
     },
   },
 };

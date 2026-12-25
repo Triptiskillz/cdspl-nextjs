@@ -108,7 +108,7 @@ export function MswArticle({ doc }: { doc: typeof mswDoc }) {
 
       <section>
         <h2 className={h2}>
-          Why choose <span className="text-gradient">MySkillsVersity?</span>
+          Why choose <span className="text-gradient">MySkillsversity?</span>
         </h2>
         <div className="mt-4 space-y-4 leading-7 text-slate-600">
           {doc.why.text.map((t) => (

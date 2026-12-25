@@ -69,7 +69,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               className="absolute inset-y-0 right-0 flex w-[min(24rem,90vw)] flex-col bg-white shadow-2xl [animation:slide-in_.35s_cubic-bezier(.22,1,.36,1)]"
             >
               <div className="flex h-16 items-center justify-between border-b border-slate-100 px-5">
-                <Logo className="text-xl" />
+                <Logo className="h-6" />
                 <button
                   type="button"
                   onClick={close}

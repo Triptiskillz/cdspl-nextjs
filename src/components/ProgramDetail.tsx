@@ -428,7 +428,7 @@ function DocArticle({
       <section>
         <H2>
           Why choose {title} through{" "}
-          <span className="text-gradient">MySkillsVersity?</span>
+          <span className="text-gradient">MySkillsversity?</span>
         </H2>
         <ol className="stagger mt-6 grid gap-4 sm:grid-cols-2">
           {doc.why.map((w, i) => (

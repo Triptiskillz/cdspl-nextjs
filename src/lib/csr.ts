@@ -7,7 +7,7 @@ export const csrHero = {
 };
 
 export const csrAbout = [
-  "At MySkillsVersity, we believe that education, skill development, and employment opportunities are the key drivers of social and economic transformation.",
+  "At MySkillsversity, we believe that education, skill development, and employment opportunities are the key drivers of social and economic transformation.",
   "Through our CSR initiatives, we are committed to creating meaningful opportunities for underprivileged communities, students, youth, and individuals who aspire to build a better future.",
   "Our CSR initiatives are implemented in collaboration with VHEDC (Vidya Higher Education and Development Council), a Non-Governmental Organization (NGO), focusing on inclusive growth and sustainable community development.",
 ];

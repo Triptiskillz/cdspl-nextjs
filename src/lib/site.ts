@@ -2,11 +2,11 @@
 // Everything (metadata, JSON-LD, sitemap, footer, OG image) reads from here.
 
 export const siteConfig = {
-  name: "MySkillsVersity",
-  shortName: "MySkillsVersity",
+  name: "MySkillsversity",
+  shortName: "MySkillsversity",
   tagline: "Build Your Skills. Build Your Future.",
   motto: "Learn · Upskill · Grow",
-  description:"Myskillsversity is committed to bridging the gap between education, skills and employment. We empower individuals through Work Integrated Learning Programmes (WILP), industry-oriented training, higher education and career opportunities. Our mission is to make quality education accessible while enabling candidates to learn, earn and grow professionally. We also collaborate with employers and educational institutions to create meaningful career pathways and build a skilled workforce for the future.",
+  description:"MySkillsversity is committed to bridging the gap between education, skills and employment. We empower individuals through Work Integrated Learning Programmes (WILP), industry-oriented training, higher education and career opportunities. Our mission is to make quality education accessible while enabling candidates to learn, earn and grow professionally. We also collaborate with employers and educational institutions to create meaningful career pathways and build a skilled workforce for the future.",
   // NEXT_PUBLIC_SITE_URL wins; on Vercel fall back to the project's production domain.
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ??

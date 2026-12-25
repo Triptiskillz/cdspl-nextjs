@@ -33,7 +33,7 @@ export const diplomaDocs: Record<string, DiplomaDoc> = {
     heroTitle: ["Diploma in Electrical Engineering —", "Earn While You Learn"],
     heroIntro: "Start your electrical engineering career with a job and a diploma together!",
     intro: [
-      "MySkillsVersity brings you an opportunity to pursue a 3-year Diploma in Electrical Engineering through an industry-integrated Work Integrated Learning Program (WILP).",
+      "MySkillsversity brings you an opportunity to pursue a 3-year Diploma in Electrical Engineering through an industry-integrated Work Integrated Learning Program (WILP).",
       "Our Job + Diploma Program is specially designed for candidates who want to continue their technical education while gaining practical industrial experience and earning a monthly stipend/salary from Day 1 of joining.",
       "Through our collaborations with UGC-Recognized University Partners and Industry Partners, candidates get an opportunity to combine academic learning with real-world workplace experience.",
       "Under this integrated learning model, candidates can work in an industry, receive a monthly stipend/salary, and pursue their Diploma in Electrical Engineering simultaneously. Candidates can also manage their course fees through their monthly earnings, making technical education more financially manageable.",
@@ -64,7 +64,7 @@ export const diplomaDocs: Record<string, DiplomaDoc> = {
     steps: [
       {
         title: "Registration & Career Counselling",
-        text: "Interested candidates register with MySkillsVersity. Our team provides complete information about the program, eligibility criteria, academic partners, industry opportunities, and admission process.",
+        text: "Interested candidates register with MySkillsversity. Our team provides complete information about the program, eligibility criteria, academic partners, industry opportunities, and admission process.",
       },
       {
         title: "Selection & Documentation",
@@ -186,7 +186,7 @@ export const diplomaDocs: Record<string, DiplomaDoc> = {
       {
         title: "Academic Partners – University Partners",
         text: [
-          "MySkillsVersity collaborates with UGC-Recognized University Partners to facilitate academic learning opportunities for eligible candidates.",
+          "MySkillsversity collaborates with UGC-Recognized University Partners to facilitate academic learning opportunities for eligible candidates.",
           "Our academic partnership model focuses on providing candidates with access to structured diploma education alongside their professional journey.",
         ],
         listTitle: "Responsibilities may include",
@@ -216,8 +216,8 @@ export const diplomaDocs: Record<string, DiplomaDoc> = {
         ],
       },
       {
-        title: "MySkillsVersity – Program Facilitation & Career Support",
-        text: ["MySkillsVersity acts as a bridge between candidates, academic partners, and industry partners."],
+        title: "MySkillsversity – Program Facilitation & Career Support",
+        text: ["MySkillsversity acts as a bridge between candidates, academic partners, and industry partners."],
         listTitle: "Our role includes",
         points: [
           "Candidate Registration & Counselling",
@@ -288,7 +288,7 @@ export const diplomaDocs: Record<string, DiplomaDoc> = {
     closing: {
       title: "Your Education. Your Job. Your Career.",
       question: "Ready to start your electrical engineering career?",
-      text: "Start your electrical engineering career with MySkillsVersity. Talk to our counsellors about eligibility, industry opportunities and admission.",
+      text: "Start your electrical engineering career with MySkillsversity. Talk to our counsellors about eligibility, industry opportunities and admission.",
     },
   },
   // Copied from Electrical (mechanical.docx). Training areas, roles and sectors are a draft: verify with the academic team.
@@ -298,7 +298,7 @@ export const diplomaDocs: Record<string, DiplomaDoc> = {
     heroTitle: ["Diploma in Mechanical Engineering —", "Earn While You Learn"],
     heroIntro: "Start your mechanical engineering career with a job and a diploma together!",
     intro: [
-      "MySkillsVersity brings you an opportunity to pursue a 3-year Diploma in Mechanical Engineering through an industry-integrated Work Integrated Learning Program (WILP).",
+      "MySkillsversity brings you an opportunity to pursue a 3-year Diploma in Mechanical Engineering through an industry-integrated Work Integrated Learning Program (WILP).",
       "Our Job + Diploma Program is specially designed for candidates who want to continue their technical education while gaining practical industrial experience and earning a monthly stipend/salary from Day 1 of joining.",
       "Through our collaborations with UGC-Recognized University Partners and Industry Partners, candidates get an opportunity to combine academic learning with real-world workplace experience.",
       "Under this integrated learning model, candidates can work in an industry, receive a monthly stipend/salary, and pursue their Diploma in Mechanical Engineering simultaneously. Candidates can also manage their course fees through their monthly earnings, making technical education more financially manageable.",
@@ -329,7 +329,7 @@ export const diplomaDocs: Record<string, DiplomaDoc> = {
     steps: [
       {
         title: "Registration & Career Counselling",
-        text: "Interested candidates register with MySkillsVersity. Our team provides complete information about the program, eligibility criteria, academic partners, industry opportunities, and admission process.",
+        text: "Interested candidates register with MySkillsversity. Our team provides complete information about the program, eligibility criteria, academic partners, industry opportunities, and admission process.",
       },
       {
         title: "Selection & Documentation",
@@ -451,7 +451,7 @@ export const diplomaDocs: Record<string, DiplomaDoc> = {
       {
         title: "Academic Partners – University Partners",
         text: [
-          "MySkillsVersity collaborates with UGC-Recognized University Partners to facilitate academic learning opportunities for eligible candidates.",
+          "MySkillsversity collaborates with UGC-Recognized University Partners to facilitate academic learning opportunities for eligible candidates.",
           "Our academic partnership model focuses on providing candidates with access to structured diploma education alongside their professional journey.",
         ],
         listTitle: "Responsibilities may include",
@@ -481,8 +481,8 @@ export const diplomaDocs: Record<string, DiplomaDoc> = {
         ],
       },
       {
-        title: "MySkillsVersity – Program Facilitation & Career Support",
-        text: ["MySkillsVersity acts as a bridge between candidates, academic partners, and industry partners."],
+        title: "MySkillsversity – Program Facilitation & Career Support",
+        text: ["MySkillsversity acts as a bridge between candidates, academic partners, and industry partners."],
         listTitle: "Our role includes",
         points: [
           "Candidate Registration & Counselling",
@@ -553,7 +553,7 @@ export const diplomaDocs: Record<string, DiplomaDoc> = {
     closing: {
       title: "Your Education. Your Job. Your Career.",
       question: "Ready to start your mechanical engineering career?",
-      text: "Start your mechanical engineering career with MySkillsVersity. Talk to our counsellors about eligibility, industry opportunities and admission.",
+      text: "Start your mechanical engineering career with MySkillsversity. Talk to our counsellors about eligibility, industry opportunities and admission.",
     },
   },
 };

@@ -87,7 +87,7 @@ export function CampusPage() {
       </Panel>
 
       <BenefitsBand
-        eyebrow="Why Choose MySkillsVersity?"
+        eyebrow="Why Choose MySkillsversity?"
         title={campusTagline}
         items={campusWhy.map((title) => ({ title }))}
         image={img.benefits}

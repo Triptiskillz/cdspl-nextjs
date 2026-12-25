@@ -88,7 +88,7 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-[0.07em] left-1/2 -z-10 -translate-x-1/2 bg-gradient-to-b from-primary-600/[0.16] to-primary-600/[0.07] bg-clip-text font-logo pb-[0.08em] text-[12.5vw] leading-none font-extrabold tracking-tighter whitespace-nowrap text-transparent select-none"
       >
-        MySkillsVersity
+        MySkillsversity
       </p>
 
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-700 via-primary-500 to-orange-400" />
@@ -117,7 +117,7 @@ export function Footer() {
         <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-block transition hover:opacity-80">
-              <Logo className="text-3xl" />
+              <Logo className="h-8" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-7 text-slate-600">{siteConfig.description}</p>
             <SocialLinks show={["linkedin", "instagram"]} className="mt-6" />
