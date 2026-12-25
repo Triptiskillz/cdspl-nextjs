@@ -12,7 +12,6 @@ import {
 } from "@/lib/campus";
 import { EnquiryForm } from "./EnquiryForm";
 import { Icon, icons } from "./Icon";
-import { PageTabs } from "./PageTabs";
 import { ApplyBand, AudienceCards, BenefitsBand, Panel, PhotoBanner, Pillars, SplitText, Steps, Title } from "./ProgramLayout";
 import { StickyCta } from "./StickyCta";
 import { industryIcons } from "./TalentSections";
@@ -37,72 +36,40 @@ export function CampusPage() {
         cta={cta}
       />
 
-      <PageTabs
-        label="Campus Connect"
-        action={cta}
-        tabs={[
-          {
-            id: "overview",
-            label: "Overview",
-            panel: (
-              <Panel>
-                <Title>{campusTagline}</Title>
-                <div className="mt-8">
-                  <SplitText highlight={campusAbout[2]} image={img.overview}>
-                    <p className="text-lg leading-8">{campusAbout[1]}</p>
-                  </SplitText>
-                </div>
-              </Panel>
-            ),
-          },
-          {
-            id: "services",
-            label: "Placement Services",
-            panel: (
-              <Panel>
-                <Title>Our Campus Placement Services</Title>
-                <div className="mt-8">
-                  <Pillars items={campusServices} iconPaths={serviceIcons} cols="lg:grid-cols-3" />
-                </div>
-              </Panel>
-            ),
-          },
-          {
-            id: "industries",
-            label: "Industries We Serve",
-            panel: (
-              <Panel>
-                <Title>Industries We Serve</Title>
-                <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-                  {industries.map((name) => (
-                    <li
-                      key={name}
-                      className="flex flex-col items-center gap-3 rounded-2xl border border-primary-200 bg-white p-4 text-center shadow-sm"
-                    >
-                      <span className="grid size-12 place-items-center rounded-full bg-primary-50 text-primary-600">
-                        <Icon path={industryIcons[name]} className="size-6" />
-                      </span>
-                      <span className="text-sm font-semibold text-secondary">{name}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Panel>
-            ),
-          },
-          {
-            id: "process",
-            label: "Drive Process",
-            panel: (
-              <Panel>
-                <Title>Our Campus Drive Process</Title>
-                <div className="mt-8">
-                  <Steps items={campusProcess} />
-                </div>
-              </Panel>
-            ),
-          },
-        ]}
-      />
+      <Panel id="overview">
+        <Title>{campusTagline}</Title>
+        <div className="mt-8">
+          <SplitText highlight={campusAbout[2]} image={img.overview}>
+            <p className="text-lg leading-8">{campusAbout[1]}</p>
+          </SplitText>
+        </div>
+      </Panel>
+
+      <Panel id="services" tint>
+        <Title>Our Campus Placement Services</Title>
+        <div className="mt-8">
+          <Pillars items={campusServices} iconPaths={serviceIcons} cols="lg:grid-cols-3" />
+        </div>
+      </Panel>
+
+      <Panel id="industries">
+        <Title>Industries We Serve</Title>
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          {industries.map((name) => (
+            <li
+              key={name}
+              className="flex flex-col items-center gap-3 rounded-2xl border border-primary-200 bg-white p-4 text-center shadow-sm"
+            >
+              <span className="grid size-12 place-items-center rounded-full bg-primary-50 text-primary-600">
+                <Icon path={industryIcons[name]} className="size-6" />
+              </span>
+              <span className="text-sm font-semibold text-secondary">{name}</span>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+
+      <AudienceCards title="Who Can Participate?" items={campusAudience} iconPaths={audienceIcons} tint />
 
       <BenefitsBand
         eyebrow="Why Choose MySkillsVersity?"
@@ -112,7 +79,12 @@ export function CampusPage() {
         badge={icons.briefcase}
       />
 
-      <AudienceCards title="Who Can Participate?" items={campusAudience} iconPaths={audienceIcons} />
+      <Panel id="process">
+        <Title>Our Campus Drive Process</Title>
+        <div className="mt-8">
+          <Steps items={campusProcess} />
+        </div>
+      </Panel>
 
       <ApplyBand
         title={campusCta.title}

@@ -1,32 +1,34 @@
-// Stock photos from Unsplash (free licence: https://unsplash.com/license), saved locally in
-// /public/photos so they load fast and never time out. To use your own photo, drop it in
+// Stock photos, saved locally in
+// /public/photos so they load fast and never time out: files named pexels-<id>.jpg are from Pexels
+// (https://www.pexels.com/photo/<id>/, free licence: https://www.pexels.com/license/), the rest from Unsplash
+// (https://unsplash.com/license). People shown should be Indian. To use your own photo, drop it in
 // /public/photos and change the path here (e.g. src: "/photos/our-campus.jpg").
 
 const u = (id: string) => `/photos/${id}.jpg`;
 
 export const images = {
-  hero: { src: u("1522202176988-66273c2fd55f"), alt: "Learners collaborating around a laptop" },
-  heroSecondary: { src: u("1531482615713-2afd69097998"), alt: "Working professional studying online" },
-  why: { src: u("1552664730-d307ca884978"), alt: "Team discussing a project at a whiteboard" },
-  classroom: { src: u("1524178232363-1fb2b075b655"), alt: "Students attending a lecture" },
-  employer: { src: u("1521737604893-d14cc237f11d"), alt: "Colleagues working together in an office" },
-  cta: { src: u("1523240795612-9a054b0db644"), alt: "Students studying together" },
-  campus: { src: u("1541339907198-e08756dedf3f"), alt: "Graduates throwing their caps in the air" },
+  hero: { src: u("pexels-4622108"), alt: "Indian college students studying with a laptop on the campus lawn" },
+  heroSecondary: { src: u("pexels-4307817"), alt: "Working professional studying online on a laptop" },
+  why: { src: u("pexels-40719519"), alt: "Indian team in a conference room after a successful meeting" },
+  classroom: { src: u("pexels-41816745"), alt: "Students attending a lecture at an Indian college" },
+  employer: { src: u("pexels-4308105"), alt: "Two Indian colleagues talking over work on a laptop" },
+  cta: { src: u("pexels-39006532"), alt: "Indian college students sitting together on campus" },
+  campus: { src: u("pexels-13019686"), alt: "Two Indian graduates smiling outdoors" },
 } as const;
 
 export const blogImages: Record<string, { src: string; alt: string }> = {
-  "what-is-wilp": { src: u("1517245386807-bb43f82c33c4"), alt: "Professionals in a training session" },
-  "b-tech-for-working-professionals": { src: u("1581091226825-a6a2a5aee158"), alt: "Engineer working with equipment" },
-  "choosing-between-bba-and-mba": { src: u("1504384308090-c894fdcc538d"), alt: "Business team meeting" },
+  "what-is-wilp": { src: u("pexels-31786661"), alt: "Two professionals looking at a laptop together" },
+  "b-tech-for-working-professionals": { src: u("pexels-33671149"), alt: "Technician working on an air-conditioning unit in a New Delhi workshop" },
+  "choosing-between-bba-and-mba": { src: u("pexels-7580828"), alt: "Two business professionals talking in a modern office" },
 };
 
 export const categoryImages: Record<string, { src: string; alt: string }> = {
-  polytechnic: { src: u("1581092160562-40aa08e78837"), alt: "Student working on technical drawings" },
-  "b-tech": { src: u("1503387762-592deb58ef4e"), alt: "Engineer reviewing blueprints" },
+  polytechnic: { src: u("pexels-37371667"), alt: "Young engineer adjusting equipment in a laboratory in India" },
+  "b-tech": { src: u("pexels-35872217"), alt: "Technician repairing electronics in a New Delhi workshop" },
   bba: { src: u("1460925895917-afdab827c52f"), alt: "Business analytics dashboard on a laptop" },
-  mba: { src: u("1556761175-b413da4baf72"), alt: "Managers discussing strategy in an office" },
-  msw: { src: u("1488521787991-ed7bbaae773c"), alt: "Smiling children in a community" },
-  "other-courses": { src: u("1517048676732-d65bc937f952"), alt: "Learners taking notes at a table" },
+  mba: { src: u("pexels-7580637"), alt: "Indian professionals in a modern office" },
+  msw: { src: u("1609252509229-364936a1d1a2"), alt: "Village women sitting in a circle for a community group meeting" },
+  "other-courses": { src: u("pexels-16504591"), alt: "Student reading a book in a Delhi library" },
 };
 
 // Hero photos for inner pages.
@@ -43,15 +45,15 @@ const photo = (id: string, alt: string) => ({ src: u(id), alt });
 type Photo = { src: string; alt: string };
 export const diplomaImages: Record<string, { hero: Photo; training: Photo[]; jobs: Photo }> = {
   "polytechnic/diploma-in-electrical-engineering": {
-    hero: photo("1621905251189-08b45d6a269e", "Electrician in a hard hat and gloves wiring an electrical unit"),
+    hero: photo("pexels-36892097", "Technician repairing a streetlight on a pole in India"),
     training: [
-      photo("1581092162384-8987c1d64718", "Operating an industrial automation touchscreen"),
+      photo("pexels-35872217", "Trainee technician repairing electronics at a workbench"),
       photo("1565608438257-fac3c27beb36", "Testing a circuit with a digital multimeter"),
     ],
     jobs: photo("1473341304170-971dccb5ac1e", "High-voltage power transmission lines at sunset"),
   },
   "polytechnic/diploma-in-mechanical-engineering": {
-    hero: photo("1581091226033-d5c48150dbaa", "Engineers working with a laptop at a vehicle test rig"),
+    hero: photo("pexels-40537849", "Indian worker in a hard hat operating heavy machinery"),
     training: [
       photo("1504328345606-18bbc8c9d7d1", "Welder in a protective mask joining metal"),
       photo("1537462715879-360eeb61a0ad", "Close-up of mechanical suspension and engine parts"),
@@ -63,12 +65,12 @@ export const diplomaImages: Record<string, { hero: Photo; training: Photo[]; job
 // Photos for Job + Degree course pages, keyed like courseDocs (jobDegree.ts). Courses not listed use their category photo.
 export const degreeImages: Record<string, { hero: Photo; careers: Photo }> = {
   "mba/mba-in-marketing": {
-    hero: photo("1557804506-669a67965ba0", "Marketing team planning a campaign at a whiteboard"),
+    hero: photo("pexels-8837758", "Marketing professional working with a laptop and phone"),
     careers: photo("1533750349088-cd871a92f312", "Desk with marketing books and a sheet titled Marketing Strategy"),
   },
   "mba/mba-in-human-resource": {
-    hero: photo("1573497620053-ea5300f94f21", "HR professional interviewing a candidate at a table"),
-    careers: photo("1565688534245-05d6b5be184a", "Interviewers going through a candidate's documents"),
+    hero: photo("pexels-7580706", "HR professional talking with a colleague at a desk"),
+    careers: photo("pexels-7580938", "HR professional going through documents at a desk"),
   },
 };
 
@@ -82,40 +84,39 @@ export const mswImages = {
 // Photos for the "More" pages, one per section, chosen to match each section's text.
 export const moreImages = {
   "scholarship-program": {
-    banner: photo("1571260899304-425eee4c7efc", "Students studying together in a classroom"),
-    overview: photo("1588196749597-9ff075ee6b5b", "Online class on a laptop at home"),
-    mba: photo("1542744173-8e7e53415bb0", "Business team in a management meeting"),
-    msw: photo("1559027615-cd4628902d4a", "Volunteer working with a community group"),
+    banner: photo("pexels-16504590", "Student reading in a Delhi library"),
+    overview: photo("pexels-4307970", "Young Indian woman studying on a laptop at home"),
+    mba: photo("pexels-40719520", "Indian business team in a conference room"),
+    msw: photo("1609252509229-364936a1d1a2", "Village women sitting in a circle for a community group meeting"),
     studyWork: photo("1499951360447-b19be8fe80f5", "Work-from-home desk with a laptop and monitor"),
-    benefits: photo("1516321318423-f06f85e504b3", "Mentor guiding a student on a laptop"),
+    benefits: photo("pexels-4308100", "Two people going over notes beside a laptop"),
   },
   "campus-connect": {
     banner: images.campus,
-    overview: photo("1543269865-cbf427effbad", "Young graduates talking about careers"),
-    benefits: photo("1606761568499-6d2451b23c66", "Students in a lecture hall for a campus drive"),
+    overview: photo("pexels-15598638", "Two students looking at a laptop on a bench"),
+    benefits: photo("pexels-41816745", "Students in a lecture hall at an Indian college"),
   },
   "channel-partner": {
-    banner: photo("1600880292089-90a7e086ee0c", "Partners joining hands as a team"),
-    overview: photo("1551836022-d5d88e9218df", "Counsellor talking with a student at a desk"),
+    banner: photo("pexels-4308094", "Two partners smiling as they work together"),
+    overview: photo("pexels-7580936", "Counsellor at an office desk"),
     benefits: photo("1579621970563-ebec7560ff3e", "Plant growing from a pile of coins"),
   },
   "csr-activities": {
-    banner: photo("1488521787991-ed7bbaae773c", "Smiling children in a community"),
-    education: photo("1509062522246-3755977927d7", "Children learning in a classroom"),
+    banner: photo("1735966329265-6b57ed8dd2ef", "Smiling schoolchildren in a rural community"),
+    education: photo("pexels-18012456", "Indian schoolchildren listening in class"),
     skilling: photo("1504917595217-d4dc5ebe6122", "Trainee welding in a vocational workshop"),
     employability: photo("1586281380349-632531db7ed4", "Resume on a clipboard beside a laptop"),
-    benefits: photo("1593113598332-cd288d649433", "Volunteers packing supplies for a community"),
   },
   "talent-hiring-solutions": {
-    banner: photo("1600880292203-757bb62b4baf", "Colleagues celebrating a successful hire"),
-    overview: photo("1522071820081-009f0129c71c", "Team working together on laptops"),
-    benefits: photo("1590650153855-d9e808231d41", "Professional standing in a modern office"),
+    banner: photo("pexels-7580992", "Indian professional in a modern office"),
+    overview: photo("pexels-7580705", "Two professionals working at their desks"),
+    benefits: photo("pexels-7580821", "Confident business professional with arms crossed"),
     // One per service, in the order of talentServices (src/lib/talent.ts).
     services: [
-      photo("1521791136064-7986c2920216", "Employer and new hire shaking hands"),
+      photo("pexels-7984730", "Professional on a phone call in an office"),
       photo("1601597111158-2fceff292cdc", "Customer using a bank ATM"),
-      photo("1519389950473-47ba0277781c", "Contract team working at shared desks"),
-      photo("1627556704290-2b1f5853ff78", "Graduates throwing their caps outside a university"),
+      photo("pexels-31212954", "Worker at a sewing machine in an Indian textile factory"),
+      photo("pexels-39006530", "Indian college students gathered under a tree on campus"),
       photo("1554224155-6726b3ff858f", "Payroll forms and a calculator"),
       photo("1617347454431-f49d7ff5c3b1", "Gig delivery rider on a scooter"),
     ],

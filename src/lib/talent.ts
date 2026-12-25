@@ -2,6 +2,7 @@
 
 export const talentAbout = {
   paragraphs: [
+    "At MySkillsVersity, we understand that the right talent is the foundation of every successful organization. Our Talent Hiring Solutions are designed to help businesses identify, attract, recruit, and manage skilled professionals across diverse industries and business functions.",
     "We provide comprehensive and flexible workforce solutions that enable organizations to meet their immediate hiring requirements, strengthen their workforce, and achieve long-term business objectives.",
     "From permanent recruitment and BFSI hiring to contract staffing, campus hiring, payroll management, and gig workforce partnerships, we deliver end-to-end talent acquisition and workforce management solutions tailored to your business needs.",
     "Our approach combines industry expertise, an extensive talent network, structured recruitment processes, and technology-driven hiring strategies to ensure quality hiring, faster turnaround time, and sustainable workforce growth.",

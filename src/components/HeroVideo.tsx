@@ -4,11 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 // Home hero background: a full-width video (/public/videos/hero.mp4, poster hero.jpg) with rounded bottom corners
 // and a bright white haze at the top for the headline; the hero content sits on top as `children`.
-// The video is a 25-second "college tour", 1080p / 24 fps at ~5 Mbps (plus a 2 Mbps 720p copy for phones,
-// hero-720.mp4): six shots with 1 s dissolves — students arriving at the university entrance, walking across campus,
-// a brick-arched corridor, studying in the hallway, the library stacks, a lecture at the blackboard. Warm, richer
-// colour grade; the 30 fps clips play in gentle slow motion. Footage: Mixkit clips 4519, 4560, 28320, 28325, 50713
-// and 4623 (mixkit.co, Mixkit Stock Video Free License: free for commercial use, no attribution needed).
+// The video is a 25-second loop of students on a real Indian university campus: three shots with 1 s dissolves,
+// 1080p / 30 fps (plus a lighter 720p copy for phones, hero-720.mp4). Footage: Pexels videos 36879537, 18685370 and
+// 36879534 (pexels.com/video/<id>, Pexels licence: free for commercial use, no attribution needed).
 // To use your own footage, replace hero.mp4, hero-720.mp4 and hero.jpg (and bump the ?v= below so browsers re-fetch).
 export function HeroVideo({ children }: { children: ReactNode }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -29,7 +27,7 @@ export function HeroVideo({ children }: { children: ReactNode }) {
       <video
         ref={video}
         className="absolute inset-0 -z-20 size-full object-cover"
-        poster="/videos/hero.jpg?v=3"
+        poster="/videos/hero.jpg?v=4"
         autoPlay
         muted
         loop
@@ -39,11 +37,11 @@ export function HeroVideo({ children }: { children: ReactNode }) {
         onPause={() => setPlaying(false)}
       >
         {/* Full HD on larger screens; a lighter 720p copy on phones */}
-        <source src="/videos/hero-720.mp4?v=3" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/videos/hero.mp4?v=3" type="video/mp4" />
+        <source src="/videos/hero-720.mp4?v=4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero.mp4?v=4" type="video/mp4" />
       </video>
       {/* White haze from the top (behind the headline), light softening overall, gentle shade at the bottom */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[38%] bg-gradient-to-b from-white/85 via-white/45 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[68%] bg-gradient-to-b from-white/90 via-white/70 to-transparent" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
 
       {children}

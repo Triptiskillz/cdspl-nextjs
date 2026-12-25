@@ -4,18 +4,22 @@ import { Icon, icons } from "./Icon";
 import { idx } from "./SectionHeading";
 
 // Shared building blocks for the "More" pages (Scholarship, Campus Connect, Channel Partner, CSR, Talent Hiring):
-// photo banner → sticky tabs (PageTabs) → benefits band → audience cards → red apply band with the form.
+// photo banner → full-width sections, one after another (Panel) → benefits band → audience cards → red apply band.
 
 type Photo = { src: string; alt: string };
 
-/** Red sub-heading used inside tab panels and sections. */
+/** Red sub-heading used inside sections. */
 export function Title({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <h2 className={`text-2xl font-bold tracking-tight text-primary-700 sm:text-3xl ${className}`}>{children}</h2>;
 }
 
-/** Padded container for one tab panel. */
-export function Panel({ children }: { children: ReactNode }) {
-  return <div className="container-page py-12 sm:py-16">{children}</div>;
+/** One full-width page section. `id` makes it linkable (`#id`); alternate `tint` to separate neighbours. */
+export function Panel({ id, tint, children }: { id: string; tint?: boolean; children: ReactNode }) {
+  return (
+    <section id={id} className={`relative isolate scroll-mt-16 overflow-hidden ${tint ? "bg-slate-50" : "bg-white"}`}>
+      <div className="container-page py-14 sm:py-20">{children}</div>
+    </section>
+  );
 }
 
 /** Banner: text on a light wash at the left, photo fading in from the right. */
@@ -265,14 +269,16 @@ export function AudienceCards({
   text,
   items,
   iconPaths,
+  tint,
 }: {
   title: ReactNode;
   text?: ReactNode;
   items: readonly string[];
   iconPaths: string[];
+  tint?: boolean;
 }) {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className={`py-16 sm:py-20 ${tint ? "bg-slate-50" : "bg-white"}`}>
       <div className="container-page">
         <Title>{title}</Title>
         {text && <p className="mt-3 max-w-4xl leading-7 text-slate-700">{text}</p>}
@@ -302,12 +308,15 @@ export function ApplyBand({
   chips = [],
   extra,
   form,
+  wide,
 }: {
   title: ReactNode;
   text?: ReactNode;
   chips?: readonly string[];
   extra?: ReactNode;
   form: ReactNode;
+  /** Form area below the text at full width, instead of beside it. */
+  wide?: boolean;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-br from-primary-700 via-primary-600 to-primary-800 py-16 text-white sm:py-20">
@@ -315,7 +324,7 @@ export function ApplyBand({
         aria-hidden="true"
         className="absolute inset-0 -z-10 opacity-10 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:18px_18px]"
       />
-      <div className="container-page grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div className={`container-page grid gap-10 ${wide ? "" : "lg:grid-cols-[0.9fr_1.1fr] lg:items-center"}`}>
         <div>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
           {text && <p className="mt-4 text-lg text-primary-100">{text}</p>}
