@@ -148,15 +148,15 @@ export const moreImages = {
     form: photo("1524069290683-0457abfe42c3", "Smiling schoolchildren waving at the camera"),
   },
   "talent-hiring-solutions": {
-    banner: photo("1781246212288-7fa538344718", "Team of young professionals in a meeting with laptops"),
+    banner: photo("1577962917302-cd874c4e31d2-crop", "Team applauding a colleague in an office meeting in Noida"),
     overview: photo("pexels-7580705", "Two professionals working at their desks"),
-    benefits: photo("pexels-7580821", "Confident business professional with arms crossed"),
+    benefits: photo("1781246081182-b8e658662ebd-crop", "Colleagues discussing work around an office table"),
     hire: photo("1762341116897-921e2a52f7ff", "Recruiter at an office desk with a laptop and files"),
     apply: photo("1589386417686-0d34b5903d23", "Smiling young job seeker in a suit"),
     // One per service, in the order of talentServices (src/lib/talent.ts).
     services: [
-      photo("pexels-7984730", "Professional on a phone call in an office"),
-      photo("1565373679580-fc0cb538f49c", "Rolled Indian rupee notes and stacks of coins"),
+      photo("1686771416282-3888ddaf249b", "Handshake across a desk after a job interview"),
+      photo("1642522029691-029b5a432954", "Finance professional going through paperwork with a client"),
       photo("pexels-31212954", "Worker at a sewing machine in an Indian textile factory"),
       photo("pexels-39006530", "Indian college students gathered under a tree on campus"),
       photo("1626266061368-46a8f578ddd6", "Hands working out figures on a calculator"),
